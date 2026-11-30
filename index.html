@@ -236,6 +236,7 @@ details.wiecejAkcji.bezLinii{margin-top:0;border-top:none;padding-top:0}
 .ecuNumer{color:var(--tusz);font-weight:600}
 .ecuWpis.duzy .ecuNumer{font-size:16px}
 .ecuAuto{margin-top:4px;font-size:14px}
+.ecuAkcje{margin-top:8px}
 .ecuZrodlo{margin-top:6px;font-size:12.5px;color:var(--blady)}
 .ecuZrodlo .link{font-size:12.5px;margin-left:6px}
 .ecuBrak .ecuTyp{font-size:22px}
@@ -261,6 +262,68 @@ details.wiecejAkcji.bezLinii{margin-top:0;border-top:none;padding-top:0}
 .ecuNiepewne{color:var(--uwaga);font-weight:600}
 #ecuWklejWynik{margin-top:8px}
 
+
+
+
+.poleSkan{display:flex;gap:8px}
+.poleSkan input{flex:1;min-width:0}
+.poleSkan .btn{flex:0 0 auto}
+#p_info + .grid2{margin-top:14px}
+#protokoly .edytorGlowna .grid2{row-gap:12px}
+.vinPodglad{margin:10px 0;border-radius:var(--r-s);overflow:hidden;background:#000;touch-action:none}
+.vinPodglad canvas{display:block;width:100%;height:auto;max-height:55vh;object-fit:contain;cursor:crosshair}
+.vinWynik{margin-top:6px}
+.vinDuzy{font-size:22px;letter-spacing:.08em;font-weight:600}
+/* ---------- PROTOKÓŁ PRZYJĘCIA ---------- */
+#protokoly:not(.trybTuning) .tylkoTuning,#protokoly.trybTuning .tylkoNaprawa{display:none!important}
+.przelacznik{display:grid;gap:10px}
+.przelacznik.dwa{grid-template-columns:1fr 1fr}
+.przelacznik label{margin:0;cursor:pointer;color:var(--tusz);position:relative}
+.przelacznik input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;margin:0;padding:0}
+.przelacznik span{display:flex;flex-direction:column;gap:2px;height:100%;padding:14px 16px;border:1.5px solid var(--linia2);border-radius:var(--r);background:var(--kartka)}
+.przelacznik b{font-size:15.5px}
+.przelacznik small{font-weight:500;color:var(--szary);font-size:12.5px}
+.przelacznik input:checked + span{border-color:var(--tusz);box-shadow:inset 0 0 0 1px var(--tusz);background:var(--wnek)}
+.przelacznik input:checked + span b::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--sygnal);margin-right:8px;vertical-align:1px}
+.przelacznik input:focus-visible + span{outline:3px solid var(--sygnalJasny)}
+.paliwo{display:flex;border:1px solid var(--linia2);border-radius:var(--r-s);overflow:hidden;background:var(--kartka)}
+.paliwo label{flex:1;margin:0;cursor:pointer;position:relative}
+.paliwo input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;margin:0;padding:0}
+.paliwo span{display:flex;align-items:center;justify-content:center;min-height:44px;font-size:15px;font-weight:600;color:var(--tusz);border-left:1px solid var(--linia)}
+.paliwo label:first-child span{border-left:none}
+.paliwo input:checked + span{background:var(--tusz);color:var(--kartka)}
+.paliwo input:focus-visible + span{outline:3px solid var(--sygnalJasny);outline-offset:-3px}
+.chipy{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
+label.chip{margin:0;cursor:pointer;position:relative}
+.chip input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;margin:0;padding:0}
+.chip span{display:inline-flex;align-items:center;min-height:38px;padding:6px 13px;border:1px solid var(--linia2);border-radius:999px;background:var(--kartka);color:var(--tusz);font-weight:500;font-size:14px}
+.chip input:checked + span{background:var(--tusz);border-color:var(--tusz);color:var(--kartka)}
+.chip input:checked + span::before{content:"✓";margin-right:6px;font-weight:700}
+.chip input:focus-visible + span{outline:3px solid var(--sygnalJasny)}
+.przelaczniki{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:12px}
+.przelaczniki label,label.opcjaBrak{display:flex;align-items:center;gap:9px;margin:0;color:var(--tusz);font-weight:500;font-size:14px;min-height:36px;cursor:pointer}
+.przelaczniki input,label.opcjaBrak input{width:20px;height:20px;accent-color:var(--tusz);flex:0 0 auto}
+label.opcjaBrak{margin-bottom:6px}
+.stanUklad{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:start}
+.schemat{width:100%;height:auto;position:sticky;top:calc(var(--gora) + 80px)}
+.schemat [data-s]{fill:var(--kartka);stroke:var(--szary);stroke-width:1;cursor:pointer;transition:fill .15s}
+.schemat g[data-s] > *{fill:inherit;stroke:inherit}
+.schemat [data-s]:hover{fill:var(--wnek)}
+.schemat [data-s].ma{fill:#F3B6AE;stroke:#B4372A}
+.schemat .nadwozie{fill:var(--wnek);stroke:var(--tusz);stroke-width:1.5}
+.schemat text{font-size:9px;font-weight:700;fill:var(--blady);pointer-events:none;letter-spacing:.08em}
+.strefy{border:1px solid var(--linia);border-radius:var(--r);overflow:hidden}
+.strefa + .strefa{border-top:1px solid var(--linia)}
+.strefaNag{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:8px 14px;border:none;background:var(--kartka);font:inherit;color:var(--tusz);cursor:pointer;text-align:left}
+.strefaNag .sNazwa{font-weight:600;flex:0 0 auto}
+.strefaNag .sStan{flex:1;min-width:0;text-align:right;color:var(--blady);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strefa.ma .sStan{color:#B4372A;font-weight:600}
+.strefa.ma .sNazwa::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#C8402F;margin-right:8px;vertical-align:1px}
+.strefaNag .ic{color:var(--szary);transition:transform .15s;flex:0 0 auto}
+.strefa.otw .strefaNag .ic{transform:rotate(180deg)}
+.strefaCial{display:none;padding:2px 14px 14px;background:var(--kartka)}
+.strefa.otw .strefaCial{display:block}
+.pill.pTuning{background:var(--sygnalJasny);border-color:var(--sygnal)}
 
 /* ---------- WYBIERAK Z WYSZUKIWARKĄ ---------- */
 select.wybUkryty{position:absolute!important;width:1px!important;height:1px!important;opacity:0;pointer-events:none;padding:0;border:0}
@@ -369,7 +432,7 @@ table.edycja td:last-child .btn:hover{color:var(--blad);border-color:var(--blad)
 #startWitaj{font-family:var(--font-d);font-size:28px;font-weight:700;line-height:1.15}
 .pulpitData{color:var(--szary);font-size:15px;margin-top:2px}
 #startGodzina{font-family:var(--font-d);font-size:34px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--szary);line-height:1}
-.szybkie{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.szybkie{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:16px}
 .szybka{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:var(--r);border:1px solid var(--linia);background:var(--kartka);
   font:inherit;font-weight:600;font-size:14.5px;color:var(--tusz);cursor:pointer;text-align:left;box-shadow:var(--cien)}
 .szybka .ic{width:22px;height:22px;padding:0;color:var(--tusz)}
@@ -633,6 +696,12 @@ mark{background:var(--sygnalJasny);color:inherit;border-radius:3px;padding:0 1px
   .wybSzuk{padding:10px 8px 10px 14px}
   .wybZamknij{display:inline-flex}
   .wybEl{padding:13px 14px}
+  .przelacznik.dwa{grid-template-columns:1fr}
+  .przelacznik span{padding:12px 14px}
+  .stanUklad{grid-template-columns:1fr}
+  .schemat{position:static;max-width:130px;margin:0 auto 4px;display:block}
+  .chip span{min-height:42px;font-size:15px}
+
   .ecuPole input{font-size:19px}
   .ecuWpis.duzy .ecuTyp{font-size:32px}
   .wybWart > .hint{display:none}
@@ -688,6 +757,7 @@ mark{background:var(--sygnalJasny);color:inherit;border-radius:3px;padding:0 1px
   #startWitaj{font-size:23px}
   #startGodzina{font-size:24px}
   .szybkie{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+  .szybka.glowna{grid-column:span 2}
   .szybka{padding:14px 12px;font-size:14px}
   .statPasek{grid-template-columns:repeat(5,minmax(84px,1fr));overflow-x:auto;scrollbar-width:none}
   .startCol{gap:12px}
@@ -745,6 +815,8 @@ mark{background:var(--sygnalJasny);color:inherit;border-radius:3px;padding:0 1px
     <symbol id="i-kopia" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></symbol>
     <symbol id="i-import" viewBox="0 0 24 24"><path d="M12 21V9M7 14l5-5 5 5M4 5h16"/></symbol>
     <symbol id="i-dol" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-protokol" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 10l2 2 4-4M8 16h8"/></symbol>
+    <symbol id="i-aparat" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
     <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3"/></symbol>
     <symbol id="i-wstecz" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
     <symbol id="i-slonce" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
@@ -799,6 +871,7 @@ mark{background:var(--sygnalJasny);color:inherit;border-radius:3px;padding:0 1px
     <button data-tab="clients"><svg class="ic"><use href="#i-klient"/></svg><span>Klienci</span></button>
     <button data-tab="kalendarz"><svg class="ic"><use href="#i-kal"/></svg><span>Kalendarz</span></button>
     <div class="sGrp">Dokumenty</div>
+    <button data-tab="protokoly"><svg class="ic"><use href="#i-protokol"/></svg><span>Protokoły przyjęcia</span></button>
     <button data-tab="estimates"><svg class="ic"><use href="#i-kosz"/></svg><span>Kosztorysy</span></button>
     <button data-tab="quotes"><svg class="ic"><use href="#i-wyc"/></svg><span>Wyceny</span></button>
     <button data-tab="dyno"><svg class="ic"><use href="#i-moc"/></svg><span>Raport mocy</span></button>
@@ -824,6 +897,7 @@ mark{background:var(--sygnalJasny);color:inherit;border-radius:3px;padding:0 1px
   </div>
 
   <div class="szybkie">
+    <button class="szybka glowna" onclick="szybkaAkcja('protokol')"><svg class="ic"><use href="#i-protokol"/></svg><span>Przyjmij auto</span></button>
     <button class="szybka" onclick="szybkaAkcja('kosztorys')"><svg class="ic"><use href="#i-kosz"/></svg><span>Nowy kosztorys</span></button>
     <button class="szybka" onclick="szybkaAkcja('auto')"><svg class="ic"><use href="#i-auto"/></svg><span>Dodaj auto</span></button>
     <button class="szybka" onclick="szybkaAkcja('zadanie')"><svg class="ic"><use href="#i-kal"/></svg><span>Nowe zadanie</span></button>
@@ -1017,7 +1091,8 @@ mark{background:var(--sygnalJasny);color:inherit;border-radius:3px;padding:0 1px
             <div><label for="v_year">Rocznik</label><input id="v_year" inputmode="numeric"></div>
             <div><label for="v_engine">Silnik</label><input id="v_engine" placeholder="np. 2.0 TDI 150 KM"></div>
             <div><label for="v_mileage">Przebieg (km)</label><input id="v_mileage" type="number" inputmode="numeric"></div>
-            <div class="szer2"><label for="v_vin">VIN</label><input id="v_vin" maxlength="17" class="wielkie mono" autocomplete="off"></div>
+            <div class="szer2"><label for="v_vin">VIN</label><div class="poleSkan"><input id="v_vin" maxlength="17" class="wielkie mono" autocomplete="off">
+              <button type="button" class="btn sec" onclick="skanujVinAuta()" title="Odczytaj VIN ze zdjęcia"><svg class="ic"><use href="#i-aparat"/></svg><span>Skanuj</span></button></div></div>
           </div>
         </div>
         <div class="card">
@@ -1128,6 +1203,137 @@ mark{background:var(--sygnalJasny);color:inherit;border-radius:3px;padding:0 1px
 </section>
 
 <!-- KOSZTORYSY -->
+<!-- PROTOKOŁY PRZYJĘCIA -->
+<section id="protokoly" class="maEdytor">
+  <div class="widokListy">
+    <div class="listaNag">
+      <div><h2>Protokoły przyjęcia</h2><div class="hint" id="licznikProtokolow"></div></div>
+      <button class="btn zolty" onclick="nowyWpis('protokoly')"><svg class="ic"><use href="#i-plus"/></svg>Przyjmij auto</button>
+    </div>
+    <div class="card">
+      <input class="search" type="search" placeholder="Szukaj: numer, auto, rejestracja, klient, zakres..." oninput="renderProtokoly(this.value)">
+      <table class="lista"><thead><tr><th>Numer</th><th>Data</th><th>Rodzaj</th><th>Auto</th><th>Klient</th><th>Zakres</th><th></th></tr></thead><tbody id="protLista"></tbody></table>
+    </div>
+  </div>
+  <div class="edytor">
+    <div class="edytorPasek">
+      <button class="iconBtn wstecz" onclick="wrocDoListy()" aria-label="Wróć do listy protokołów"><svg class="ic"><use href="#i-wstecz"/></svg></button>
+      <div class="epTytul"><h2 id="pTytul">Nowy protokół</h2><div class="hint" id="pPodtytul">Wybierz samochód</div></div>
+      <div class="epAkcje">
+        <button class="btn sec" onclick="drukujProtokol()">PDF / drukuj</button>
+        <button class="btn zolty" onclick="zapiszProtokol()">Zapisz protokół</button>
+      </div>
+    </div>
+    <div class="edytorUklad">
+      <div class="edytorGlowna">
+        <input type="hidden" id="p_id">
+        <div class="card">
+          <h3>Rodzaj protokołu</h3>
+          <div class="przelacznik dwa" role="radiogroup" aria-label="Rodzaj protokołu">
+            <label><input type="radio" name="p_typ" value="naprawa" checked onchange="protTyp()"><span><b>Naprawa / serwis</b><small>zakres prac, przebieg, stan auta</small></span></label>
+            <label><input type="radio" name="p_typ" value="tuning" onchange="protTyp()"><span><b>Chiptuning / ekologia</b><small>z oświadczeniem o ryzyku</small></span></label>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Samochód</h3>
+          <select id="p_car" onchange="protAutoZmiana()" aria-label="Samochód"></select>
+          <div id="p_info" class="infoAuta"></div>
+          <div class="grid2">
+            <div><label for="p_przebieg">Przebieg (km)</label><input id="p_przebieg" type="number" inputmode="numeric" placeholder="np. 231500"></div>
+            <div><label>Paliwo</label>
+              <div class="paliwo" role="radiogroup" aria-label="Poziom paliwa">
+                <label><input type="radio" name="p_paliwo" value="0"><span>R</span></label>
+                <label><input type="radio" name="p_paliwo" value="1"><span>¼</span></label>
+                <label><input type="radio" name="p_paliwo" value="2"><span>½</span></label>
+                <label><input type="radio" name="p_paliwo" value="3"><span>¾</span></label>
+                <label><input type="radio" name="p_paliwo" value="4"><span>Pełny</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card tylkoTuning">
+          <h3>Zakres modyfikacji</h3>
+          <div class="chipy" id="p_uslugi"></div>
+          <label for="p_uslugiInne">Inne / szczegóły</label>
+          <input id="p_uslugiInne" placeholder="np. Stage 1 + Vmax off, mapa pod LPG">
+        </div>
+        <div class="card">
+          <h3 id="p_zakresTyt">Zakres prac i opis usterki</h3>
+          <textarea id="p_zakres" rows="4" placeholder="Co klient zleca, co zgłasza, objawy usterki..."></textarea>
+          <div class="grid2 tylkoNaprawa">
+            <div><label for="p_limit">Dodatkowe prace bez pytania do (zł)</label><input id="p_limit" type="number" inputmode="decimal" placeholder="puste = zawsze dzwonimy"></div>
+            <div><label for="p_koszt">Szacunkowy koszt (zł)</label><input id="p_koszt" type="number" inputmode="decimal" placeholder="opcjonalnie"></div>
+          </div>
+          <div class="przelaczniki">
+            <label class="tylkoNaprawa"><input type="checkbox" id="p_czesci"> Klient chce zwrot wymienionych części</label>
+            <label><input type="checkbox" id="p_jazda" checked> Zgoda na jazdę próbną</label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="cardHead"><h3>Stan pojazdu</h3><span class="hint" id="p_uszkLicz"></span></div>
+          <div class="stanUklad">
+            <svg id="p_schemat" class="schemat" viewBox="0 0 160 300" aria-hidden="true"></svg>
+            <div id="p_strefy" class="strefy"></div>
+          </div>
+          <div class="przelaczniki">
+            <label><input type="checkbox" id="p_brudne"> Auto brudne – ocena stanu utrudniona</label>
+            <label><input type="checkbox" id="p_ciemno"> Oględziny przy słabym świetle / po zmroku</label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Kontrolki na desce</h3>
+          <label class="opcjaBrak"><input type="checkbox" id="p_kontrolkiBrak" onchange="protKontrolkiBrak()"> Żadna kontrolka się nie świeci</label>
+          <div class="chipy" id="p_kontrolki"></div>
+          <label for="p_kody">Kody błędów odczytane przy przyjęciu</label>
+          <input id="p_kody" class="mono wielkie" placeholder="np. P0401, P2002">
+        </div>
+
+        <div class="card">
+          <h3>Wyposażenie i rzeczy w aucie</h3>
+          <div class="chipy" id="p_wypos"></div>
+          <div class="grid2">
+            <div><label for="p_kluczyki">Kluczyki (szt.)</label><input id="p_kluczyki" type="number" inputmode="numeric" min="0" value="1"></div>
+            <div><label for="p_rzeczy">Rzeczy wartościowe w aucie</label><input id="p_rzeczy" placeholder="np. fotelik, laptop w bagażniku"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Uwagi</h3>
+          <div class="grid2">
+            <div><label for="p_uwagi">Na protokole (widzi klient)</label><textarea id="p_uwagi" rows="3"></textarea></div>
+            <div><label for="p_wewn">Wewnętrzne (bez wydruku)</label><textarea id="p_wewn" rows="3"></textarea></div>
+          </div>
+        </div>
+      </div>
+      <aside class="edytorBok">
+        <div class="card">
+          <h3>Szczegóły</h3>
+          <div class="grid2 ciasny">
+            <div><label for="p_numer">Numer</label><input id="p_numer"></div>
+            <div><label for="p_data">Data</label><input id="p_data" type="date"></div>
+            <div><label for="p_godz">Godzina</label><input id="p_godz" type="time"></div>
+            <div><label for="p_odbior">Planowany odbiór</label><input id="p_odbior" type="date"></div>
+          </div>
+        </div>
+        <div class="card podsum">
+          <h3>Do podpisu</h3>
+          <div class="hint" id="p_podsum"></div>
+          <div class="akcjeBok">
+            <button class="btn zolty" onclick="zapiszProtokol()">Zapisz protokół</button>
+            <button class="btn sec" onclick="drukujProtokol()">PDF / drukuj</button>
+            <button class="btn sec" id="p_doKosztorysu" onclick="protDoKosztorysu()">Utwórz kosztorys</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <div class="pasekDolny"><div class="pdSuma"><span id="p_dolTyp">Naprawa</span><b id="p_dolAuto">—</b></div>
+      <button class="btn sec" onclick="drukujProtokol()">PDF</button><button class="btn zolty" onclick="zapiszProtokol()">Zapisz</button></div>
+  </div>
+</section>
+
 <section id="estimates" class="maEdytor">
   <div class="widokListy">
     <div class="listaNag">
@@ -1592,6 +1798,16 @@ mark{background:var(--sygnalJasny);color:inherit;border-radius:3px;padding:0 1px
       <button class="btn sec" onclick="toggleHelp()">Jak działają kopie?</button>
     </div>
   </div>
+  <div class="card" id="ustKlauzule">
+    <h3>Protokół przyjęcia – teksty oświadczeń</h3>
+    <div class="hint">Każdy akapit to osobny punkt na wydruku. W tekście RODO możesz użyć {firma}, {adres} i {nip}. Puste pole = tekst domyślny.
+      Teksty są przygotowane rzetelnie, ale nie zastępują porady prawnika – warto, żeby ktoś z uprawnieniami rzucił na nie okiem.</div>
+    <label for="s_klNaprawa">Przyjęcie do naprawy – warunki</label><textarea id="s_klNaprawa" rows="7"></textarea>
+    <label for="s_klTuning">Chiptuning / ekologia – oświadczenia klienta</label><textarea id="s_klTuning" rows="9"></textarea>
+    <label for="s_klRodo">Informacja RODO (drobny druk na dole)</label><textarea id="s_klRodo" rows="4"></textarea>
+    <div class="akcje"><button class="btn" onclick="zapiszKlauzule()">Zapisz teksty</button>
+      <button class="btn sec" onclick="przywrocKlauzule()">Przywróć teksty domyślne</button></div>
+  </div>
 </section>
 </main>
 
@@ -1609,6 +1825,7 @@ mark{background:var(--sygnalJasny);color:inherit;border-radius:3px;padding:0 1px
   <div class="sheet" role="dialog" aria-label="Więcej">
     <div class="sheetUchwyt" aria-hidden="true"></div>
     <div class="sheetGrid">
+      <button data-tab="protokoly"><svg class="ic"><use href="#i-protokol"/></svg><span>Protokoły</span></button>
       <button data-tab="clients"><svg class="ic"><use href="#i-klient"/></svg><span>Klienci</span></button>
       <button data-tab="quotes"><svg class="ic"><use href="#i-wyc"/></svg><span>Wyceny</span></button>
       <button data-tab="dyno"><svg class="ic"><use href="#i-moc"/></svg><span>Raport mocy</span></button>
@@ -1640,7 +1857,7 @@ const DEF={name:'Mój Warsztat',header:'',address:'',nip:'',phone:'',phone2:'',w
   cvx:62,cvy:88,cvw:36,cvh:10,wma:95,wms:35,socs:52,socf:26,socg:22,
   };
 
-function emptyDb(){return {version:15,settings:{...DEF},clients:[],cars:[],estimates:[],dynos:[],quotes:[],zadania:[],sterowniki:[],kodyZapisane:[],tlumaczenia:{}}}
+function emptyDb(){return {version:15,settings:{...DEF},clients:[],cars:[],estimates:[],dynos:[],quotes:[],zadania:[],sterowniki:[],protokoly:[],kodyZapisane:[],tlumaczenia:{}}}
 
 let db=emptyDb();
 /* starsze bazy nie mają tablicy zadań – zakładamy pustą przy wczytaniu */
@@ -1672,7 +1889,7 @@ function withUnit(val,units){
 const SUPA_URL='https://qcrcomwjkrqnjhmobppq.supabase.co';
 const SUPA_KEY='sb_publishable_EiHfWEPIHDDIq6_q02vvCQ_cpLullBR';
 const BUCKET='zdjecia';
-const KOLEKCJE=['clients','cars','estimates','dynos','quotes','zadania','sterowniki'];
+const KOLEKCJE=['clients','cars','estimates','dynos','quotes','zadania','sterowniki','protokoly'];
 const OBRAZY_USTAWIEN=['logo','fbimg','igimg','qrimg'];   // trzymane osobno, żeby nie wysyłać ich przy każdej zmianie suwaka
 
 const sb=(window.supabase&&window.supabase.createClient)
@@ -2080,9 +2297,9 @@ function afterDataReady(){
 /* ============================================================
    ZAKŁADKI
    ============================================================ */
-const NAZWY_ZAKLADEK={start:'Pulpit',clients:'Klienci',cars:'Samochody',kalendarz:'Kalendarz',estimates:'Kosztorysy',
+const NAZWY_ZAKLADEK={start:'Pulpit',protokoly:'Protokoły przyjęcia',clients:'Klienci',cars:'Samochody',kalendarz:'Kalendarz',estimates:'Kosztorysy',
   quotes:'Wyceny',dyno:'Raport mocy',kody:'Kody błędów',ecu:'Sterowniki Bosch',moc:'Katalog mocy',settings:'Ustawienia'};
-const W_ARKUSZU=['clients','quotes','dyno','kody','ecu','moc','settings'];   // na telefonie schowane pod „Więcej”
+const W_ARKUSZU=['protokoly','clients','quotes','dyno','kody','ecu','moc','settings'];   // na telefonie schowane pod „Więcej”
 function goTab(name){
   const zmiana=!$(name).classList.contains('active');
   document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===name));
@@ -2099,6 +2316,7 @@ function goTab(name){
   refreshAll();
   if(name==='quotes'&&!document.getElementById('qRows').children.length)clearQuote();
   if(name==='kody')renderZapisaneKody();
+  if(name==='protokoly'){protBuduj();renderProtokoly()}
   if(name==='ecu'){renderEcu();if(!naTelefonie())setTimeout(()=>$('ecuSzukaj').focus(),30)}
   if(name==='kalendarz')kalRysuj();
   if(name==='moc')wczytajKatalog();
@@ -2157,7 +2375,7 @@ function stanEdytora(s){
   if(!s)return '';
   const pola=[...s.querySelectorAll('.edytor input,.edytor select,.edytor textarea')]
     .filter(el=>el.type!=='file'&&el.type!=='range'&&!el.closest('.wybPanel')&&el.id!=='pasteArea');
-  return pola.map(el=>el.type==='checkbox'?el.checked:el.value).join('\u0001')+'|'+(s.id==='estimates'?estPhotos.length:'')+(s.id==='dyno'?(dynoImgPath||(dynoImgData?'nowy':'')):'');
+  return pola.map(el=>el.type==='checkbox'||el.type==='radio'?el.checked:el.value).join('\u0001')+'|'+(s.id==='estimates'?estPhotos.length:'')+(s.id==='dyno'?(dynoImgPath||(dynoImgData?'nowy':'')):'');
 }
 function zapamietajStan(s){ s=s||sekcjaAktywna(); if(s)s._stan=stanEdytora(s) }
 function otworzEdytor(){
@@ -2191,9 +2409,10 @@ function nowyWpis(co){
   else if(co==='estimates')clearEstimate();
   else if(co==='quotes')clearQuote();
   else if(co==='dyno'){ wyczyscRaport(); }
+  else if(co==='protokoly'){ protBuduj();clearProtokol(); }
   otworzEdytor();
   if(!naTelefonie()){
-    const pierwsze={clients:'c_name',cars:'v_client_w',estimates:'e_car_w',quotes:'q_car_w',dyno:'d_file'}[co];
+    const pierwsze={clients:'c_name',cars:'v_client_w',estimates:'e_car_w',quotes:'q_car_w',dyno:'d_file',protokoly:'p_car_w'}[co];
     setTimeout(()=>{const el=$(pierwsze),a=document.activeElement;if(el&&el.type!=='file'&&(!a||a===document.body||!a.closest('.edytor')))el.focus()},50);
   }
 }
@@ -2202,6 +2421,7 @@ function szybkaAkcja(co){
   else if(co==='auto')nowyWpis('cars');
   else if(co==='zadanie'){goTab('kalendarz');kalNowe()}
   else if(co==='moc')nowyWpis('dyno');
+  else if(co==='protokol')nowyWpis('protokoly');
 }
 /* skrót Ctrl+S w edytorze */
 document.addEventListener('keydown',function(e){
@@ -2209,7 +2429,7 @@ document.addEventListener('keydown',function(e){
     const s=sekcjaAktywna();
     if(!s||!s.classList.contains('edycja'))return;
     e.preventDefault();
-    ({clients:saveClient,cars:saveCar,estimates:saveEstimate,quotes:saveQuote,dyno:saveDyno})[s.id]();
+    ({clients:saveClient,cars:saveCar,estimates:saveEstimate,quotes:saveQuote,dyno:saveDyno,protokoly:zapiszProtokol})[s.id]();
   }
 });
 /* karty klienta i auta są w widoku listy */
@@ -2225,18 +2445,19 @@ document.addEventListener('keydown',function(e){
 });
 /* po zapisie: stan „zapisany”, klient i auto wracają do listy,
    a jeśli auto/klienta dodawaliśmy z innego formularza – wracamy tam */
-let powrotWyboru=null;
-['saveClient','saveCar','saveQuote','saveEstimate','saveDyno'].forEach(function(n){
+let powrotWyboru=[];            // stos: np. protokół → nowe auto → nowy klient
+['saveClient','saveCar','saveQuote','saveEstimate','saveDyno','zapiszProtokol'].forEach(function(n){
   const f=window[n];
   window[n]=async function(){
     const przed=n==='saveCar'?db.cars.length:n==='saveClient'?db.clients.length:0;
     const r=await f.apply(this,arguments);
-    const s={saveClient:'clients',saveCar:'cars',saveQuote:'quotes',saveEstimate:'estimates',saveDyno:'dyno'}[n];
+    const s={saveClient:'clients',saveCar:'cars',saveQuote:'quotes',saveEstimate:'estimates',saveDyno:'dyno',zapiszProtokol:'protokoly'}[n];
     let ok=false;
     if(n==='saveClient')ok=!$('c_name').value;
     else if(n==='saveCar')ok=!$('v_make').value&&!$('v_reg').value&&!$('v_id').value;
     else if(n==='saveQuote')ok=db.quotes.some(q=>q.id===$('q_id').value);
     else if(n==='saveEstimate')ok=db.estimates.some(x=>x.id===$('e_id').value);
+    else if(n==='zapiszProtokol')ok=protokoly().some(x=>x.id===$('p_id').value);
     else ok=db.dynos.some(d=>d.id===dynoId);
     if(!ok)return r;
     if(n==='saveEstimate'){ $('estTitle').textContent=$('e_number').value; }
@@ -2244,9 +2465,11 @@ let powrotWyboru=null;
     if(n==='saveClient'||n==='saveCar'){
       wrocDoListy(true,$(s));
       const nowy=n==='saveCar'?(db.cars.length>przed?db.cars[db.cars.length-1]:null):(db.clients.length>przed?db.clients[db.clients.length-1]:null);
-      if(powrotWyboru&&nowy&&powrotWyboru.typ===(n==='saveCar'?'auto':'klient')){
-        const p=powrotWyboru;powrotWyboru=null;
+      const szczyt=powrotWyboru[powrotWyboru.length-1];
+      if(szczyt&&nowy&&szczyt.typ===(n==='saveCar'?'auto':'klient')){
+        const p=powrotWyboru.pop();
         goTab(p.sekcja);
+        if($(p.sekcja).classList.contains('maEdytor')){$(p.sekcja).classList.add('edycja');document.body.classList.add('edytuje')}
         const sel=$(p.select);sel.value=nowy.id;sel.dispatchEvent(new Event('change',{bubbles:true}));
         pokazZapis('Wybrano',n==='saveCar'?carLabel(nowy):nowy.name,true,'⟳ ');
       }
@@ -2304,6 +2527,7 @@ function liczniki(){
   u('licznikWycen',db.quotes.length,'wycena','wyceny','wycen');
   u('licznikKosztorysow',db.estimates.length,'kosztorys','kosztorysy','kosztorysów');
   u('licznikRaportow',db.dynos.length,'raport','raporty','raportów');
+  u('licznikProtokolow',protokoly().length,'protokół','protokoły','protokołów');
 }
 
 /* ============================================================
@@ -2372,7 +2596,7 @@ function wybierak(id,typ,opcje){
     if(typ==='auto')wsz.reverse();                    // najnowsze auta na górze (wyceny są już ułożone)
     if(typ==='klient')wsz.sort((a,b)=>a.szuk.localeCompare(b.szuk,'pl'));
     wyniki=slowa.length?wsz.filter(e=>slowa.every(s=>e.szuk.indexOf(s)>=0||e.szuk.replace(/\s/g,'').indexOf(s)>=0)):wsz;
-    if(pusty&&!slowa.length)wyniki.unshift(pusty);
+    if(pusty&&opcje.pusty&&!slowa.length)wyniki.unshift(pusty);
     const MAX=60, aktualna=sel.value;
     akt=Math.max(0,wyniki.findIndex(e=>e.v===aktualna));if(slowa.length)akt=0;
     lista.innerHTML=wyniki.length
@@ -2427,13 +2651,15 @@ function wybierak(id,typ,opcje){
 }
 /* „Dodaj nowe auto / klienta” z poziomu wybieraka – po zapisie wracamy tutaj */
 function dodajZWybieraka(typ,selectId){
-  powrotWyboru={typ,select:selectId,sekcja:sekcjaAktywna().id};
+  powrotWyboru=powrotWyboru.filter(x=>x.select!==selectId);
+  powrotWyboru.push({typ,select:selectId,sekcja:sekcjaAktywna().id});
   nowyWpis(typ==='auto'?'cars':'clients');
 }
 function ustawWybieraki(){
   const auto={szukaj:'Rejestracja, marka, VIN, właściciel, telefon...',placeholder:'Wybierz samochód',dodaj:'Dodaj nowe auto'};
   wybierak('e_car','auto',{...auto,onDodaj:()=>dodajZWybieraka('auto','e_car')});
   wybierak('q_car','auto',{...auto,onDodaj:()=>dodajZWybieraka('auto','q_car')});
+  wybierak('p_car','auto',{...auto,onDodaj:()=>dodajZWybieraka('auto','p_car')});
   wybierak('d_car','auto',{...auto,placeholder:'Bez auta z bazy (dane wpiszesz ręcznie)',pusty:'Bez auta z bazy',onDodaj:()=>dodajZWybieraka('auto','d_car')});
   wybierak('v_client','klient',{szukaj:'Nazwisko, telefon, NIP, rejestracja...',placeholder:'Wybierz właściciela',dodaj:'Dodaj nowego klienta',onDodaj:()=>dodajZWybieraka('klient','v_client')});
 }
@@ -2496,10 +2722,23 @@ function ecuKarta(e,duza){
     +(e.oem?'<span class="mono">'+esc(e.oem)+'</span>':'')+'</div>'
     +(e.auto?'<div class="ecuAuto">'+esc(e.auto)+'</div>':'')
     +(e.uwagi?'<div class="ecuAuto'+(e.zrodlo==='internet'?' hint':'')+'">'+esc(e.uwagi)+'</div>':'')
+    +(e.typ?'<div class="akcje ecuAkcje">'+ecuPrzyciskAT(e.typ)+'</div>':'')
     +'<div class="ecuZrodlo">'+(e.wbud?'Źródło: Bosch Electronic Service':e.zrodlo==='internet'?'<span class="ecuNiepewne">Z internetu, niepotwierdzone</span> <button class="link" onclick="ecuPotwierdz(\''+esc(e.id)+'\')">Potwierdź</button>':'Twoja baza'+(e.data?', dodano '+esc(e.data):''))
     +' <button class="link" onclick="ecuFormularz(\''+esc(n)+'\')">'+(e.wbud?'Uzupełnij':'Edytuj')+'</button>'
     +(e.wbud?'':' <button class="link" onclick="ecuUsun(\''+esc(e.id)+'\')">Usuń</button>')+'</div></div>';
 }
+/* Autotuner nie ma adresu z wpisanym typem, więc otwieramy ich wyszukiwarkę i kopiujemy typ do schowka */
+const AUTOTUNER_URL='https://www.autotuner.com/pages/compatibility';
+function ecuAutotuner(typ){
+  // najpierw kopiujemy (strona musi mieć jeszcze fokus), potem otwieramy Autotunera
+  let skopiowane=false;
+  try{const t=document.createElement('textarea');t.value=typ;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';
+    document.body.appendChild(t);t.select();skopiowane=document.execCommand('copy');t.remove()}catch(e){}
+  if(!skopiowane&&navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(typ).catch(()=>{});skopiowane=true}
+  pokazZapis(skopiowane?'Skopiowano':'Wpisz',typ+' – wklej (Ctrl+V) w filtr ECU/TCU na stronie Autotunera',true,'⧉ ');
+  window.open(AUTOTUNER_URL,'_blank','noopener');
+}
+const ecuPrzyciskAT=typ=>typ?'<button class="btn sec small" onclick="ecuAutotuner(\''+esc(typ)+'\')"><svg class="ic"><use href="#i-chip"/></svg>Sprawdź w Autotuner</button>':'';
 function ecuLinki(n){
   const q=encodeURIComponent;
   return '<div class="akcje">'
@@ -2537,10 +2776,17 @@ function ecuSzukaj(){
   }else if(/^\d{5,9}$/.test(q)&&!pasujace.length){
     h+='<div class="card hint">Numer Bosch ma 10 cyfr – wpisz resztę ('+q.length+' z 10).</div>';
   }
+  const wpisanyTyp=!/^\d+$/.test(q)?ecuTypyZTekstu(surowe)[0]:null;
+  if(wpisanyTyp&&!dokladne.length){
+    const ile=wsz.filter(e=>ecuNr(e.typ)===ecuNr(wpisanyTyp)).length;
+    h+='<div class="card"><div class="ecuTyp" style="font-size:34px">'+esc(wpisanyTyp)+'</div>'
+      +'<div class="hint">'+(ile?ile+' '+odm(ile,'numer','numery','numerów')+' z tym typem w bazie (lista niżej).':'Brak numerów z tym typem w bazie.')+'</div>'
+      +'<div class="akcje">'+ecuPrzyciskAT(wpisanyTyp)+'</div></div>';
+  }
   if(pasujace.length){
     h+='<div class="card"><div class="hint" style="margin:0 0 6px">'+(dokladne.length?'Podobne':'Pasujące')+' ('+pasujace.length+')</div>'
       +pasujace.slice(0,30).map(e=>ecuKarta(e,false)).join('')+'</div>';
-  }else if(!dokladne.length&&!/^\d+$/.test(q)){
+  }else if(!dokladne.length&&!/^\d+$/.test(q)&&!wpisanyTyp){
     h+='<div class="card ecuBrak"><div class="hint">Nic nie pasuje do „'+esc(surowe)+'”.</div>'+(q.length>=6?ecuLinki(q):'')+'</div>';
   }
   out.innerHTML=h;
@@ -2637,7 +2883,7 @@ function ecuPokazSiec(n,w){
     +'<div class="ecuPewnosc"><span class="pasek"><i style="width:'+Math.round(naj.udzial*100)+'%"></i></span>'
     +naj.zrodla.length+' z '+w.trafne+' '+odm(w.trafne,'strony wskazuje','stron wskazuje','stron wskazuje').replace(/^strony wskazuje$/,'strony wskazuje')+' ten typ. Nie ma 100% pewności – sprawdź źródła.</div>'
     +linki(naj.zrodla)
-    +'<div class="akcje"><button class="btn zolty small" onclick="ecuZapiszZSieci(\''+n+'\',\''+esc(naj.typ)+'\')">Zapisz '+esc(naj.typ)+' do bazy</button></div>'
+    +'<div class="akcje"><button class="btn zolty small" onclick="ecuZapiszZSieci(\''+n+'\',\''+esc(naj.typ)+'\')">Zapisz '+esc(naj.typ)+' do bazy</button>'+ecuPrzyciskAT(naj.typ)+'</div>'
     +(k.length>1?'<div class="ecuInne"><div class="hint">Inne typy znalezione przy tym numerze:</div>'
       +k.slice(1,4).map(x=>'<div class="ecuInnyTyp"><b>'+esc(x.typ)+'</b><span class="hint">'+x.zrodla.length+' '+odm(x.zrodla.length,'strona','strony','stron')+'</span>'
         +'<button class="link" onclick="ecuZapiszZSieci(\''+n+'\',\''+esc(x.typ)+'\')">Zapisz ten</button></div>').join('')+'</div>':'')
@@ -2677,14 +2923,14 @@ function renderEcu(){
 function ecuFormularz(nr){
   nr=ecuNr(nr||'');
   const e=ecuWlasne().find(x=>ecuNr(x.nr)===nr)||ECU_WBUDOWANE.find(x=>x.nr===nr)||{nr};
-  pokazOkno('<h3>'+(e.id?'Edytuj sterownik':'Dodaj sterownik')+'</h3>'
+  pokazOkno('<div class="okno"><div class="oknoHead"><div class="nTyt">'+(e.id?'Edytuj sterownik':'Dodaj sterownik')+'</div><button class="nX" onclick="zamknijOkno()" aria-label="Zamknij">✕</button></div>'
     +'<div class="grid2"><div><label for="ecF_nr">Numer Bosch</label><input id="ecF_nr" class="mono" inputmode="numeric" value="'+esc(ecuLadnie(ecuNr(e.nr)))+'" placeholder="0 281 016 926"></div>'
     +'<div><label for="ecF_typ">Typ sterownika</label><input id="ecF_typ" value="'+esc(e.typ||'')+'" placeholder="np. EDC17CP02" autocapitalize="characters"></div>'
     +'<div><label for="ecF_marka">Marka</label><input id="ecF_marka" value="'+esc(e.marka||'')+'" placeholder="np. BMW"></div>'
     +'<div><label for="ecF_oem">Numer producenta auta</label><input id="ecF_oem" class="mono" value="'+esc(e.oem||'')+'" placeholder="np. 03L906022KD"></div></div>'
     +'<label for="ecF_auto">Auto / silnik</label><input id="ecF_auto" value="'+esc(e.auto||'')+'" placeholder="np. BMW 320d E90 N47 177 KM">'
     +'<label for="ecF_uwagi">Uwagi</label><input id="ecF_uwagi" value="'+esc(e.uwagi||'')+'" placeholder="np. procesor, metoda odczytu">'
-    +'<div class="akcje"><button class="btn zolty" onclick="ecuZapisz(\''+esc(e.id||'')+'\')">Zapisz</button><button class="btn sec" onclick="zamknijOkno()">Anuluj</button></div>');
+    +'<div class="akcje"><button class="btn zolty" onclick="ecuZapisz(\''+esc(e.id||'')+'\')">Zapisz</button><button class="btn sec" onclick="zamknijOkno()">Anuluj</button></div></div>');
   setTimeout(()=>{const p=$(nr?'ecF_typ':'ecF_nr'),akt=document.activeElement;if(p&&!naTelefonie()&&!(akt&&akt.closest&&akt.closest('#noteModal')&&akt.tagName==='INPUT'&&akt!==$('ecF_nr')))p.focus()},50);
 }
 function ecuZapisz(id){
@@ -2725,6 +2971,584 @@ function ecuEksport(){
   if(!wl.length)return alert('Twoja baza jest jeszcze pusta.');
   const csv='numer;typ;marka;numer producenta;auto;uwagi\n'+wl.map(e=>[e.nr,e.typ,e.marka,e.oem,e.auto,e.uwagi].map(x=>String(x||'').replace(/;/g,',')).join(';')).join('\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download='sterowniki.csv';a.click();
+}
+
+/* ============================================================
+   PROTOKOŁY PRZYJĘCIA POJAZDU
+   Dwa wzory: naprawa/serwis oraz chiptuning/ekologia (z oświadczeniem o ryzyku).
+   Bez zdjęć i bez podpisu na ekranie – podpis długopisem na wydruku.
+   ============================================================ */
+const P_USLUGI=['Stage 1','Stage 2','Stage 3','Kopia oryginalnego oprogramowania','Powrót do oryginału',
+  'DPF / FAP','EGR','AdBlue / SCR','Katalizator / lambda','Klapy wirowe (swirl)','Start-Stop','Limiter prędkości (Vmax)',
+  'Pops & Bangs','Immobilizer','Pomiar na hamowni przed','Pomiar na hamowni po'];
+const P_KONTROLKI=['Check Engine','Świece żarowe','ABS / ESP','Poduszki (Airbag)','DPF / FAP','Ciśnienie oleju',
+  'Ładowanie / akumulator','Temperatura','Hamulce','EPC','AdBlue','Serwis'];
+const P_WYPOS=['Dowód rejestracyjny','Karta pojazdu','Koło zapasowe / zestaw naprawczy','Podnośnik i klucz','Trójkąt',
+  'Gaśnica','Apteczka','Dywaniki','Panel radia','Ładowarka / kabel'];
+const P_STREFY=[['przod','Przód'],['tyl','Tył'],['lewy','Lewy bok'],['prawy','Prawy bok'],['dach','Dach'],
+  ['szyby','Szyby i lusterka'],['kola','Koła i felgi'],['swiatla','Światła'],['wnetrze','Wnętrze'],['podwozie','Podwozie']];
+const P_USZK=['Rysy','Wgniecenie','Pęknięcie','Odpryski','Korozja','Brak elementu','Uszkodzenie'];
+const P_PALIWO=['rezerwa','¼','½','¾','pełny'];
+
+const KLAUZULE={
+naprawa:`Klient potwierdza, że opisany w protokole stan pojazdu, wyposażenia i przebieg są zgodne ze stanem faktycznym w chwili przekazania pojazdu.
+Klient zleca wykonanie prac opisanych w protokole. Prace dodatkowe, wykraczające poza zlecenie, wymagają zgody klienta (także telefonicznej), chyba że w protokole wskazano kwotę, do której można je wykonać bez kontaktu.
+Szacunkowy koszt ma charakter orientacyjny i może ulec zmianie po diagnozie lub demontażu podzespołów, o czym warsztat poinformuje klienta przed wykonaniem prac.
+Warsztat nie odpowiada za usterki ujawnione podczas naprawy lub jazdy próbnej, wynikające z wcześniejszego zużycia lub stanu technicznego pojazdu i niezwiązane z wykonywanymi pracami, ani za rzeczy pozostawione w pojeździe, a niewymienione w protokole.
+Wymienione części zostaną zwrócone klientowi, jeśli zaznaczono to w protokole; w przeciwnym razie warsztat przekaże je do utylizacji.`,
+tuning:`Klient zleca modyfikację oprogramowania sterownika pojazdu w zakresie opisanym w protokole i oświadcza, że jest właścicielem pojazdu lub działa za zgodą właściciela.
+Klient przyjmuje do wiadomości, że zwiększenie mocy i momentu obrotowego, zmiany w oprogramowaniu oraz pomiary na hamowni podwoziowej zwiększają obciążenie podzespołów (m.in. silnika, turbosprężarki, sprzęgła, skrzyni biegów, półosi, układu wydechowego) i wiążą się z ryzykiem ujawnienia lub powstania usterek, szczególnie przy podzespołach zużytych lub wcześniej uszkodzonych.
+Warsztat nie ponosi odpowiedzialności za uszkodzenia mechaniczne powstałe podczas pomiarów mocy, jazd testowych i eksploatacji po modyfikacji, wynikające ze stanu technicznego pojazdu, zużycia lub ukrytych wad podzespołów albo sposobu użytkowania pojazdu, chyba że szkoda powstała z winy umyślnej lub wskutek rażącego niedbalstwa warsztatu.
+Klient jest świadomy, że modyfikacje – w szczególności wyłączenie lub usunięcie filtra cząstek stałych (DPF/FAP), zaworu EGR, układu AdBlue/SCR, katalizatora lub sond lambda – mogą być niezgodne z przepisami, homologacją i warunkami technicznymi pojazdu, mogą skutkować negatywnym wynikiem badania technicznego, niedopuszczeniem pojazdu do ruchu po drogach publicznych, utratą gwarancji producenta oraz konsekwencjami wobec ubezpieczyciela. Odpowiedzialność za sposób użytkowania pojazdu po modyfikacji ponosi klient.
+Klient potwierdza stan pojazdu, zapalone kontrolki i kody błędów odczytane przed rozpoczęciem prac, opisane w protokole. Warsztat zachowuje kopię oryginalnego oprogramowania i na życzenie klienta może je przywrócić.`,
+rodo:`Administratorem danych osobowych jest {firma}{adres}{nip}. Dane są przetwarzane w celu przyjęcia i realizacji zlecenia oraz rozliczeń (art. 6 ust. 1 lit. b i c RODO) przez okres wymagany przepisami. Klientowi przysługuje prawo dostępu do danych, ich sprostowania, usunięcia lub ograniczenia przetwarzania oraz wniesienia skargi do Prezesa UODO. Podanie danych jest niezbędne do realizacji zlecenia.`
+};
+function klauzula(k){
+  const s=db.settings||{};
+  const t=(k==='naprawa'?s.klNaprawa:k==='tuning'?s.klTuning:s.klRodo)||KLAUZULE[k];
+  return t.replace(/\{firma\}/g,s.header||s.name||'warsztat').replace(/\{adres\}/g,s.address?', '+s.address:'').replace(/\{nip\}/g,s.nip?', NIP '+s.nip:'');
+}
+
+/* ---------- formularz ---------- */
+const chip=(nazwa,wart,typ)=>'<label class="chip"><input type="'+(typ||'checkbox')+'" name="'+nazwa+'" value="'+esc(wart)+'"><span>'+esc(wart)+'</span></label>';
+function protBuduj(){
+  if($('p_uslugi').childElementCount)return;
+  $('p_uslugi').innerHTML=P_USLUGI.map(u=>chip('p_usl',u)).join('');
+  $('p_kontrolki').innerHTML=P_KONTROLKI.map(u=>chip('p_kon',u)).join('');
+  $('p_wypos').innerHTML=P_WYPOS.map(u=>chip('p_wyp',u)).join('');
+  $('p_strefy').innerHTML=P_STREFY.map(([k,n])=>'<div class="strefa" data-s="'+k+'">'
+    +'<button type="button" class="strefaNag" onclick="protStrefa(\''+k+'\')" aria-expanded="false"><span class="sNazwa">'+n+'</span><span class="sStan">bez uwag</span><svg class="ic"><use href="#i-dol"/></svg></button>'
+    +'<div class="strefaCial"><div class="chipy">'+P_USZK.map(u=>chip('p_u_'+k,u)).join('')+'</div>'
+    +'<input class="sOpis" placeholder="Opis, np. rysa na zderzaku przy lewym reflektorze" aria-label="Opis uszkodzeń: '+n+'"></div></div>').join('');
+  $('p_schemat').innerHTML=
+     '<rect class="nadwozie" x="28" y="8" width="104" height="284" rx="42"/>'
+    +'<g data-s="kola"><rect x="16" y="52" width="14" height="40" rx="5"/><rect x="130" y="52" width="14" height="40" rx="5"/><rect x="16" y="208" width="14" height="40" rx="5"/><rect x="130" y="208" width="14" height="40" rx="5"/></g>'
+    +'<path data-s="przod" d="M28 70 V50 Q28 8 70 8 H90 Q132 8 132 50 V70 Z"/>'
+    +'<path data-s="tyl" d="M28 232 V262 Q28 292 64 292 H96 Q132 292 132 262 V232 Z"/>'
+    +'<rect data-s="lewy" x="28" y="72" width="16" height="158"/>'
+    +'<rect data-s="prawy" x="116" y="72" width="16" height="158"/>'
+    +'<path data-s="szyby" d="M50 80 H110 L104 104 H56 Z M56 206 H104 L108 222 H52 Z"/>'
+    +'<rect data-s="dach" x="56" y="108" width="48" height="94" rx="6"/>'
+    +'<g data-s="swiatla"><rect x="36" y="14" width="18" height="7" rx="3"/><rect x="106" y="14" width="18" height="7" rx="3"/><rect x="36" y="280" width="18" height="6" rx="3"/><rect x="106" y="280" width="18" height="6" rx="3"/></g>'
+    +'<text x="80" y="44" text-anchor="middle">PRZÓD</text>';
+  $('p_schemat').querySelectorAll('[data-s]').forEach(el=>el.addEventListener('click',()=>protStrefa(el.dataset.s,true)));
+  $('p_strefy').addEventListener('change',protOdswiez);
+  $('p_strefy').addEventListener('input',protOdswiez);
+  $('p_kontrolki').addEventListener('change',()=>{if(zaznaczone('p_kon').length)$('p_kontrolkiBrak').checked=false;protOdswiez()});
+  ['p_uslugi','p_wypos'].forEach(id=>$(id).addEventListener('change',protOdswiez));
+}
+const zaznaczone=n=>[...document.querySelectorAll('input[name="'+n+'"]:checked')].map(i=>i.value);
+const ustawZazn=(n,lista)=>document.querySelectorAll('input[name="'+n+'"]').forEach(i=>i.checked=(lista||[]).indexOf(i.value)>=0);
+function protStrefa(k,otworz){
+  const el=document.querySelector('.strefa[data-s="'+k+'"]');if(!el)return;
+  const o=otworz?true:!el.classList.contains('otw');
+  el.classList.toggle('otw',o);el.querySelector('.strefaNag').setAttribute('aria-expanded',o);
+  if(otworz){el.scrollIntoView({block:'nearest',behavior:'smooth'});}
+}
+function protKontrolkiBrak(){ if($('p_kontrolkiBrak').checked)ustawZazn('p_kon',[]);protOdswiez() }
+function protTyp(){
+  const t=(document.querySelector('input[name="p_typ"]:checked')||{}).value||'naprawa';
+  $('protokoly').classList.toggle('trybTuning',t==='tuning');
+  $('p_zakresTyt').textContent=t==='tuning'?'Uwagi do zlecenia i stan techniczny zgłaszany przez klienta':'Zakres prac i opis usterki';
+  $('p_zakres').placeholder=t==='tuning'?'np. auto po wymianie rozrządu, klient zgłasza dymienie przy przyspieszaniu...':'Co klient zleca, co zgłasza, objawy usterki...';
+  protOdswiez();
+}
+function zbierzProtokol(){
+  const usz={};
+  document.querySelectorAll('.strefa').forEach(el=>{
+    const k=el.dataset.s, typy=zaznaczone('p_u_'+k), opis=el.querySelector('.sOpis').value.trim();
+    if(typy.length||opis)usz[k]={typy,opis};
+  });
+  const pal=document.querySelector('input[name="p_paliwo"]:checked');
+  return {
+    id:$('p_id').value, typ:(document.querySelector('input[name="p_typ"]:checked')||{}).value||'naprawa',
+    numer:$('p_numer').value.trim(), data:$('p_data').value, godz:$('p_godz').value, odbior:$('p_odbior').value,
+    carId:$('p_car').value, przebieg:$('p_przebieg').value.trim(), paliwo:pal?+pal.value:null,
+    uslugi:zaznaczone('p_usl'), uslugiInne:$('p_uslugiInne').value.trim(),
+    zakres:$('p_zakres').value.trim(), limit:$('p_limit').value.trim(), koszt:$('p_koszt').value.trim(),
+    zwrotCzesci:$('p_czesci').checked, jazda:$('p_jazda').checked,
+    uszkodzenia:usz, brudne:$('p_brudne').checked, ciemno:$('p_ciemno').checked,
+    kontrolki:zaznaczone('p_kon'), kontrolkiBrak:$('p_kontrolkiBrak').checked, kody:$('p_kody').value.trim().toUpperCase(),
+    wypos:zaznaczone('p_wyp'), kluczyki:$('p_kluczyki').value, rzeczy:$('p_rzeczy').value.trim(),
+    uwagi:$('p_uwagi').value.trim(), wewn:$('p_wewn').value.trim()
+  };
+}
+function wypelnijProtokol(p){
+  protBuduj();
+  $('p_id').value=p.id||'';
+  document.querySelectorAll('input[name="p_typ"]').forEach(i=>i.checked=i.value===(p.typ||'naprawa'));
+  $('p_numer').value=p.numer||'';$('p_data').value=p.data||'';$('p_godz').value=p.godz||'';$('p_odbior').value=p.odbior||'';
+  $('p_car').value=p.carId||'';
+  $('p_przebieg').value=p.przebieg||'';
+  document.querySelectorAll('input[name="p_paliwo"]').forEach(i=>i.checked=p.paliwo!=null&&+i.value===+p.paliwo);
+  ustawZazn('p_usl',p.uslugi);$('p_uslugiInne').value=p.uslugiInne||'';
+  $('p_zakres').value=p.zakres||'';$('p_limit').value=p.limit||'';$('p_koszt').value=p.koszt||'';
+  $('p_czesci').checked=!!p.zwrotCzesci;$('p_jazda').checked=p.jazda!==false;
+  document.querySelectorAll('.strefa').forEach(el=>{
+    const k=el.dataset.s,u=(p.uszkodzenia||{})[k]||{};
+    ustawZazn('p_u_'+k,u.typy);el.querySelector('.sOpis').value=u.opis||'';
+    el.classList.toggle('otw',!!(u.typy&&u.typy.length||u.opis));
+  });
+  $('p_brudne').checked=!!p.brudne;$('p_ciemno').checked=!!p.ciemno;
+  ustawZazn('p_kon',p.kontrolki);$('p_kontrolkiBrak').checked=!!p.kontrolkiBrak;$('p_kody').value=p.kody||'';
+  ustawZazn('p_wyp',p.wypos);$('p_kluczyki').value=p.kluczyki!=null&&p.kluczyki!==''?p.kluczyki:1;$('p_rzeczy').value=p.rzeczy||'';
+  $('p_uwagi').value=p.uwagi||'';$('p_wewn').value=p.wewn||'';
+  $('pTytul').textContent=p.id?'Protokół '+(p.numer||''):'Nowy protokół';
+  protTyp();protAutoZmiana(true);
+}
+function nastepnyNrProtokolu(){
+  const pref='PP/'+new Date().getFullYear()+'/';let max=0;
+  protokoly().forEach(p=>{const nr=String(p.numer||'');if(nr.indexOf(pref)===0){const n=parseInt(nr.slice(pref.length),10);if(n>max)max=n}});
+  return pref+String(max+1).padStart(3,'0');
+}
+function wczytajKlauzule(){
+  const st=db.settings||{};
+  $('s_klNaprawa').value=st.klNaprawa||KLAUZULE.naprawa;$('s_klTuning').value=st.klTuning||KLAUZULE.tuning;$('s_klRodo').value=st.klRodo||KLAUZULE.rodo;
+}
+function zapiszKlauzule(){
+  const w=(id,k)=>{const t=$(id).value.trim();return t&&t!==KLAUZULE[k].trim()?t:''};
+  db.settings.klNaprawa=w('s_klNaprawa','naprawa');db.settings.klTuning=w('s_klTuning','tuning');db.settings.klRodo=w('s_klRodo','rodo');
+  save();pokazZapis('Zapisano','teksty protokołu',true);
+}
+function przywrocKlauzule(){
+  if(!confirm('Przywrócić domyślne teksty oświadczeń? Twoje zmiany w tych polach znikną.'))return;
+  db.settings.klNaprawa=db.settings.klTuning=db.settings.klRodo='';save();wczytajKlauzule();
+}
+function protokoly(){ if(!Array.isArray(db.protokoly))db.protokoly=[]; return db.protokoly }
+function godzTeraz(){const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function clearProtokol(typ){
+  wypelnijProtokol({typ:typ||'naprawa',numer:nastepnyNrProtokolu(),data:today(),godz:godzTeraz(),jazda:true,kluczyki:1});
+}
+function protAutoZmiana(zEdycji){
+  const v=carOf($('p_car').value),c=clientOf(v.clientId);
+  if(!zEdycji&&v.id&&!$('p_przebieg').value&&v.mileage)$('p_przebieg').value=v.mileage;
+  $('p_info').innerHTML=v.id?`<span>${esc(c.name||'')}${c.phone?', <a class="link" href="tel:'+esc(String(c.phone).replace(/\s/g,''))+'">'+esc(c.phone)+'</a>':''}</span>${v.engine?'<span>'+esc(v.engine)+'</span>':''}${v.vin?'<span class="mono">'+esc(v.vin)+'</span>':'<span class="ecuNiepewne">brak VIN</span> <button class="link" onclick="skanujVinProtokol()">Zeskanuj VIN aparatem</button>'}`:'';
+  $('pPodtytul').textContent=v.id?opisAuta(v):'Wybierz samochód';
+  $('p_dolAuto').textContent=v.id?(v.reg||((v.make||'')+' '+(v.model||''))):'—';
+  protOdswiez();
+}
+function protOdswiez(){
+  const p=zbierzProtokol();
+  // strefy: podsumowanie w nagłówkach i kolory na schemacie
+  let ile=0;
+  P_STREFY.forEach(([k])=>{
+    const u=p.uszkodzenia[k], el=document.querySelector('.strefa[data-s="'+k+'"]');
+    const ma=!!u;if(ma)ile++;
+    if(el){el.classList.toggle('ma',ma);el.querySelector('.sStan').textContent=ma?(u.typy.join(', ')||'opis'):'bez uwag'}
+    document.querySelectorAll('#p_schemat [data-s="'+k+'"]').forEach(s=>s.classList.toggle('ma',ma));
+  });
+  $('p_uszkLicz').textContent=ile?ile+' '+odm(ile,'strefa z uwagami','strefy z uwagami','stref z uwagami'):'bez uszkodzeń';
+  const v=carOf(p.carId);
+  $('p_dolTyp').textContent=p.typ==='tuning'?'Chiptuning / ekologia':'Naprawa / serwis';
+  const braki=[];
+  if(!p.carId)braki.push('samochód');
+  if(!p.przebieg)braki.push('przebieg');
+  if(p.paliwo==null)braki.push('poziom paliwa');
+  if(p.typ==='tuning'&&!p.uslugi.length&&!p.uslugiInne)braki.push('zakres modyfikacji');
+  if(p.typ==='naprawa'&&!p.zakres)braki.push('zakres prac');
+  if(!p.kontrolki.length&&!p.kontrolkiBrak)braki.push('kontrolki');
+  $('p_podsum').innerHTML=(p.typ==='tuning'?'Wzór: <b>chiptuning / ekologia</b> – z oświadczeniem o ryzyku i legalności modyfikacji.':'Wzór: <b>przyjęcie do naprawy</b>.')
+    +'<br>'+(braki.length?'Do uzupełnienia: '+braki.join(', ')+'.':'Wszystko uzupełnione – możesz drukować.')
+    +(v.id&&!v.vin?'<br><span class="ecuNiepewne">Auto nie ma wpisanego VIN.</span>':'');
+}
+async function zapiszProtokol(){
+  const p=zbierzProtokol();
+  if(!p.carId)return alert('Wybierz samochód.');
+  if(!p.numer)p.numer=nastepnyNrProtokolu();
+  if(protokoly().some(x=>x.numer===p.numer&&x.id!==p.id)){p.numer=nastepnyNrProtokolu();$('p_numer').value=p.numer}
+  const nowy=!p.id;if(nowy){p.id=uid();$('p_id').value=p.id}
+  const i=protokoly().findIndex(x=>x.id===p.id);
+  if(i>=0)protokoly()[i]=p;else protokoly().push(p);
+  const v=db.cars.find(c=>c.id===p.carId);
+  if(v&&+p.przebieg&&+p.przebieg>(+v.mileage||0))v.mileage=p.przebieg;
+  save();renderProtokoly();try{liczniki()}catch(e){}
+  $('pTytul').textContent='Protokół '+p.numer;
+  pokazZapis(nowy?'Zapisano':'Zaktualizowano','protokół '+p.numer,!nowy);
+}
+function editProtokol(id){
+  const p=protokoly().find(x=>x.id===id);if(!p)return;
+  goTab('protokoly');wypelnijProtokol(JSON.parse(JSON.stringify(p)));
+}
+function nowyProtokolDla(carId,typ){
+  goTab('protokoly');clearProtokol(typ);$('p_car').value=carId;protAutoZmiana();
+}
+function delProtokol(id){
+  const p=protokoly().find(x=>x.id===id);if(!p)return;
+  if(!confirm('Usunąć protokół '+p.numer+'?'))return;
+  db.protokoly=protokoly().filter(x=>x.id!==id);save();renderProtokoly();try{liczniki()}catch(e){}
+}
+function protZakresKrotko(p){
+  const t=p.typ==='tuning'?[...(p.uslugi||[]),p.uslugiInne].filter(Boolean).join(', '):p.zakres;
+  return String(t||'').replace(/\s+/g,' ').slice(0,60)+(String(t||'').length>60?'…':'');
+}
+function renderProtokoly(q){
+  if(!$('protLista'))return;
+  q=bezOgonkow(q!=null?q:(document.querySelector('#protokoly .search')||{}).value||'');
+  const lista=protokoly().filter(p=>{
+    if(!q)return true;
+    const v=carOf(p.carId),c=clientOf(v.clientId);
+    return bezOgonkow([p.numer,p.data,p.zakres,p.uslugiInne,(p.uslugi||[]).join(' '),p.uwagi,v.make,v.model,v.reg,String(v.reg||'').replace(/\s/g,''),v.vin,c.name,c.phone].join(' ')).indexOf(q)>=0;
+  }).slice().reverse();
+  $('protLista').innerHTML=lista.map(p=>{const v=carOf(p.carId);return `<tr>
+    <td><span class="link" onclick="editProtokol('${p.id}')">${esc(p.numer)}</span></td>
+    <td>${esc(p.data||'')}${p.godz?' <span class="hint">'+esc(p.godz)+'</span>':''}</td>
+    <td><span class="pill ${p.typ==='tuning'?'pTuning':''}">${p.typ==='tuning'?'Chiptuning':'Naprawa'}</span></td>
+    <td>${tablica(v.reg)} ${esc((v.make||'')+' '+(v.model||''))}</td><td>${esc(clientOf(v.clientId).name||'')}</td>
+    <td>${esc(protZakresKrotko(p))}</td>
+    <td><button class="btn small sec" onclick="editProtokol('${p.id}')">Otwórz</button>
+    <button class="btn small sec" onclick="drukujProtokol('${p.id}')">PDF</button>
+    <button class="btn small sec" onclick="delProtokol('${p.id}')">Usuń</button></td></tr>`}).join('')
+    ||'<tr><td colspan="7">'+(q?'Brak protokołów pasujących do wyszukiwania.':'Nie masz jeszcze protokołów. Kliknij „Przyjmij auto”.')+'</td></tr>';
+}
+function protDoKosztorysu(){
+  const p=zbierzProtokol();if(!p.carId)return alert('Wybierz samochód.');
+  newEstimateFor(p.carId);
+  if(p.przebieg)$('e_mileage').value=p.przebieg;
+  if(p.zakres&&!$('e_label').value)$('e_label').value=p.zakres.split('\n')[0].slice(0,40);
+  $('e_internal').value='Wg protokołu przyjęcia '+(p.numer||'')+(p.zakres?':\n'+p.zakres:'');
+  calcEst();otworzEdytor();
+}
+function drukujProtokol(id){
+  const p=id?protokoly().find(x=>x.id===id):zbierzProtokol();
+  if(!p)return;
+  if(!p.carId)return alert('Wybierz samochód.');
+  const v=carOf(p.carId);
+  pokazDokument('Protokół '+(p.numer||''),'Protokol_'+(p.numer||'')+(v.reg?'_'+v.reg:''),false,R=>rysujProtokol(R,p));
+}
+
+/* ---------- PDF ---------- */
+function rysujProtokol(R,p){
+  const v=carOf(p.carId),c=clientOf(v.clientId),s=db.settings;
+  const ACC=s.estcolor||'#c8281c', INK='#15181d', SZ='#5a6068', LIN='#c9ced4';
+  const M=34, W=R.W, szer=W-2*M, DOL=R.H-36;
+  const tuning=p.typ==='tuning';
+  let y=30;
+  const nowa=()=>{R.strona();y=34};
+  const miejsce=h=>{if(y+h>DOL)nowa()};
+  const kratka=(x,yy,zazn)=>{R.prost(x,yy,7,7,{stroke:'#333',lw:0.6});if(zazn){R.linia(x+1.4,yy+3.8,x+3,yy+5.6,{kolor:'#111',lw:1.1});R.linia(x+3,yy+5.6,x+5.8,yy+1.4,{kolor:'#111',lw:1.1})}};
+  const naglowekSekcji=t=>{miejsce(40);R.tekst(t.toUpperCase(),M,y+8,{f:'sans-b',s:7.4,kolor:ACC,odst:0.9});R.linia(M,y+11.5,M+szer,y+11.5,{kolor:LIN,lw:0.6});y+=17};
+  // nagłówek
+  const firma=s.header||s.name||'';
+  R.tekst(firma.toUpperCase(),M,y+11,{f:'sans-b',s:12,kolor:INK});
+  let ly=y+23;[s.address,[s.phone&&'tel. '+s.phone,s.phone2&&'tel. '+s.phone2].filter(Boolean).join(', '),s.nip&&'NIP: '+s.nip].filter(Boolean).forEach(t=>{R.tekst(t,M,ly,{f:'sans',s:7.8,kolor:SZ});ly+=10});
+  R.tekst('Nr '+(p.numer||'—'),W-M,y+11,{f:'sans-b',s:11,kolor:INK,al:'r'});
+  const dt=(p.data?p.data.split('-').reverse().join('.'):'')+(p.godz?', godz. '+p.godz:'');
+  R.tekst('Data przyjęcia: '+(dt||'—'),W-M,y+23,{f:'sans',s:7.8,kolor:SZ,al:'r'});
+  if(p.odbior)R.tekst('Planowany odbiór: '+p.odbior.split('-').reverse().join('.'),W-M,y+33,{f:'sans',s:7.8,kolor:SZ,al:'r'});
+  y=Math.max(ly,y+38)+2;R.prost(M,y,szer,2.2,{fill:ACC});y+=18;
+  R.tekst('PROTOKÓŁ PRZYJĘCIA POJAZDU',M,y+4,{f:'sans-b',s:15,kolor:INK,odst:0.3});
+  R.tekst(tuning?'Modyfikacja oprogramowania sterownika (chiptuning / ekologia)':'Przyjęcie pojazdu do naprawy / serwisu',M,y+18,{f:'sans',s:9,kolor:SZ});
+  y+=30;
+  // klient i pojazd
+  const kw=(szer-12)/2;
+  const pole=(x,yy,w,etyk,wart,o={})=>{R.tekst(etyk.toUpperCase(),x,yy+6,{f:'sans',s:5.9,kolor:SZ,odst:0.35});return akapit(R,wart||'—',x,yy+7.5,w,{f:o.b?'sans-sb':'sans',s:o.s||8.6,kolor:INK,lh:1.3})+3};
+  let yl=y+8, yp=y+8;
+  yl=pole(M+8,yl,kw-16,'Klient',c.name,{b:1,s:9.4});
+  if(c.address)yl=pole(M+8,yl,kw-16,'Adres',c.address);
+  yl=pole(M+8,yl,kw-16,'Telefon / e-mail',[c.phone,c.email].filter(Boolean).join(', '));
+  if(c.nip)yl=pole(M+8,yl,kw-16,'NIP',c.nip);
+  const px=M+kw+12+8, pw=kw-16;
+  R.tekst('POJAZD',px,yp+6,{f:'sans',s:5.9,kolor:SZ,odst:0.35});
+  const tw=v.reg?rysujTablice(R,v.reg,px,yp+9,15):0;
+  R.tekst(((v.make||'')+' '+(v.model||'')).trim()+(v.year?' ('+v.year+')':''),px+(tw?tw+8:0),yp+20.5,{f:'sans-sb',s:9.4,kolor:INK});
+  yp+=29;
+  if(v.engine)yp=pole(px,yp,pw,'Silnik',v.engine);
+  yp=pole(px,yp,pw,'VIN',v.vin||'—',{s:8.8});
+  // przebieg + paliwo w jednym wierszu
+  const km=p.przebieg?(+p.przebieg).toLocaleString('pl-PL').replace(/\s/g,' ')+' km':'—';
+  R.tekst('PRZEBIEG',px,yp+6,{f:'sans',s:5.9,kolor:SZ,odst:0.35});R.tekst(km,px,yp+17,{f:'sans-sb',s:9.4,kolor:INK});
+  const fx=px+pw*0.5;R.tekst('PALIWO',fx,yp+6,{f:'sans',s:5.9,kolor:SZ,odst:0.35});
+  const sw=(pw*0.5)/4.6;
+  for(let i=0;i<4;i++)R.prost(fx+i*sw,yp+10,sw-2,8,{fill:p.paliwo!=null&&p.paliwo>i?INK:'#fff',stroke:'#333',lw:0.5});
+  R.tekst(p.paliwo!=null?P_PALIWO[p.paliwo]:'—',fx+4*sw+2,yp+17,{f:'sans',s:7.4,kolor:SZ});
+  yp+=24;
+  const hBox=Math.max(yl,yp)-y+4;
+  R.prost(M,y,kw,hBox,{stroke:LIN,lw:0.7,r:3});R.prost(M+kw+12,y,kw,hBox,{stroke:LIN,lw:0.7,r:3});
+  y+=hBox+12;
+  // zakres
+  if(tuning){
+    naglowekSekcji('Zakres modyfikacji');
+    const usl=[...(p.uslugi||[])];if(p.uslugiInne)usl.push(p.uslugiInne);
+    y=akapit(R,usl.length?usl.join('  •  '):'—',M,y-2,szer,{f:'sans-sb',s:9,kolor:INK,lh:1.4})+2;
+    if(p.zakres){y=akapit(R,p.zakres,M,y,szer,{f:'sans',s:8.4,kolor:INK,lh:1.4})+2}
+  }else{
+    naglowekSekcji('Zakres prac / opis usterki');
+    y=akapit(R,p.zakres||'—',M,y-2,szer,{f:'sans',s:8.8,kolor:INK,lh:1.4})+4;
+  }
+  // warunki zlecenia – w jednym wierszu z kratkami
+  miejsce(16);
+  let wx=M;
+  const war=[];
+  if(!tuning){
+    war.push([p.limit?'Prace dodatkowe bez kontaktu do '+zl(+p.limit):'Prace dodatkowe tylko po kontakcie z klientem',null]);
+    if(p.koszt)war.push(['Szacunkowy koszt: '+zl(+p.koszt),null]);
+    war.push(['Zwrot wymienionych części',p.zwrotCzesci]);
+  }
+  war.push(['Zgoda na jazdę próbną',p.jazda]);
+  war.forEach(([t,z])=>{const f=z===null?'sans-sb':'sans', od=z===null?0:10, tw2=szerTekstu(t,f,7.8)+od+16;
+    if(wx+tw2>M+szer){wx=M;y+=12;miejsce(12)}
+    if(z!==null)kratka(wx,y+1,z);R.tekst(t,wx+od,y+7.5,{f,s:7.8,kolor:INK});wx+=tw2});
+  y+=18;
+  // stan pojazdu
+  naglowekSekcji('Stan pojazdu przy przyjęciu');
+  const sy=y, sch=78, schH=146;
+  miejsce(schH+6);
+  rysujSchematPdf(R,M+4,y,sch,schH,p.uszkodzenia||{},INK);
+  const lx=M+sch+22, lw=szer-sch-22;
+  let ty=y;
+  const usz=P_STREFY.filter(([k])=>(p.uszkodzenia||{})[k]);
+  if(!usz.length){ty=akapit(R,'Nie stwierdzono widocznych uszkodzeń.',lx,ty-2,lw,{f:'sans-sb',s:8.8,kolor:INK})+4}
+  usz.forEach(([k,n])=>{const u=p.uszkodzenia[k];
+    ty=akapit(R,n+': '+[u.typy.join(', '),u.opis].filter(Boolean).join(' – '),lx,ty-2,lw,{f:'sans',s:8.4,kolor:INK,lh:1.35})+2});
+  const zastrz=[p.brudne&&'pojazd zabrudzony – ocena lakieru utrudniona',p.ciemno&&'oględziny przy słabym oświetleniu'].filter(Boolean);
+  if(zastrz.length)ty=akapit(R,'Zastrzeżenie: '+zastrz.join('; ')+'.',lx,ty,lw,{f:'sans',s:7.6,kolor:SZ,lh:1.35})+2;
+  ty+=6;
+  // kontrolki i kody
+  R.tekst('KONTROLKI NA DESCE',lx,ty+6,{f:'sans',s:5.9,kolor:SZ,odst:0.35});
+  ty=akapit(R,p.kontrolki&&p.kontrolki.length?p.kontrolki.join(', '):p.kontrolkiBrak?'żadna kontrolka się nie świeci':'nie sprawdzono',lx,ty+7.5,lw,{f:'sans',s:8.4,kolor:INK,lh:1.3})+3;
+  if(p.kody){R.tekst('KODY BŁĘDÓW PRZY PRZYJĘCIU',lx,ty+6,{f:'sans',s:5.9,kolor:SZ,odst:0.35});ty=akapit(R,p.kody,lx,ty+7.5,lw,{f:'sans-sb',s:8.4,kolor:INK})+3}
+  // wyposażenie
+  R.tekst('WYPOSAŻENIE / DOKUMENTY',lx,ty+6,{f:'sans',s:5.9,kolor:SZ,odst:0.35});
+  const wyp=[...(p.wypos||[]),'kluczyki: '+(p.kluczyki===''||p.kluczyki==null?'—':p.kluczyki+' szt.')];
+  ty=akapit(R,wyp.join(', '),lx,ty+7.5,lw,{f:'sans',s:8.4,kolor:INK,lh:1.3})+3;
+  if(p.rzeczy){R.tekst('RZECZY POZOSTAWIONE W POJEŹDZIE',lx,ty+6,{f:'sans',s:5.9,kolor:SZ,odst:0.35});ty=akapit(R,p.rzeczy,lx,ty+7.5,lw,{f:'sans',s:8.4,kolor:INK,lh:1.3})+3}
+  y=Math.max(sy+schH+14,ty)+6;
+  if(p.uwagi){naglowekSekcji('Uwagi');y=akapit(R,p.uwagi,M,y-2,szer,{f:'sans',s:8.6,kolor:INK,lh:1.4})+6}
+  // oświadczenia – drobnym drukiem
+  const pkt=klauzula(tuning?'tuning':'naprawa').split(/\n+/).map(t=>t.trim()).filter(Boolean);
+  const FS=6.7, LH=1.32;
+  const hKl=pkt.reduce((a,t)=>a+zawin(t,'sans',FS,szer-12).length*FS*LH+2,0)+16;
+  miejsce(Math.min(hKl,DOL-34));
+  R.tekst(tuning?'OŚWIADCZENIA KLIENTA – MODYFIKACJA OPROGRAMOWANIA':'WARUNKI PRZYJĘCIA POJAZDU',M,y+7,{f:'sans-b',s:6.8,kolor:INK,odst:0.5});y+=11;
+  pkt.forEach((t,i)=>{
+    const lin=zawin(t,'sans',FS,szer-12);
+    if(y+lin.length*FS*LH>DOL)nowa();
+    R.tekst((i+1)+'.',M,y+FS,{f:'sans-b',s:FS,kolor:INK});
+    lin.forEach(l=>{R.tekst(l,M+12,y+FS,{f:'sans',s:FS,kolor:'#2a2e33'});y+=FS*LH});
+    y+=2;
+  });
+  const rodo=klauzula('rodo');
+  if(rodo){const lin=zawin(rodo,'sans',5.9,szer);if(y+lin.length*7.6+6>DOL)nowa();y+=3;lin.forEach(l=>{R.tekst(l,M,y+5.9,{f:'sans',s:5.9,kolor:'#6a7078'});y+=7.6})}
+  // podpisy
+  const hPodp=118;
+  if(y+hPodp>DOL)nowa();
+  y=Math.max(y+14,DOL-hPodp);
+  const pw2=(szer-30)/2;
+  R.linia(M,y+34,M+pw2,y+34,{kolor:'#333',lw:0.6});
+  R.tekst('Przyjmujący pojazd (podpis, pieczątka)',M,y+43,{f:'sans',s:6.8,kolor:SZ});
+  const kx=M+pw2+30;
+  R.linia(kx,y+34,kx+pw2,y+34,{kolor:'#333',lw:0.6});
+  R.tekst('Data i czytelny podpis klienta',kx,y+43,{f:'sans',s:6.8,kolor:SZ});
+  akapit(R,tuning?'Potwierdzam stan pojazdu opisany w protokole, zapoznałem/-am się z powyższymi oświadczeniami, rozumiem ryzyko związane z modyfikacją i je akceptuję.'
+    :'Potwierdzam stan pojazdu opisany w protokole i akceptuję warunki przyjęcia.',kx,y+46,pw2,{f:'sans',s:6.4,kolor:SZ,lh:1.3});
+  y+=72;
+  // odbiór
+  R.prost(M,y,szer,40,{stroke:LIN,lw:0.7,r:3});
+  R.tekst('ODBIÓR POJAZDU',M+8,y+11,{f:'sans-b',s:6.8,kolor:INK,odst:0.5});
+  kratka(M+8,y+17,false);R.tekst('bez zastrzeżeń',M+18,y+23.5,{f:'sans',s:7.4,kolor:INK});
+  kratka(M+82,y+17,false);R.tekst('z zastrzeżeniami:',M+92,y+23.5,{f:'sans',s:7.4,kolor:INK});
+  R.linia(M+160,y+25,M+szer*0.58,y+25,{kolor:'#999',lw:0.5,kreski:[1.5,1.5]});
+  R.linia(M+szer*0.64,y+25,M+szer-8,y+25,{kolor:'#333',lw:0.6});
+  R.tekst('Data i podpis klienta przy odbiorze',M+szer*0.64,y+33,{f:'sans',s:6.4,kolor:SZ});
+}
+/* schemat auta z góry; strefy z uwagami na kolor */
+function rysujSchematPdf(R,x,y,w,h,usz,INK){
+  const k=w/160, kh=h/300, sx=a=>x+a*k, sy=b=>y+b*kh;
+  const zazn=s=>!!usz[s], kol=s=>zazn(s)?'#f3b6ae':'#fff', obr='#555';
+  const pr=(s,X,Y,W,H,r)=>R.prost(sx(X),sy(Y),W*k,H*kh,{fill:kol(s),stroke:obr,lw:0.5,r:(r||0)*k});
+  [[16,52],[130,52],[16,208],[130,208]].forEach(([a,b])=>pr('kola',a,b,14,40,5));
+  R.prost(sx(28),sy(8),104*k,284*kh,{fill:'#fff',stroke:INK,lw:0.9,r:40*k});
+  pr('przod',30,10,100,58,36);
+  pr('tyl',30,234,100,56,30);
+  pr('lewy',30,72,14,158,0);pr('prawy',116,72,14,158,0);
+  pr('szyby',52,80,56,22,4);pr('szyby',54,206,52,16,4);
+  pr('dach',56,108,48,94,6);
+  [[36,14],[106,14],[36,280],[106,280]].forEach(([a,b])=>pr('swiatla',a,b,18,6,3));
+  R.tekst('PRZÓD',sx(80),sy(48),{f:'sans-b',s:5.4,kolor:'#777',al:'c'});
+  // strefy bez miejsca na schemacie – kratki pod spodem
+  let ly=y+h+2;
+  [['wnetrze','Wnętrze'],['podwozie','Podwozie']].forEach(([s,n],i)=>{
+    R.prost(x+i*(w/2),ly,5.5,5.5,{fill:kol(s),stroke:obr,lw:0.5});R.tekst(n,x+i*(w/2)+8,ly+5,{f:'sans',s:5.4,kolor:'#555'});
+  });
+}
+
+/* ============================================================
+   SKANER VIN ZE ZDJĘCIA
+   1) kod kreskowy / DataMatrix (BarcodeDetector – Android, macOS),
+   2) rozpoznawanie tekstu (Tesseract.js, wczytywany dopiero przy pierwszym użyciu).
+   Zdjęcie nie jest nigdzie zapisywane ani wysyłane – wszystko dzieje się w przeglądarce.
+   ============================================================ */
+const VIN_ZNAKI='ABCDEFGHJKLMNPRSTUVWXYZ0123456789';
+const VIN_WMI={WVW:'Volkswagen',WV1:'Volkswagen',WV2:'Volkswagen',WAU:'Audi',WUA:'Audi',WBA:'BMW',WBS:'BMW',WBY:'BMW',WMW:'MINI',
+  WDD:'Mercedes-Benz',WDB:'Mercedes-Benz',WDC:'Mercedes-Benz',WDF:'Mercedes-Benz',W1K:'Mercedes-Benz',W1N:'Mercedes-Benz',W1V:'Mercedes-Benz',
+  TMB:'Škoda',VSS:'Seat',VWV:'Seat',WF0:'Ford',WF1:'Ford',VF1:'Renault',VF3:'Peugeot',VF7:'Citroën',VR3:'Peugeot',VR7:'Citroën',ZFA:'Fiat',ZAR:'Alfa Romeo',
+  W0L:'Opel',W0V:'Opel',SAL:'Land Rover',SAJ:'Jaguar',YV1:'Volvo',JTD:'Toyota',JTN:'Toyota',SB1:'Toyota',VNK:'Toyota',JMZ:'Mazda',JN1:'Nissan',SJN:'Nissan',
+  KNA:'Kia',KNE:'Kia',U5Y:'Kia',KMH:'Hyundai',TMA:'Hyundai',NLH:'Hyundai',JHM:'Honda',SHH:'Honda',JMB:'Mitsubishi',JSA:'Suzuki',TSM:'Suzuki',
+  UU1:'Dacia',VF6:'Renault Trucks',WP0:'Porsche',WP1:'Porsche',ZHW:'Lamborghini',YS3:'Saab',SUZ:'Iveco',ZCF:'Iveco',WMA:'MAN',YS2:'Scania',XLR:'DAF'};
+const VIN_ROK='ABCDEFGHJKLMNPRSTVWXY123456789';           // 10. znak: A=2010 … Y=2030, 1=2001 … 9=2009
+function vinPoprawny(v){return /^[A-HJ-NPR-Z0-9]{17}$/.test(v)}
+function vinSumaOk(v){                                   // cyfra kontrolna (obowiązkowa w Ameryce Pn., w Europie rzadko)
+  const wart=c=>/\d/.test(c)?+c:'ABCDEFGH'.indexOf(c)>=0?'ABCDEFGH'.indexOf(c)+1:'JKLMN'.indexOf(c)>=0?'JKLMN'.indexOf(c)+1:c==='P'?7:c==='R'?9:'STUVWXYZ'.indexOf(c)+2;
+  const wagi=[8,7,6,5,4,3,2,10,0,9,8,7,6,5,4,3,2];
+  const s=[...v].reduce((a,c,i)=>a+wart(c)*wagi[i],0)%11;
+  return v[8]===(s===10?'X':String(s));
+}
+function vinOpis(v){
+  if(!vinPoprawny(v))return null;
+  const marka=VIN_WMI[v.slice(0,3)]||null;
+  const i=VIN_ROK.indexOf(v[9]);let rok=null;
+  if(i>=0){rok=i<21?2010+i:2001+(i-21);if(rok>new Date().getFullYear()+1)rok-=30}
+  return {marka,rok};
+}
+/* z rozpoznanego tekstu wyciągamy kandydatów na VIN */
+function vinKandydaci(tekst){
+  const t=String(tekst||'').toUpperCase().replace(/[OQ]/g,'0').replace(/I/g,'1');
+  const wyn=new Map();
+  const dodaj=(v,pkt)=>{if(!vinPoprawny(v)||(v.match(/\d/g)||[]).length<4)return;let p=pkt;if(/\d{4}$/.test(v))p+=3;if(VIN_WMI[v.slice(0,3)])p+=3;if(vinSumaOk(v))p+=2;if(/[A-Z]/.test(v.slice(0,3)))p+=1;wyn.set(v,Math.max(wyn.get(v)||0,p))};
+  t.split(/\n+/).forEach(l=>{
+    const zw=l.replace(/[^A-Z0-9]/g,'');                 // linia bez spacji i kresek
+    for(let i=0;i+17<=zw.length;i++)dodaj(zw.slice(i,i+17),zw.length===17?4:1);
+    (l.match(/[A-Z0-9]{17}/g)||[]).forEach(v=>dodaj(v,3));
+  });
+  return [...wyn.entries()].sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+}
+let tesseractLadowanie=null;
+function wczytajTesseract(){
+  if(window.Tesseract)return Promise.resolve(window.Tesseract);
+  if(!tesseractLadowanie)tesseractLadowanie=new Promise((ok,blad)=>{
+    const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+    sc.onload=()=>ok(window.Tesseract);sc.onerror=()=>{tesseractLadowanie=null;blad(new Error('Nie udało się pobrać modułu rozpoznawania tekstu. Sprawdź internet.'))};
+    document.head.appendChild(sc);
+  });
+  return tesseractLadowanie;
+}
+/* stan okna skanera */
+let vinSkan=null;          // {img, cel:(vin)=>void, zazn:{x,y,w,h} w pikselach obrazu}
+function skanujVin(cel){
+  const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.setAttribute('capture','environment');
+  inp.onchange=()=>{const f=inp.files[0];if(f)vinZPliku(f,cel)};
+  inp.click();
+}
+function vinZPliku(f,cel){
+  const url=URL.createObjectURL(f), img=new Image();
+  img.onload=()=>{vinSkan={img,cel,zazn:null,url};vinOkno()};
+  img.onerror=()=>alert('Nie udało się otworzyć zdjęcia.');
+  img.src=url;
+}
+function vinOkno(){
+  pokazOkno('<div class="okno"><div class="oknoHead"><div class="nTyt">Skaner VIN</div><button class="nX" onclick="vinZamknij()" aria-label="Zamknij">✕</button></div>'
+    +'<div class="hint" style="margin-top:0">Przeciągnij palcem lub myszką prostokąt wokół numeru VIN – odczyt będzie dokładniejszy. Możesz też od razu kliknąć „Odczytaj”.</div>'
+    +'<div class="vinPodglad"><canvas id="vinCanvas"></canvas></div>'
+    +'<div id="vinWynik"></div>'
+    +'<div class="akcje"><button class="btn zolty" id="vinCzytaj" onclick="vinOdczytaj()">Odczytaj VIN</button>'
+    +'<button class="btn sec" onclick="skanujVin(vinSkan.cel)">Inne zdjęcie</button><button class="btn sec" onclick="vinZamknij()">Anuluj</button></div></div>');
+  const cv=$('vinCanvas'), img=vinSkan.img;
+  const maks=1400, sk=Math.min(1,maks/Math.max(img.naturalWidth,img.naturalHeight));
+  cv.width=Math.round(img.naturalWidth*sk);cv.height=Math.round(img.naturalHeight*sk);vinSkan.sk=sk;
+  vinRysuj();
+  let start=null;
+  const punkt=e=>{const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height}};
+  cv.onpointerdown=e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);start=punkt(e);vinSkan.zazn=null};
+  cv.onpointermove=e=>{if(!start)return;const p=punkt(e);vinSkan.zazn={x:Math.min(start.x,p.x),y:Math.min(start.y,p.y),w:Math.abs(p.x-start.x),h:Math.abs(p.y-start.y)};vinRysuj()};
+  cv.onpointerup=()=>{start=null;if(vinSkan.zazn&&(vinSkan.zazn.w<12||vinSkan.zazn.h<8))vinSkan.zazn=null;vinRysuj()};
+}
+function vinZamknij(){ if(vinSkan&&vinSkan.url)URL.revokeObjectURL(vinSkan.url); vinSkan=null; zamknijOkno() }
+function vinRysuj(){
+  const cv=$('vinCanvas');if(!cv||!vinSkan)return;
+  const c=cv.getContext('2d');c.drawImage(vinSkan.img,0,0,cv.width,cv.height);
+  const z=vinSkan.zazn;
+  if(z){c.fillStyle='rgba(0,0,0,.45)';c.fillRect(0,0,cv.width,z.y);c.fillRect(0,z.y+z.h,cv.width,cv.height);c.fillRect(0,z.y,z.x,z.h);c.fillRect(z.x+z.w,z.y,cv.width,z.h);
+    c.strokeStyle='#F4B400';c.lineWidth=Math.max(2,cv.width/300);c.strokeRect(z.x,z.y,z.w,z.h)}
+}
+/* wycinek zdjęcia → szarość + rozciągnięcie kontrastu; tekst ma mieć ~40 px wysokości */
+function vinObrazDoOcr(){
+  const img=vinSkan.img, sk=vinSkan.sk, z=vinSkan.zazn;
+  const src=z?{x:z.x/sk,y:z.y/sk,w:z.w/sk,h:z.h/sk}:{x:0,y:0,w:img.naturalWidth,h:img.naturalHeight};
+  let skala=z?Math.min(4,Math.max(1,1400/src.w)):Math.min(1,2000/Math.max(src.w,src.h));
+  const cv=document.createElement('canvas');cv.width=Math.round(src.w*skala);cv.height=Math.round(src.h*skala);
+  const c=cv.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(img,src.x,src.y,src.w,src.h,0,0,cv.width,cv.height);
+  const d=c.getImageData(0,0,cv.width,cv.height),p=d.data;let mn=255,mx=0;
+  for(let i=0;i<p.length;i+=4){const g=p[i]*0.299+p[i+1]*0.587+p[i+2]*0.114;p[i]=g;if(g<mn)mn=g;if(g>mx)mx=g}
+  const zakres=Math.max(1,mx-mn);
+  for(let i=0;i<p.length;i+=4){const g=(p[i]-mn)*255/zakres;p[i]=p[i+1]=p[i+2]=g}
+  c.putImageData(d,0,0);
+  return cv;
+}
+async function vinOdczytaj(){
+  if(!vinSkan)return;
+  const out=$('vinWynik'), btn=$('vinCzytaj');
+  btn.disabled=true;
+  const stan=t=>out.innerHTML='<div class="ecuSzukam"><span class="krecik"></span>'+t+'</div>';
+  let kandydaci=[], zrodlo='';
+  try{
+    // 1) kod kreskowy / DataMatrix
+    if('BarcodeDetector' in window){
+      stan('Szukam kodu kreskowego...');
+      try{
+        const bd=new BarcodeDetector({formats:['code_39','code_128','data_matrix','qr_code','pdf417','aztec']});
+        const kody=await bd.detect(vinSkan.zazn?vinObrazDoOcr():vinSkan.img);
+        kody.forEach(k=>vinKandydaci(k.rawValue).forEach(v=>{if(kandydaci.indexOf(v)<0)kandydaci.push(v)}));
+        if(kandydaci.length)zrodlo='z kodu kreskowego';
+      }catch(e){}
+    }
+    // 2) rozpoznawanie tekstu
+    if(!kandydaci.length){
+      stan(window.Tesseract?'Rozpoznaję tekst...':'Pobieram moduł rozpoznawania tekstu (tylko za pierwszym razem, ok. 5 MB)...');
+      const T=await wczytajTesseract();
+      stan('Rozpoznaję tekst...');
+      const w=await T.createWorker('eng');
+      try{
+        await w.setParameters({tessedit_char_whitelist:VIN_ZNAKI+'OIQ -',preserve_interword_spaces:'1'});
+        const r=await w.recognize(vinObrazDoOcr());
+        kandydaci=vinKandydaci(r.data&&r.data.text);
+        zrodlo='z tekstu na zdjęciu';
+      }finally{try{await w.terminate()}catch(e){}}
+    }
+  }catch(e){
+    btn.disabled=false;
+    out.innerHTML='<div class="ecuSiecBlad">'+esc(e.message||String(e))+'</div>';return;
+  }
+  btn.disabled=false;
+  if(!kandydaci.length){
+    out.innerHTML='<div class="ecuSiecBlad">Nie znalazłem numeru VIN. Zaznacz ciaśniej sam numer, zrób ostrzejsze zdjęcie (bez odblasków) albo wpisz go ręcznie.</div>';return;
+  }
+  vinPokazWynik(kandydaci,zrodlo);
+}
+function vinPokazWynik(k,zrodlo){
+  const v=k[0], o=vinOpis(v);
+  $('vinWynik').innerHTML='<div class="vinWynik"><label for="vinPole">Odczytany VIN ('+zrodlo+') – sprawdź z oryginałem</label>'
+    +'<input id="vinPole" class="mono wielkie vinDuzy" maxlength="17" value="'+esc(v)+'" oninput="this.value=this.value.toUpperCase();vinSprawdzPole()">'
+    +'<div class="hint" id="vinInfo"></div>'
+    +(k.length>1?'<div class="hint">Inne możliwe odczyty: '+k.slice(1,4).map(x=>'<button class="link mono" onclick="$(\'vinPole\').value=\''+x+'\';vinSprawdzPole()">'+x+'</button>').join(' ')+'</div>':'')
+    +'<div class="akcje"><button class="btn zolty" onclick="vinUzyj()">Wpisz ten VIN</button></div></div>';
+  $('vinCzytaj').textContent='Odczytaj ponownie';$('vinCzytaj').className='btn sec';
+  vinSprawdzPole();
+}
+function vinSprawdzPole(){
+  const v=$('vinPole').value.trim(), o=vinOpis(v), info=$('vinInfo');
+  if(!vinPoprawny(v)){info.innerHTML='<span class="ecuNiepewne">VIN ma 17 znaków i nie zawiera liter I, O ani Q ('+v.length+'/17).</span>';return}
+  info.textContent=[o.marka&&'Producent: '+o.marka,o.rok&&'rok modelowy wg VIN: '+o.rok+' (orientacyjnie)'].filter(Boolean).join(', ')||'Format poprawny.';
+}
+function vinUzyj(){
+  const v=$('vinPole').value.trim().toUpperCase();
+  if(!vinPoprawny(v)&&!confirm('Ten numer nie wygląda na poprawny VIN. Wpisać mimo to?'))return;
+  const cel=vinSkan&&vinSkan.cel;vinZamknij();
+  if(cel)cel(v);
+}
+/* pole VIN w formularzu auta */
+function skanujVinAuta(){
+  skanujVin(v=>{
+    $('v_vin').value=v;$('v_vin').dispatchEvent(new Event('input',{bubbles:true}));
+    const o=vinOpis(v);
+    if(o&&o.marka&&!$('v_make').value)$('v_make').value=o.marka;
+    if(o&&o.rok&&!$('v_year').value)$('v_year').value=o.rok;
+    pokazZapis('Wpisano VIN',v,true,'⟳ ');
+  });
+}
+/* w protokole: auto bez VIN – skanujemy i zapisujemy w danych auta */
+function skanujVinProtokol(){
+  const v=db.cars.find(c=>c.id===$('p_car').value);if(!v)return alert('Najpierw wybierz samochód.');
+  skanujVin(vin=>{v.vin=vin;save();protAutoZmiana(true);refreshAll();pokazZapis('Zapisano VIN',vin+' w danych auta',true,'⟳ ')});
 }
 
 /* tablica rejestracyjna – tak rozpoznajemy auta w całym programie */
@@ -3017,6 +3841,7 @@ function carCard(id){
      </div>
    </div>
    <div class="akcje">
+     <button class="btn zolty" onclick="nowyProtokolDla('${id}')"><svg class="ic"><use href="#i-protokol"/></svg>Przyjmij auto</button>
      <button class="btn" onclick="newEstimateFor('${id}')">Nowy kosztorys</button>
      <button class="btn sec" onclick="newQuoteFor('${id}')">Nowa wycena</button>
      <button class="btn sec" onclick="newDynoFor('${id}')">Nowy raport mocy</button>
@@ -3028,6 +3853,10 @@ function carCard(id){
    ${ests.slice().reverse().map(e=>`<tr><td>${esc(e.number)}${e.label?' <span class="hint">'+esc(e.label)+'</span>':''}</td>
    <td>${esc(e.date)}</td><td><b>${money(estTotal(e))}</b></td>
    <td><button class="btn small sec" onclick="editEstimate('${e.id}')">Otwórz</button></td></tr>`).join('')}</tbody></table>`:'<div class="pusto">Brak kosztorysów dla tego auta.</div>'}</div>
+   ${(()=>{const pr=protokoly().filter(p=>p.carId===id);return `<h4>Protokoły przyjęcia (${pr.length})</h4>
+   <div class="miniBox">${pr.length?`<table class="lista"><thead><tr><th>Numer</th><th>Data</th><th>Rodzaj</th><th></th></tr></thead><tbody>
+   ${pr.slice().reverse().map(p=>`<tr><td>${esc(p.numer)}</td><td>${esc(p.data||'')}</td><td>${p.typ==='tuning'?'Chiptuning':'Naprawa'}</td>
+   <td><button class="btn small sec" onclick="editProtokol('${p.id}')">Otwórz</button> <button class="btn small sec" onclick="drukujProtokol('${p.id}')">PDF</button></td></tr>`).join('')}</tbody></table>`:'<div class="pusto">Brak protokołów przyjęcia.</div>'}</div>`})()}
    <h4>Przebiegi</h4>
    ${histMileage(v,ests)}
    <h4>Raporty mocy (${reps.length})</h4>
@@ -3077,6 +3906,7 @@ function delCar(id){
   if(db.estimates.some(e=>e.carId===id))return alert('Do auta są przypisane kosztorysy.');
   if(db.dynos.some(d=>d.carId===id))return alert('Do auta są przypisane raporty mocy – usuń je najpierw.');
   if(db.quotes.some(q=>q.carId===id))return alert('Do auta są przypisane wyceny – usuń je najpierw.');
+  if(protokoly().some(p=>p.carId===id))return alert('Do auta są przypisane protokoły przyjęcia – usuń je najpierw.');
   if(confirm('Usunąć samochód?')){db.cars=db.cars.filter(c=>c.id!==id);save();refreshAll()}
 }
 function renderCars(q=''){
@@ -3859,6 +4689,7 @@ function newDynoFor(carId){
 const sFields=['name','header','address','nip','phone','phone2','web','fb','ig','promo','promosep','hdrfont','bodyfont','hdrsize','hdrspace','eststyle','estcolor','qrs'];
 const sCensor=['cvx','cvy','cvw','cvh','wma','wms','socs','socf','socg'];
 function loadSettings(){
+  try{wczytajKlauzule()}catch(e){}
   sFields.forEach(f=>$('s_'+f).value=db.settings[f]??'');
   sCensor.forEach(f=>$('s_'+f).value=db.settings[f]??'');
   const lp=$('logoPrev'),fp=$('fbPrev'),ip=$('igPrev');
@@ -7636,9 +8467,10 @@ function refreshAll(){
   const vOpts=db.cars.map(v=>`<option value="${v.id}">${esc(carLabel(v))} – ${esc(clientOf(v.clientId).name)}</option>`).join('');
   const ec=$('e_car').value;$('e_car').innerHTML='<option value="">-- wybierz --</option>'+vOpts;$('e_car').value=ec;
   const dc=$('d_car').value;$('d_car').innerHTML='<option value="">-- ręcznie --</option>'+vOpts;$('d_car').value=dc;
+  const pc=$('p_car').value;$('p_car').innerHTML='<option value="">-- wybierz --</option>'+vOpts;$('p_car').value=pc;
   const qc=$('q_car')?$('q_car').value:'';
   if($('q_car')){$('q_car').innerHTML='<option value="">-- wybierz --</option>'+vOpts;$('q_car').value=qc;}
-  renderClients();renderCars();renderEstimates();renderDynos();renderQuotes();
+  renderClients();renderCars();renderEstimates();renderDynos();renderQuotes();try{renderProtokoly()}catch(e){}
   try{liczniki()}catch(e){}
   try{renderLiczniki(false)}catch(e){}
 }
@@ -7697,7 +8529,7 @@ window.addEventListener('beforeunload',function(e){
    START: logowanie → wczytanie danych z chmury
    ============================================================ */
 /* otwarcie wpisu do edycji przełącza sekcję w tryb edytora */
-['editClient','editCar','editEstimate','newEstimateFor','editQuote','newQuoteFor','openDyno','newDynoFor','quoteToEstimate'].forEach(function(n){
+['editClient','editCar','editEstimate','newEstimateFor','editQuote','newQuoteFor','openDyno','newDynoFor','quoteToEstimate','editProtokol','nowyProtokolDla'].forEach(function(n){
   const f=window[n]; if(typeof f!=='function')return;
   window[n]=function(){
     const s=sekcjaAktywna();
