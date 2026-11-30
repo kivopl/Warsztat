@@ -201,6 +201,7 @@ table.edycja td:last-child .btn:hover{color:var(--blad);border-color:var(--blad)
 .q_lp{color:var(--blady);font-size:12.5px}
 .q_val{font-variant-numeric:tabular-nums;font-weight:600}
 #qRows tr:not(.wybrana){opacity:.55}
+#quotes.upusc .formCard{outline:3px dashed var(--sygnal);outline-offset:4px}
 #qRows tr.wybrana td:first-child{box-shadow:inset 4px 0 0 var(--ok)}
 #qRows input.q_st{width:22px;height:22px;accent-color:var(--ok)}
 
@@ -866,12 +867,13 @@ mark{background:var(--sygnalJasny);color:inherit;border-radius:3px;padding:0 1px
       </div>
 
       <div class="pasekNarzedzi">
-        <button class="btn" onclick="openQuotePaste()">Wklej pozycje z PDF-a</button>
+        <label class="btn plikBtn" title="Plik PDF koszyka z katalogu części (np. Auto Partner)"><input type="file" id="q_pdf" accept="application/pdf,.pdf" onchange="wczytajKoszykPdf(this.files[0]);this.value=''">Wczytaj koszyk z PDF</label>
         <button class="btn sec" onclick="applyMarginAll()">Nalicz marżę wszystkim</button>
         <button class="btn sec" onclick="zaznaczWszystkie(true)">Zaznacz wszystkie</button>
         <button class="btn sec" onclick="zaznaczWszystkie(false)">Odznacz wszystkie</button>
-        <span class="hint" id="qStatus"></span>
       </div>
+      <div class="hint" id="qStatus"></div>
+      <div class="hint">Możesz też przeciągnąć plik PDF na formularz wyceny. <span class="link" onclick="openQuotePaste()">Wklej tekst ręcznie</span>, jeśli PDF ma inny układ.</div>
 
       <div id="pasteBox" class="ramkaWew" style="display:none">
         <label for="pasteArea">Tekst skopiowany z PDF-a koszyka</label>
@@ -888,8 +890,8 @@ mark{background:var(--sygnalJasny);color:inherit;border-radius:3px;padding:0 1px
       <div class="tabWiersze">
         <div class="tabNag"><h4>Pozycje</h4><span class="hint" id="qCount"></span></div>
         <table class="edycja tabWyc"><thead><tr>
-          <th width="34">Lp.</th><th>Nazwa produktu</th><th width="120">Kod produktu</th><th width="130">Producent</th><th width="66">Ilość</th>
-          <th width="100">Zakup brutto</th><th width="100">Cena dla klienta</th><th width="100">Wartość</th><th width="44">W kosztorysie</th><th width="40"></th>
+          <th width="30">Lp.</th><th>Nazwa produktu</th><th width="112">Kod produktu</th><th width="118">Producent</th><th width="58">Ilość</th>
+          <th width="86">Zakup brutto</th><th width="86">Cena dla klienta</th><th width="92">Wartość</th><th width="44">W kosztorysie</th><th width="40"></th>
         </tr></thead><tbody id="qRows"></tbody></table>
         <button class="btn sec small" onclick="quoteRow()"><svg class="ic"><use href="#i-plus"/></svg>Dodaj pozycję</button>
       </div>
@@ -1017,10 +1019,10 @@ mark{background:var(--sygnalJasny);color:inherit;border-radius:3px;padding:0 1px
           </select></div>
       </div>
       <div class="grid wyniki">
-        <div><label for="d_hpBefore">Moc seryjna (KM)</label><input id="d_hpBefore" type="number" inputmode="numeric" oninput="trybPomiaru()"></div>
-        <div><label for="d_hpAfter" id="lbl_hpAfter">Moc po tuningu (KM)</label><input id="d_hpAfter" type="number" inputmode="numeric"></div>
-        <div><label for="d_nmBefore">Moment seryjny (Nm)</label><input id="d_nmBefore" type="number" inputmode="numeric"></div>
-        <div><label for="d_nmAfter" id="lbl_nmAfter">Moment po tuningu (Nm)</label><input id="d_nmAfter" type="number" inputmode="numeric"></div>
+        <div><label for="d_hpBefore">Moc seryjna (KM)</label><input id="d_hpBefore" type="number" step="any" inputmode="decimal" oninput="trybPomiaru()"></div>
+        <div><label for="d_hpAfter" id="lbl_hpAfter">Moc po tuningu (KM)</label><input id="d_hpAfter" type="number" step="any" inputmode="decimal"></div>
+        <div><label for="d_nmBefore">Moment seryjny (Nm)</label><input id="d_nmBefore" type="number" step="any" inputmode="decimal"></div>
+        <div><label for="d_nmAfter" id="lbl_nmAfter">Moment po tuningu (Nm)</label><input id="d_nmAfter" type="number" step="any" inputmode="decimal"></div>
       </div>
       <script>
       // odświeżanie trybu przy każdej zmianie pól pomiaru
@@ -2047,7 +2049,7 @@ function clientCard(id){
    <td><b>${money(estTotal(e))}</b></td><td><button class="btn small sec" onclick="editEstimate('${e.id}')">Otwórz</button></td></tr>`).join('')}</tbody></table>`:'<div class="pusto">Brak kosztorysów.</div>'}</div>
    <h4>Raporty mocy (${reps.length})</h4>
    <div class="miniBox">${reps.length?`<table class="lista"><thead><tr><th>Data</th><th>Auto</th><th>Moc</th><th></th></tr></thead><tbody>
-   ${reps.map(d=>`<tr><td>${esc(d.date)}</td><td>${esc(d.carDesc)}</td><td>${esc(d.hpBefore||'-')} → <b>${esc(d.hpAfter||'-')}</b> KM</td>
+   ${reps.map(d=>`<tr><td>${esc(d.date)}</td><td>${esc(d.carDesc)}</td><td>${wartMocy(d.hpBefore)} → <b>${wartMocy(d.hpAfter)}</b> KM</td>
    <td><button class="btn small sec" onclick="openDyno('${d.id}')">Otwórz</button></td></tr>`).join('')}</tbody></table>`:'<div class="pusto">Brak pomiarów mocy.</div>'}</div>
    <h4>Wyceny (${quot.length})</h4>
    <div class="miniBox">${quot.length?`<table class="lista"><thead><tr><th>Nazwa</th><th>Data</th><th>Auto</th><th>Dla klienta</th><th></th></tr></thead><tbody>
@@ -2183,7 +2185,7 @@ function carCard(id){
    ${histMileage(v,ests)}
    <h4>Raporty mocy (${reps.length})</h4>
    <div class="miniBox">${reps.length?`<table class="lista"><thead><tr><th>Data</th><th>Moc</th><th>Bieg</th><th></th></tr></thead><tbody>
-   ${reps.map(d=>`<tr><td>${esc(d.date)}</td><td>${esc(d.hpBefore||'-')} → <b>${esc(d.hpAfter||'-')}</b> KM</td><td>${esc(d.gear||'')}</td>
+   ${reps.map(d=>`<tr><td>${esc(d.date)}</td><td>${wartMocy(d.hpBefore)} → <b>${wartMocy(d.hpAfter)}</b> KM</td><td>${esc(d.gear||'')}</td>
    <td><button class="btn small sec" onclick="openDyno('${d.id}')">Otwórz</button></td></tr>`).join('')}</tbody></table>`:'<div class="pusto">Brak pomiarów mocy.</div>'}</div>
    <h4>Wyceny (${quot.length})</h4>
    <div class="miniBox">${quot.length?`<table class="lista"><thead><tr><th>Nazwa</th><th>Data</th><th>Dla klienta</th><th></th></tr></thead><tbody>
@@ -2887,8 +2889,8 @@ function renderDynos(q){
     <td><span class="link" onclick="openDyno('${d.id}')">${esc(d.carDesc||carLabel(v))}</span> <span class="hint">${esc(d.date||'')}</span></td>
     <td>${esc(d.date||'')}</td>
     <td>${tablica(d.reg)}</td>
-    <td>${esc(d.hpBefore||'-')} → <b>${esc(d.hpAfter||'-')}</b> KM</td>
-    <td>${esc(d.nmBefore||'-')} → <b>${esc(d.nmAfter||'-')}</b> Nm</td>
+    <td>${wartMocy(d.hpBefore)} → <b>${wartMocy(d.hpAfter)}</b> KM</td>
+    <td>${wartMocy(d.nmBefore)} → <b>${wartMocy(d.nmAfter)}</b> Nm</td>
     <td>${esc(d.gear||'')}</td>
     <td>${esc(c||'')}</td>
     <td><button class="btn small sec" onclick="openDyno('${d.id}')">Otwórz</button>
@@ -3301,6 +3303,349 @@ function quoteImportRows(text){
   return items;
 }
 
+/* ============================================================
+   CZYTNIK PDF – wyciąga tekst razem z położeniem na stronie.
+   Wystarcza do koszyków z katalogów części (tekst + tabela).
+   Nie korzysta z bibliotek; rozpakowanie strumieni: DecompressionStream.
+   ============================================================ */
+async function inflatePdf(u8){
+  // zlib (FlateDecode); część plików ma śmieci na końcu – czytamy ile się da
+  const ds=new DecompressionStream('deflate');
+  const w=ds.writable.getWriter();
+  w.write(u8).catch(()=>{});w.close().catch(()=>{});
+  const r=ds.readable.getReader(), kaw=[];let dl=0;
+  try{for(;;){const {done,value}=await r.read();if(done)break;kaw.push(value);dl+=value.length}}catch(e){if(!dl)throw e}
+  const out=new Uint8Array(dl);let o=0;for(const k of kaw){out.set(k,o);o+=k.length}
+  return out;
+}
+function bajtyNaTekst(u8){let s='';for(let i=0;i<u8.length;i+=8192)s+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));return s}
+
+class PdfPlik{
+  constructor(u8,inflate){
+    this.u8=u8;this.S=bajtyNaTekst(u8);this.inflate=inflate||inflatePdf;this.off={};this.cache={};
+    const re=/(\d+)\s+(\d+)\s+obj\b/g;let m;
+    while((m=re.exec(this.S)))this.off[m[1]]=m.index+m[0].length;   // późniejsze wystąpienie = nowsza wersja
+  }
+  /* --- prosty parser wartości PDF --- */
+  _bialy(i){const S=this.S;for(;;){while(i<S.length&&/[\s\0]/.test(S[i]))i++;if(S[i]==='%'){while(i<S.length&&S[i]!=='\n'&&S[i]!=='\r')i++;continue}return i}}
+  wartosc(i){
+    const S=this.S;i=this._bialy(i);const c=S[i];
+    if(c==='<'&&S[i+1]==='<'){
+      const d={};i+=2;
+      for(;;){i=this._bialy(i);if(S[i]==='>'&&S[i+1]==='>'){i+=2;break}
+        const k=this.wartosc(i);i=k.i;const v=this.wartosc(i);i=v.i;d[k.v.n]=v.v}
+      return {v:d,i};
+    }
+    if(c==='['){const a=[];i++;for(;;){i=this._bialy(i);if(S[i]===']'){i++;break}const v=this.wartosc(i);a.push(v.v);i=v.i}return {v:a,i}}
+    if(c==='/'){let j=i+1;while(j<S.length&&!/[\s\/\[\]<>()\{\}%]/.test(S[j]))j++;return {v:{n:S.slice(i+1,j).replace(/#([0-9a-f]{2})/gi,(_,h)=>String.fromCharCode(parseInt(h,16)))},i:j}}
+    if(c==='('){const r=this._lit(S,i);return {v:{s:r.s},i:r.i}}
+    if(c==='<'){const j=S.indexOf('>',i);return {v:{s:hexNaBajty(S.slice(i+1,j))},i:j+1}}
+    const m=/^[+-]?(\d+\.?\d*|\.\d+)/.exec(S.slice(i,i+40));
+    if(m){
+      const r=/^(\d+)\s+(\d+)\s+R\b/.exec(S.slice(i,i+40));
+      if(r)return {v:{ref:+r[1]},i:i+r[0].length};
+      return {v:parseFloat(m[0]),i:i+m[0].length};
+    }
+    const w=/^[a-zA-Z]+/.exec(S.slice(i,i+10));
+    if(w)return {v:w[0]==='true'?true:w[0]==='false'?false:null,i:i+w[0].length};
+    return {v:null,i:i+1};
+  }
+  _lit(S,i){
+    let s='',d=0;i++;
+    for(;i<S.length;i++){
+      const c=S[i];
+      if(c==='\\'){const n=S[++i];
+        if(n==='n')s+='\n';else if(n==='r')s+='\r';else if(n==='t')s+='\t';else if(n==='b')s+='\b';else if(n==='f')s+='\f';
+        else if(/[0-7]/.test(n)){let o=n;while(o.length<3&&/[0-7]/.test(S[i+1]))o+=S[++i];s+=String.fromCharCode(parseInt(o,8)&255)}
+        else if(n==='\r'){if(S[i+1]==='\n')i++}else if(n==='\n'){}else s+=n;continue}
+      if(c==='('){d++;s+=c;continue}
+      if(c===')'){if(d===0)return {s,i:i+1};d--;s+=c;continue}
+      s+=c;
+    }
+    return {s,i};
+  }
+  obiekt(n){
+    if(n in this.cache)return this.cache[n];
+    const o=this.off[n];if(o==null)return null;
+    const v=this.wartosc(o);let wynik=v.v;
+    let i=this._bialy(v.i);
+    if(this.S.startsWith('stream',i)){
+      i+=6;if(this.S[i]==='\r')i++;if(this.S[i]==='\n')i++;
+      let dl=wynik.Length;if(dl&&dl.ref!=null)dl=this.obiekt(dl.ref);
+      if(typeof dl!=='number'||this.S.slice(i+dl,i+dl+30).indexOf('endstream')<0)dl=this.S.indexOf('endstream',i)-i;
+      wynik={slownik:wynik,dane:this.u8.subarray(i,i+dl)};
+    }
+    this.cache[n]=wynik;return wynik;
+  }
+  r(v){return (v&&v.ref!=null)?this.obiekt(v.ref):v}
+  async strumien(v){
+    const o=this.r(v);if(!o||!o.dane)return new Uint8Array(0);
+    let f=o.slownik.Filter;f=Array.isArray(f)?f.map(x=>x.n):f?[f.n]:[];
+    let d=o.dane;
+    for(const x of f){ if(x==='FlateDecode')d=await this.inflate(d); else throw new Error('Nieobsługiwany filtr '+x) }
+    return d;
+  }
+  strony(){
+    let kat=null;
+    for(const n in this.off){const o=this.obiekt(n);if(o&&o.Type&&o.Type.n==='Catalog'){kat=o;break}}
+    if(!kat)throw new Error('To nie wygląda na poprawny plik PDF.');
+    const wynik=[];
+    const idz=(wezel,dzied)=>{
+      wezel=this.r(wezel);if(!wezel)return;
+      const d={Resources:wezel.Resources||dzied.Resources,Rotate:wezel.Rotate!=null?wezel.Rotate:dzied.Rotate,MediaBox:wezel.MediaBox||dzied.MediaBox};
+      if(wezel.Type&&wezel.Type.n==='Pages'||wezel.Kids)(this.r(wezel.Kids)||[]).forEach(k=>idz(k,d));
+      else wynik.push({...d,Contents:wezel.Contents});
+    };
+    idz(kat.Pages,{});
+    return wynik;
+  }
+  /* --- czcionki: kody → tekst --- */
+  async czcionka(ref){
+    const f=this.r(ref)||{};
+    if(f._gotowa)return f._gotowa;
+    const cz={dwuB:f.Subtype&&f.Subtype.n==='Type0',mapa:new Map(),szer:new Map(),dw:1000};
+    if(f.ToUnicode){
+      const t=bajtyNaTekst(await this.strumien(f.ToUnicode));
+      const hex=h=>parseInt(h,16);
+      const uni=h=>{let s='';for(let i=0;i+3<h.length;i+=4)s+=String.fromCharCode(parseInt(h.substr(i,4),16));return s};
+      t.replace(/beginbfchar([\s\S]*?)endbfchar/g,(_,b)=>{b.replace(/<([0-9a-fA-F]+)>\s*<([0-9a-fA-F]*)>/g,(_2,a,c)=>{cz.mapa.set(hex(a),uni(c));return ''});return ''});
+      t.replace(/beginbfrange([\s\S]*?)endbfrange/g,(_,b)=>{
+        b.replace(/<([0-9a-fA-F]+)>\s*<([0-9a-fA-F]+)>\s*(<[0-9a-fA-F]*>|\[[^\]]*\])/g,(_2,lo,hi,d)=>{
+          lo=hex(lo);hi=hex(hi);
+          if(d[0]==='['){const l=d.match(/<([0-9a-fA-F]*)>/g)||[];for(let k=lo;k<=hi&&k-lo<l.length;k++)cz.mapa.set(k,uni(l[k-lo].slice(1,-1)))}
+          else{const baza=d.slice(1,-1);const pocz=uni(baza);const ost=pocz.charCodeAt(pocz.length-1);
+            for(let k=lo;k<=hi;k++)cz.mapa.set(k,pocz.slice(0,-1)+String.fromCharCode(ost+(k-lo)))}
+          return '';});return '';
+      });
+    }
+    if(cz.dwuB){
+      const pot=this.r((this.r(f.DescendantFonts)||[])[0])||{};
+      if(pot.DW!=null)cz.dw=pot.DW;
+      const W=this.r(pot.W)||[];
+      for(let i=0;i<W.length;){
+        const a=W[i],b=this.r(W[i+1]);
+        if(Array.isArray(b)){b.forEach((w,k)=>cz.szer.set(a+k,w));i+=2}
+        else{for(let k=a;k<=b;k++)cz.szer.set(k,W[i+2]);i+=3}
+      }
+    }else{
+      const fc=f.FirstChar||0;(this.r(f.Widths)||[]).forEach((w,k)=>cz.szer.set(fc+k,w));cz.dw=500;
+    }
+    cz.dekoduj=s=>{
+      const kody=[];
+      if(cz.dwuB)for(let i=0;i+1<s.length;i+=2)kody.push(s.charCodeAt(i)<<8|s.charCodeAt(i+1));
+      else for(let i=0;i<s.length;i++)kody.push(s.charCodeAt(i));
+      return kody;
+    };
+    f._gotowa=cz;return cz;
+  }
+  /* --- interpretacja treści strony --- */
+  async tekstStrony(st){
+    const wynik=[];
+    const box=st.MediaBox||[0,0,595,842], rot=((st.Rotate||0)%360+360)%360;
+    const Wb=box[2]-box[0], Hb=box[3]-box[1];
+    const naWidok=(x,y)=>{          // współrzędne „jak widać na ekranie”: X w prawo, Y w dół
+      x-=box[0];y-=box[1];
+      if(rot===90)return [y,x];
+      if(rot===180)return [Wb-x,y];
+      if(rot===270)return [Hb-y,Wb-x];
+      return [x,Hb-y];
+    };
+    const mnoz=(a,b)=>[a[0]*b[0]+a[1]*b[2],a[0]*b[1]+a[1]*b[3],a[2]*b[0]+a[3]*b[2],a[2]*b[1]+a[3]*b[3],a[4]*b[0]+a[5]*b[2]+b[4],a[4]*b[1]+a[5]*b[3]+b[5]];
+    const wykonaj=async(dane,zasoby,ctm0)=>{
+      const S=typeof dane==='string'?dane:bajtyNaTekst(dane);
+      const fonty=this.r((this.r(zasoby)||{}).Font)||{}, xo=this.r((this.r(zasoby)||{}).XObject)||{};
+      let gs={ctm:ctm0.slice()}, stos=[];
+      let Tm=[1,0,0,1,0,0],Tlm=[1,0,0,1,0,0],cz=null,fs=10,Tc=0,Tw=0,Th=1,TL=0;
+      const op=[];
+      const pisz=async(s)=>{
+        if(!cz)return;
+        const kody=cz.dekoduj(s);let txt='';
+        const M=mnoz(Tm,gs.ctm);
+        const [X,Y]=naWidok(M[4],M[5]);
+        const rozm=Math.hypot(M[2],M[3])*fs;
+        for(const k of kody){
+          txt+=cz.mapa.has(k)?cz.mapa.get(k):(cz.dwuB?'':String.fromCharCode(k));
+          const w=(cz.szer.has(k)?cz.szer.get(k):cz.dw)/1000;
+          const tx=(w*fs+Tc+(!cz.dwuB&&k===32?Tw:0))*Th;
+          Tm=mnoz([1,0,0,1,tx,0],Tm);
+        }
+        const M2=mnoz(Tm,gs.ctm);const [X2]=naWidok(M2[4],M2[5]);
+        if(txt.trim())wynik.push({t:txt,x:Math.min(X,X2),w:Math.abs(X2-X),y:Y,s:rozm});
+      };
+      let i=0;
+      const N=S.length;
+      while(i<N){
+        const c=S[i];
+        if(/[\s\0]/.test(c)){i++;continue}
+        if(c==='%'){while(i<N&&S[i]!=='\n')i++;continue}
+        if(c==='('||c==='['||c==='/'||(c==='<')||/[\d.+-]/.test(c)){
+          if(c==='['){ // tablica TJ
+            const a=[];i++;
+            for(;;){while(i<N&&/[\s\0]/.test(S[i]))i++;if(S[i]===']'){i++;break}
+              if(S[i]==='('){const r=this._lit(S,i);a.push({s:r.s});i=r.i}
+              else if(S[i]==='<'){const j=S.indexOf('>',i);a.push({s:hexNaBajty(S.slice(i+1,j))});i=j+1}
+              else{const m=/^[+-]?(\d+\.?\d*|\.\d+)/.exec(S.slice(i,i+30));if(m){a.push(parseFloat(m[0]));i+=m[0].length}else i++}}
+            op.push(a);continue;
+          }
+          if(c==='<'&&S[i+1]==='<'){const v=this.wartoscZ(S,i);op.push(v.v);i=v.i;continue}
+          if(c==='('){const r=this._lit(S,i);op.push({s:r.s});i=r.i;continue}
+          if(c==='<'){const j=S.indexOf('>',i);op.push({s:hexNaBajty(S.slice(i+1,j))});i=j+1;continue}
+          if(c==='/'){let j=i+1;while(j<N&&!/[\s\/\[\]<>()]/.test(S[j]))j++;op.push({n:S.slice(i+1,j)});i=j;continue}
+          const m=/^[+-]?(\d+\.?\d*|\.\d+)/.exec(S.slice(i,i+30));
+          if(m){op.push(parseFloat(m[0]));i+=m[0].length;continue}
+        }
+        let j=i;while(j<N&&!/[\s\0\[\]<>()\/%]/.test(S[j]))j++;
+        if(j===i){i++;continue}
+        const o=S.slice(i,j);i=j;
+        const a=op.splice(0);
+        switch(o){
+          case 'q':stos.push({ctm:gs.ctm.slice()});break;
+          case 'Q':if(stos.length)gs=stos.pop();break;
+          case 'cm':gs.ctm=mnoz(a.slice(-6),gs.ctm);break;
+          case 'BT':Tm=[1,0,0,1,0,0];Tlm=[1,0,0,1,0,0];break;
+          case 'Tf':cz=await this.czcionka(fonty[a[0].n]);fs=a[1];break;
+          case 'Tc':Tc=a[0];break;case 'Tw':Tw=a[0];break;case 'Tz':Th=a[0]/100;break;case 'TL':TL=a[0];break;
+          case 'Td':Tlm=mnoz([1,0,0,1,a[0],a[1]],Tlm);Tm=Tlm.slice();break;
+          case 'TD':TL=-a[1];Tlm=mnoz([1,0,0,1,a[0],a[1]],Tlm);Tm=Tlm.slice();break;
+          case 'Tm':Tlm=a.slice(-6);Tm=Tlm.slice();break;
+          case 'T*':Tlm=mnoz([1,0,0,1,0,-TL],Tlm);Tm=Tlm.slice();break;
+          case 'Tj':await pisz(a[0].s);break;
+          case "'":Tlm=mnoz([1,0,0,1,0,-TL],Tlm);Tm=Tlm.slice();await pisz(a[0].s);break;
+          case '"':Tw=a[0];Tc=a[1];Tlm=mnoz([1,0,0,1,0,-TL],Tlm);Tm=Tlm.slice();await pisz(a[2].s);break;
+          case 'TJ':{
+            // fragmenty TJ: duży odstęp traktujemy jako spację
+            let pierwszy=true,buf='';
+            for(const el of a[0]){
+              if(typeof el==='number'){
+                Tm=mnoz([1,0,0,1,-el/1000*fs*Th,0],Tm);
+                if(el<-250&&cz&&!cz.dwuB){ }
+              }else await pisz(el.s);
+            }
+            break;}
+          case 'Do':{
+            const x=this.r(xo[a[0].n]);
+            if(x&&x.slownik&&x.slownik.Subtype&&x.slownik.Subtype.n==='Form'){
+              const mtx=x.slownik.Matrix||[1,0,0,1,0,0];
+              await wykonaj(await this.strumien(x),x.slownik.Resources||zasoby,mnoz(mtx,gs.ctm));
+            }
+            break;}
+          case 'BI':{const k=S.indexOf('EI',i);i=k<0?N:k+2;break}
+        }
+      }
+    };
+    const tresc=this.r(st.Contents);
+    const lista=Array.isArray(tresc)?tresc:[st.Contents];
+    let calosc='';
+    for(const c of lista){calosc+=bajtyNaTekst(await this.strumien(c))+'\n'}
+    await wykonaj(calosc,st.Resources,[1,0,0,1,0,0]);
+    return wynik;
+  }
+  wartoscZ(S,i){const stare=this.S;this.S=S;try{return this.wartosc(i)}finally{this.S=stare}}
+}
+function hexNaBajty(h){h=h.replace(/[^0-9a-fA-F]/g,'');if(h.length%2)h+='0';let s='';for(let i=0;i<h.length;i+=2)s+=String.fromCharCode(parseInt(h.substr(i,2),16));return s}
+
+async function czytajPdfTekst(u8,inflate){
+  const p=new PdfPlik(u8,inflate);
+  const strony=p.strony(), wynik=[];
+  for(let i=0;i<strony.length;i++)wynik.push(await p.tekstStrony(strony[i]));
+  return wynik;
+}
+/* ============================================================
+   KOSZYK Z KATALOGU CZĘŚCI (PDF) → pozycje wyceny
+   Kolumny rozpoznajemy po nagłówkach, wiersze po ilości.
+   Teksty łamane na kilka linii składamy z powrotem.
+   ============================================================ */
+const KOSZYK_KOLUMNY=[
+  ['ilosc',/^ilo[śs][ćc]$/i],
+  ['kod',/^kod produktu$/i],
+  ['prodkod',/^producent\s*\/\s*kod produktu$/i],
+  ['grupa',/^grupa$/i],
+  ['opis',/^opis produktu$/i],
+  ['netto',/^zakup netto$/i],
+  ['brutto',/^zakup brutto$/i],
+  ['snetto',/^suma\s*\(netto\)$/i],
+  ['sbrutto',/^suma\s*\(brutto\)$/i]
+];
+const kwotaPL=t=>{const m=/-?\d[\d\s .]*(,\d+)?/.exec(String(t||''));if(!m)return 0;return parseFloat(m[0].replace(/[\s ]/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'))||0};
+
+function pozycjeZKoszyka(strony){
+  const wynik=[], problemy=[];let razemPdf=null;
+  strony.forEach((el,nrStr)=>{
+    const sr=e=>e.x+(e.w||0)/2;
+    // 1) nagłówki kolumn
+    const nag={};
+    el.forEach(e=>{const t=e.t.replace(/\s+/g,' ').trim();KOSZYK_KOLUMNY.forEach(([k,re])=>{if(re.test(t)&&!nag[k])nag[k]=e})});
+    if(!nag.ilosc||!nag.brutto||!(nag.opis||nag.grupa))return;
+    const kolumny=Object.keys(nag).map(k=>({k,x:sr(nag[k])}));
+    const yNag=Math.max(...Object.values(nag).map(e=>e.y));
+    // 2) koniec tabeli: „Razem:”, „Strona …”
+    let yKon=Infinity;
+    el.forEach(e=>{if(e.y>yNag&&/^(razem|strona\s+\d)/i.test(e.t.trim()))yKon=Math.min(yKon,e.y-1);
+      if(/^razem\s*:/i.test(e.t.trim()))razemPdf=kwotaPL(e.t)});
+    const wTabeli=el.filter(e=>e.y>yNag+2&&e.y<yKon);
+    const kolumnaDla=e=>{let best=null,d=Infinity;kolumny.forEach(c=>{const dd=Math.abs(sr(e)-c.x);if(dd<d){d=dd;best=c.k}});return best};
+    // 3) początki wierszy: liczba w kolumnie „Ilość”
+    const starty=wTabeli.filter(e=>kolumnaDla(e)==='ilosc'&&/^\d+([.,]\d+)?$/.test(e.t.trim())).sort((a,b)=>a.y-b.y);
+    starty.forEach((st,i)=>{
+      const yOd=st.y-3, yDo=i+1<starty.length?starty[i+1].y-3:yKon;
+      const kom={};
+      wTabeli.filter(e=>e.y>=yOd&&e.y<yDo).sort((a,b)=>a.y-b.y||a.x-b.x).forEach(e=>{
+        const k=kolumnaDla(e);(kom[k]=kom[k]||[]).push(e.t.trim());
+      });
+      const txt=k=>(kom[k]||[]).join(' ').replace(/\s+/g,' ').trim();
+      // producent: tylko to, co przed ukośnikiem
+      const pk=txt('prodkod');
+      let prod=pk;
+      const idx=pk.indexOf(' / ');
+      if(idx>=0)prod=pk.slice(0,idx);else if(pk.indexOf('/')>=0)prod=pk.slice(0,pk.indexOf('/'));
+      prod=prod.trim();
+      const opis=txt('opis'), grupa=txt('grupa');
+      const poz={
+        qty:kwotaPL(txt('ilosc'))||1,
+        kod:txt('kod'),
+        prod,
+        name:opis||grupa,
+        purchase:kwotaPL(txt('brutto')),
+        zrodlo:{strona:nrStr+1,opis,grupa}
+      };
+      if(!poz.purchase)problemy.push('Strona '+(nrStr+1)+': brak ceny zakupu brutto dla „'+(poz.name||poz.kod)+'”');
+      wynik.push(poz);
+    });
+  });
+  return {pozycje:wynik,problemy,razemPdf};
+}
+
+/* wczytanie koszyka z pliku PDF do wyceny */
+async function wczytajKoszykPdf(plik){
+  const st=$('qStatus');
+  if(!plik)return;
+  if(!/pdf$/i.test(plik.type||'')&&!/\.pdf$/i.test(plik.name||''))return alert('To nie jest plik PDF.');
+  if(!window.DecompressionStream)return alert('Ta przeglądarka jest za stara, żeby czytać PDF. Zaktualizuj ją albo użyj wklejania tekstu.');
+  st.textContent='Czytam „'+plik.name+'”...';
+  let wynik;
+  try{
+    const u8=new Uint8Array(await plik.arrayBuffer());
+    wynik=pozycjeZKoszyka(await czytajPdfTekst(u8));
+  }catch(e){
+    console.error(e);st.textContent='';
+    return alert('Nie udało się odczytać pliku: '+(e&&e.message||e)+'\n\nMożesz użyć wklejania tekstu (poniżej przycisku).');
+  }
+  const poz=wynik.pozycje;
+  if(!poz.length){st.textContent='';return alert('Nie znalazłem w tym PDF-ie tabeli z koszyka (kolumny „Ilość”, „Kod produktu”, „Zakup brutto”…).')}
+  const sa=[...$('qRows').children].some(tr=>(tr.querySelector('.q_name')||{}).value);
+  if(sa&&!confirm('Wycena ma już pozycje.\n\nOK – zastąp je pozycjami z koszyka\nAnuluj – dopisz pozycje z koszyka na końcu'))
+    ;else $('qRows').innerHTML='';
+  const m=+$('q_margin').value||0;
+  poz.forEach(p=>quoteRow({name:p.name,kod:p.kod,prod:p.prod,qty:p.qty,purchase:p.purchase,client:Math.round(p.purchase*(1+m/100)*100)/100,use:true}));
+  przenumeruj();calcQuote();
+  const suma=Math.round(poz.reduce((a,p)=>a+p.qty*p.purchase,0)*100)/100;
+  let info='Wczytano '+poz.length+' '+odm(poz.length,'pozycję','pozycje','pozycji')+' z „'+plik.name+'”, zakup brutto razem '+zl(suma)+'.';
+  if(wynik.razemPdf!=null)info+=Math.abs(wynik.razemPdf-suma)<0.02?' Suma zgadza się z koszykiem.':' UWAGA: w PDF-ie „Razem” to '+zl(wynik.razemPdf)+' – sprawdź pozycje.';
+  if(wynik.problemy.length)info+=' '+wynik.problemy.join('; ');
+  st.textContent=info;
+  pokazZapis('Wczytano z PDF',poz.length+' '+odm(poz.length,'pozycja','pozycje','pozycji'),true,'⟳ ');
+}
+
 function importQuoteFromPaste(){
   const st=$('pasteStatus');
   const txt=$('pasteArea').value;
@@ -3333,6 +3678,19 @@ function importQuoteFromPaste(){
   st.textContent='Wczytano pozycji: '+items.length+'. Sprawdź nazwy, ilości i marżę.';
 }
 
+/* plik PDF upuszczony na formularz wyceny */
+(function(){
+  const sek=document.getElementById('quotes');
+  if(!sek)return;
+  sek.addEventListener('dragover',e=>{if([...e.dataTransfer.items||[]].some(i=>i.kind==='file')){e.preventDefault();sek.classList.add('upusc')}});
+  sek.addEventListener('dragleave',e=>{if(e.target===sek)sek.classList.remove('upusc')});
+  sek.addEventListener('drop',e=>{
+    const f=[...e.dataTransfer.files].find(x=>/pdf$/i.test(x.type)||/\.pdf$/i.test(x.name));
+    sek.classList.remove('upusc');
+    if(f){e.preventDefault();rozwinFormularz();wczytajKoszykPdf(f)}
+  });
+})();
+
 function zaznaczWszystkie(stan){
   [...$('qRows').children].forEach(function(tr){
     const cb=tr.querySelector('.q_st');
@@ -3352,10 +3710,9 @@ function quoteRow(p){
   const tr=document.createElement('tr');
   tr.innerHTML=`<td class="q_lp r"></td>
   <td><input class="q_name" value="${esc(p.name||'')}"></td>
-  <td> <input class="q_kod" value="${esc(p.kod||'')}" title="Kod produktu — możesz poprawić ręcznie (trafia do eksportu zamówienia)"
-      class="mono"></td>
+  <td><input class="q_kod mono" value="${esc(p.kod||'')}" title="Kod produktu — możesz poprawić ręcznie (trafia do eksportu zamówienia)"></td>
   <td><input class="q_prod" value="${esc(p.prod||'')}"></td>
-  <td><input class="q_qty" type="number" step="1" value="${p.qty||1}"></td>
+  <td><input class="q_qty" type="number" step="any" inputmode="decimal" value="${p.qty||1}"></td>
   <td><input class="q_buy" type="number" step="0.01" value="${p.purchase||0}" title="Cena zakupu — możesz poprawić ręcznie (np. przy dodawaniu własnego produktu)"></td>
   <td><input class="q_sell" type="number" step="0.01" value="${p.client||0}"></td>
   <td class="q_val r"></td>
@@ -3867,7 +4224,7 @@ function globalSearch(q){
   db.dynos.forEach(d=>{
     if(JSON.stringify({a:d.carDesc,b:d.reg,c:d.gear,d:d.services}).toLowerCase().includes(q))
       hits.push({t:'Raport mocy',n:(d.carDesc||'')+' '+(d.reg||''),
-        d:(d.hpBefore||'-')+' → '+(d.hpAfter||'-')+' KM'+(d.date?', '+d.date:''),act:`openDyno('${d.id}')`});
+        d:wartMocy(d.hpBefore)+' → '+wartMocy(d.hpAfter)+' KM'+(d.date?', '+d.date:''),act:`openDyno('${d.id}')`});
   });
   db.quotes.forEach(x=>{
     const v=carOf(x.carId);
@@ -4728,7 +5085,7 @@ function rysujHistorie(R,id){
     if(y+60>DOL){R.strona();y=34}
     y+=10;R.tekst('Pomiary mocy (chiptuning)',M,y+8,{f:'sans-b',s:9,kolor:'#111'});y+=14;
     y=tabela(R,{x:M,w:szer,y,kol:[{t:'Data',w:70},{t:'Moc',w:110,al:'c'},{t:'Moment',w:110,al:'c'},{t:'Bieg / uwagi'}],
-      wiersze:reps.map(d=>[d.date||'—',(d.hpBefore||'-')+' → '+(d.hpAfter||'-')+' KM',(d.nmBefore||'-')+' → '+(d.nmAfter||'-')+' Nm',{t:d.gear||'',pod:d.services?String(d.services).replace(/\n/g,', '):''}]),
+      wiersze:reps.map(d=>[d.date||'—',wartMocy(d.hpBefore)+' → '+wartMocy(d.hpAfter)+' KM',wartMocy(d.nmBefore)+' → '+wartMocy(d.nmAfter)+' Nm',{t:d.gear||'',pod:d.services?String(d.services).replace(/\n/g,', '):''}]),
       st:{s:8,nagTlo:'#eee',nagKolor:'#111',nagS:6.6,nagWielkie:true,siatka:true,linia:'#999',nagLinia:'#999',pad:4},dol:DOL,nowaStrona:()=>34});
   }
   if(y+60>DOL){R.strona();y=34}
@@ -4770,8 +5127,8 @@ async function rysujRaport(R){
   const meta=[['Data pomiaru',dataP],['Waga',withUnit($('d_weight').value,'kg')],['Bieg',$('d_gear').value],['Temperatura',withUnit($('d_temp').value,'°C')]].filter(x=>String(x[1]||'').trim());
   const tryb=trybPomiaru();
   const wyniki=[
-    {nazwa:'Moc',b:+$('d_hpBefore').value,a:+$('d_hpAfter').value,j:'KM',jeden:!tryb.dwaHp},
-    {nazwa:'Moment obrotowy',b:+$('d_nmBefore').value,a:+$('d_nmAfter').value,j:'Nm',jeden:!tryb.dwaNm}];
+    {nazwa:'Moc',b:liczbaPL($('d_hpBefore').value),a:liczbaPL($('d_hpAfter').value),j:'KM',jeden:!tryb.dwaHp},
+    {nazwa:'Moment obrotowy',b:liczbaPL($('d_nmBefore').value),a:liczbaPL($('d_nmAfter').value),j:'Nm',jeden:!tryb.dwaNm}];
   const uslugi=$('d_services').value.split('\n').map(x=>x.trim()).filter(Boolean);
   const SEP={bar:'|',dot:'•',slash:'/',dash:'–',none:''}[s.promosep||'bar'];
   const promo=(s.promo||'').split('|').map(x=>x.trim()).filter(Boolean);
@@ -4792,19 +5149,19 @@ async function rysujRaport(R){
   /* --- elementy wspólne --- */
   const wynikBlok=(w,x,y,szer,duzy)=>{            // zwraca wysokość
     const wart=w.jeden?(w.a||w.b):w.a;
-    const t=wart?String(wart):'—';
+    const t=wart?fmt1(wart):'—';
     R.tekst(w.nazwa,x,y+9,{f:'sans-sb',s:8.4,kolor:SZ});
     const sV=duzy?44:36;
     const vw=R.tekst(t,x,y+12+sV*0.78,{f:'sans-xb',s:sV,kolor:INK,odst:-0.5});
     R.tekst(w.j,x+vw+4,y+12+sV*0.78,{f:'sans-sb',s:sV*0.32,kolor:SZ});
     let yy=y+12+sV*0.78+15;
     if(w.jeden||!(w.a&&w.b)){
-      R.tekst(w.jeden?'wynik pomiaru':(w.b?'seryjnie '+w.b+' '+w.j:''),x,yy,{f:'sans',s:8.2,kolor:SZ});
+      R.tekst(w.jeden?'wynik pomiaru':(w.b?'seryjnie '+fmt1(w.b)+' '+w.j:''),x,yy,{f:'sans',s:8.2,kolor:SZ});
       return yy-y+4;
     }
-    const d=w.a-w.b, pct=Math.round(d/w.b*100);
-    const pw=R.tekst('seryjnie '+w.b+' '+w.j,x,yy,{f:'sans',s:8.2,kolor:SZ});
-    R.tekst((d>=0?'+':'')+d+' '+w.j+' ('+(pct>=0?'+':'')+pct+'%)',x+pw+8,yy,{f:'sans-b',s:8.2,kolor:ACC});
+    const d=Math.round((w.a-w.b)*10)/10, pct=Math.round((w.a-w.b)/w.b*1000)/10;
+    const pw=R.tekst('seryjnie '+fmt1(w.b)+' '+w.j,x,yy,{f:'sans',s:8.2,kolor:SZ});
+    R.tekst((d>=0?'+':'')+fmt1(d)+' '+w.j+' ('+(pct>=0?'+':'')+fmt1(pct)+'%)',x+pw+8,yy,{f:'sans-b',s:8.2,kolor:ACC});
     // cienka linijka porównania: seria szara, wynik w kolorze akcentu
     const ly=yy+7, lw=Math.min(szer,150);
     R.linia(x,ly,x+lw,ly,{kolor:ACC,lw:1.6,kon:'round'});
@@ -5139,11 +5496,15 @@ function animujLiczbe(el,doWart,czas){
 function zyskiMocy(){
   const w=[];
   (db.dynos||[]).forEach(function(d){
-    const a=+d.hpBefore,b=+d.hpAfter;
-    if(a>0&&b>0)w.push({opis:String(d.carDesc||d.reg||'—'),przed:a,po:b,zysk:b-a});
+    const a=liczbaPL(d.hpBefore),b=liczbaPL(d.hpAfter);
+    if(a>0&&b>0)w.push({opis:String(d.carDesc||d.reg||'—'),przed:a,po:b,zysk:Math.round((b-a)*10)/10});
   });
   return w;
 }
+/* liczby z hamowni: przecinek albo kropka, wynik zaokrąglony do 0,1 */
+const liczbaPL=v=>{const n=parseFloat(String(v==null?'':v).replace(/\s/g,'').replace(',','.'));return isFinite(n)?n:0};
+const fmt1=n=>(Math.round((+n||0)*10)/10).toLocaleString('pl-PL',{maximumFractionDigits:1}).replace(/\u00a0/g,' ');
+const wartMocy=v=>(v===''||v==null)?'-':fmt1(liczbaPL(v));
 const odm=(n,a,b,c)=>n===1?a:(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?b:c;   // 1 auto, 2 auta, 5 aut
 let gSygnatura='';
 function renderLiczniki(force){
@@ -5159,7 +5520,7 @@ function renderLiczniki(force){
   const sig=dane.map(function(x){return x[0]}).join('|')+'|'+suma+'|'+z.length;
   if(!force&&sig===gSygnatura&&box.children.length)return;
   gSygnatura=sig;
-  const sr=z.length?Math.round(suma/z.length):0;
+  const sr=z.length?suma/z.length:0;
   const rek=z.slice().sort(function(a,b){return b.zysk-a.zysk})[0];
   const ost=z.slice(-5).reverse();
   const mx=Math.max.apply(null,ost.map(function(x){return x.po}).concat([1]));
@@ -5169,10 +5530,10 @@ function renderLiczniki(force){
   h+='<div class="card hamownia">'
     +'<div class="cardHead"><h3>Hamownia</h3><button class="btn sec small" onclick="goTab(\'dyno\')">Raporty</button></div>'
     +(z.length
-      ? '<div class="hamSuma">+'+Math.max(0,suma).toLocaleString('pl-PL')+'<small>KM łącznie</small></div>'
-        +'<div class="hamPod">Średnio +'+sr+' KM na auto'+(rek?', najwięcej +'+rek.zysk+' KM ('+esc(rek.opis.slice(0,30))+')':'')+'</div>'
+      ? '<div class="hamSuma">+'+fmt1(Math.max(0,suma))+'<small>KM łącznie</small></div>'
+        +'<div class="hamPod">Średnio +'+fmt1(sr)+' KM na auto'+(rek?', najwięcej +'+fmt1(rek.zysk)+' KM ('+esc(rek.opis.slice(0,30))+')':'')+'</div>'
         +ost.map(function(x){
-          return '<div class="gBar"><span class="gBn">'+esc(x.opis.slice(0,28))+'</span><div class="gTr"><i class="b1" data-w="'+(x.po/mx*100)+'"></i><i class="b0" data-w="'+(x.przed/mx*100)+'"></i></div><span class="gBv">'+x.przed+' → '+x.po+' KM</span></div>';
+          return '<div class="gBar"><span class="gBn">'+esc(x.opis.slice(0,28))+'</span><div class="gTr"><i class="b1" data-w="'+(x.po/mx*100)+'"></i><i class="b0" data-w="'+(x.przed/mx*100)+'"></i></div><span class="gBv">'+fmt1(x.przed)+' → '+fmt1(x.po)+' KM</span></div>';
         }).join('')
       : '<div class="pusto">Pierwszy pomiar z hamowni pojawi się tutaj razem z przyrostem mocy.</div>')
     +'</div>';
