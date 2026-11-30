@@ -4,6 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Warsztat – Chiptuning & Serwis</title>
+<meta name="theme-color" content="#FFFFFF">
+<script>
+/* motyw ustawiany przed narysowaniem strony – bez mignięcia jasnego ekranu */
+(function(){try{
+  var w=localStorage.getItem('warsztat-motyw')||'auto';
+  var ciemny=w==='dark'||(w==='auto'&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.setAttribute('data-theme',ciemny?'dark':'light');
+}catch(e){}})();
+</script>
 <style>
 /* ============================================================
    WARSZTAT – wygląd
@@ -30,8 +39,28 @@
   --r:10px; --r-s:7px;
   --font:'Segoe UI Variable Text','Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif;
   --font-d:'Bahnschrift','DIN Alternate','DIN 2014','Roboto Condensed','Arial Narrow',var(--font);
+  --infoJasny:#E8EEF8;
+  --weekend:#ECEFF2;
+  --odwr:#16202A; --odwrTxt:#FFFFFF; --odwrHover:#26323E; --odwrIkona:#F4B400;   /* wypełnione przyciski, aktywne menu */
+  --naSygnal:#16202A;       /* tekst na żółtym */
   --gora:60px;
   --cien:0 1px 2px rgba(22,32,42,.06);
+  color-scheme:light;
+}
+/* ---------- CIEMNY MOTYW: warsztat po zmroku ---------- */
+:root[data-theme="dark"]{
+  --beton:#0E1318; --kartka:#161C23; --wnek:#1E262F; --linia:#28313B; --linia2:#3A4551;
+  --tusz:#E6EAEF; --szary:#9BA6B2; --blady:#6C7783;
+  --sygnalJasny:rgba(244,180,0,.15);
+  --niebieski:#86ADF2;
+  --ok:#43C27C; --okJasny:rgba(67,194,124,.14);
+  --uwaga:#F2A93B; --uwagaJasny:rgba(242,169,59,.14);
+  --blad:#F07070; --bladJasny:rgba(240,112,112,.14);
+  --infoJasny:rgba(134,173,242,.13);
+  --weekend:#192028;
+  --odwr:#E6EAEF; --odwrTxt:#0E1318; --odwrHover:#FFFFFF; --odwrIkona:#9C6F00;
+  --cien:none;
+  color-scheme:dark;
 }
 html{-webkit-text-size-adjust:100%}
 body{font-family:var(--font);font-size:14.5px;line-height:1.5;color:var(--tusz);background:var(--beton);
@@ -48,7 +77,7 @@ body{font-family:var(--font);font-size:14.5px;line-height:1.5;color:var(--tusz);
   background:repeating-linear-gradient(-45deg,var(--sygnal) 0 10px,var(--tusz) 10px 20px);transition:opacity .2s}
 body.blad-zapisu #topbar::after{opacity:1}                 /* taśma ostrzegawcza = dane nie są zapisane */
 .brand{display:flex;align-items:center;gap:10px;width:196px;flex:0 0 auto}
-.brandMark{width:26px;height:26px;border-radius:6px;background:var(--tusz);position:relative;flex:0 0 auto}
+.brandMark{width:26px;height:26px;border-radius:6px;background:var(--odwr);position:relative;flex:0 0 auto}
 .brandMark::after{content:'';position:absolute;left:6px;right:6px;bottom:6px;height:5px;border-radius:1px;background:var(--sygnal)}
 .brandTxt{font-family:var(--font-d);font-weight:700;font-size:18px;letter-spacing:.01em}
 #viewTitle{display:none;font-family:var(--font-d);font-weight:700;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
@@ -78,8 +107,8 @@ main{display:grid;grid-template-columns:232px minmax(0,1fr);align-items:start}
 #sideNav button{display:flex;align-items:center;gap:12px;width:100%;padding:9px 12px;margin:1px 0;border:none;border-radius:8px;
   background:none;color:var(--szary);font:inherit;font-size:14.5px;font-weight:500;text-align:left;cursor:pointer}
 #sideNav button:hover{background:var(--wnek);color:var(--tusz)}
-#sideNav button.active{background:var(--tusz);color:#fff}
-#sideNav button.active .ic{color:var(--sygnal)}
+#sideNav button.active{background:var(--odwr);color:var(--odwrTxt)}
+#sideNav button.active .ic{color:var(--odwrIkona)}
 .sideFoot{margin-top:auto;padding-top:14px;border-top:1px solid var(--linia)}
 #sideNav .sideMini{font-size:13.5px;padding:7px 12px}
 main > section{display:none;padding:22px 26px 48px;min-width:0;max-width:1320px}
@@ -135,15 +164,15 @@ details.wiecejAkcji summary::-webkit-details-marker{display:none}
 
 /* ---------- PRZYCISKI ---------- */
 button.btn,label.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:9px 16px;
-  border-radius:var(--r-s);border:1px solid var(--tusz);background:var(--tusz);color:#fff;font:inherit;font-size:14px;font-weight:600;
+  border-radius:var(--r-s);border:1px solid var(--odwr);background:var(--odwr);color:var(--odwrTxt);font:inherit;font-size:14px;font-weight:600;
   cursor:pointer;white-space:nowrap;transition:background .12s,border-color .12s}
-button.btn:hover{background:#26323E}
+button.btn:hover{background:var(--odwrHover)}
 button.btn:active{transform:translateY(1px)}
 button.btn .ic{width:18px;height:18px}
 button.btn.sec,label.btn.sec{background:var(--kartka);color:var(--tusz);border-color:var(--linia2)}
 button.btn.sec:hover,label.btn.sec:hover{border-color:var(--tusz);background:var(--wnek)}
 button.btn.small{min-height:34px;padding:6px 12px;font-size:13px}
-#gateBtn,.akcje > button.btn:first-child:not(.sec){background:var(--sygnal);border-color:var(--sygnal);color:var(--tusz)}
+#gateBtn,.akcje > button.btn:first-child:not(.sec){background:var(--sygnal);border-color:var(--sygnal);color:var(--naSygnal)}
 #gateBtn:hover,.akcje > button.btn:first-child:not(.sec):hover{background:#E6A900}
 button:disabled{opacity:.5;cursor:not-allowed}
 
@@ -182,7 +211,7 @@ table.edycja td:last-child .btn:hover{color:var(--blad);border-color:var(--blad)
 .sum span[style] b{font-family:var(--font-d);font-size:26px}
 .notebox,.orderbox{border-radius:var(--r-s);padding:12px 14px;margin:12px 0;font-size:14px;border-left:4px solid}
 .notebox{background:var(--sygnalJasny);border-color:var(--sygnal)}
-.orderbox{background:#E8EEF8;border-color:var(--niebieski)}
+.orderbox{background:var(--infoJasny);border-color:var(--niebieski)}
 .hint{font-size:13px;color:var(--szary);line-height:1.55;margin-top:6px}
 .pusto,.miniBox .pusto{padding:12px 0;color:var(--blady);font-size:13.5px}
 .pill{display:inline-flex;align-items:center;gap:6px;background:var(--wnek);border:1px solid var(--linia);border-radius:999px;
@@ -193,11 +222,11 @@ table.edycja td:last-child .btn:hover{color:var(--blad);border-color:var(--blad)
 #e_photoGrid > div{border:1px solid var(--linia)}
 
 /* ---------- TABLICA REJESTRACYJNA ---------- */
-.tablica{display:inline-flex;align-items:stretch;height:24px;border:1.5px solid var(--tusz);border-radius:4px;background:#fff;
+.tablica{display:inline-flex;align-items:stretch;height:24px;border:1.5px solid #16202A;border-radius:4px;background:#fff;
   overflow:hidden;vertical-align:middle;line-height:1;flex:0 0 auto}
 .tablica i{width:11px;background:#1D4FA6;display:flex;align-items:flex-end;justify-content:center;font-style:normal;
   color:#fff;font-size:6px;font-weight:700;padding-bottom:3px;font-family:Arial,sans-serif}
-.tablica b{display:flex;align-items:center;padding:0 7px;font-family:var(--font-d);font-weight:700;font-size:14px;letter-spacing:.06em;color:var(--tusz);white-space:nowrap}
+.tablica b{display:flex;align-items:center;padding:0 7px;font-family:var(--font-d);font-weight:700;font-size:14px;letter-spacing:.06em;color:#16202A;white-space:nowrap}
 .tablica.duza{height:34px}.tablica.duza i{width:15px;font-size:8px}.tablica.duza b{font-size:20px;padding:0 10px}
 
 /* ---------- KARTA AUTA / KLIENTA ---------- */
@@ -222,7 +251,8 @@ table.edycja td:last-child .btn:hover{color:var(--blad);border-color:var(--blad)
   font:inherit;font-weight:600;font-size:14.5px;color:var(--tusz);cursor:pointer;text-align:left;box-shadow:var(--cien)}
 .szybka .ic{width:22px;height:22px;padding:0;color:var(--tusz)}
 .szybka:hover{border-color:var(--tusz)}
-.szybka:first-child{background:var(--sygnal);border-color:var(--sygnal)}
+.szybka:first-child{background:var(--sygnal);border-color:var(--sygnal);color:var(--naSygnal)}
+.szybka:first-child .ic{color:var(--naSygnal)}
 .pulpitGrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
 .startCol{display:flex;flex-direction:column;gap:16px}
 .startCol .card{margin-bottom:0}
@@ -304,10 +334,10 @@ table.edycja td:last-child .btn:hover{color:var(--blad);border-color:var(--blad)
 .kalKom:hover{border-color:var(--linia2)}
 .kalKom.pusty{background:none;cursor:default}
 .kalKom.pusty:hover{border-color:transparent}
-.kalKom.weekend{background:#ECEFF2}
+.kalKom.weekend{background:var(--weekend)}
 .kalKom.weekend .kalNr{color:var(--blady)}
 .kalKom.dzis{background:var(--sygnalJasny)}
-.kalKom.dzis .kalNr{background:var(--sygnal);border-radius:5px;padding:0 5px}
+.kalKom.dzis .kalNr{background:var(--sygnal);color:var(--naSygnal);border-radius:5px;padding:0 5px}
 .kalKom.wybrany{border-color:var(--tusz);border-width:2px;padding:4px 5px}
 .kalNr{display:inline-block;font-family:var(--font-d);font-size:14px;font-weight:700}
 .kalPigulka{display:block;font-size:11px;line-height:1.4;margin-top:3px;padding:1px 6px;border-radius:4px;background:var(--kartka);
@@ -324,7 +354,7 @@ table.edycja td:last-child .btn:hover{color:var(--blad);border-color:var(--blad)
 .kZMeta{font-size:13px;color:var(--szary);margin-top:2px}
 .kZGodz{font-family:var(--font-d);font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
 .kalPusto{padding:18px 8px;text-align:center;color:var(--szary);font-size:14px}
-.kBadge{display:inline-block;background:var(--tusz);color:#fff;font-size:11px;font-weight:700;border-radius:9px;padding:1px 7px;margin-left:6px}
+.kBadge{display:inline-block;background:var(--odwr);color:var(--odwrTxt);font-size:11px;font-weight:700;border-radius:9px;padding:1px 7px;margin-left:6px}
 
 /* ---------- KODY BŁĘDÓW ---------- */
 .kodySzuk{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
@@ -350,7 +380,7 @@ table.edycja td:last-child .btn:hover{color:var(--blad);border-color:var(--blad)
 /* ---------- LOGOWANIE ---------- */
 #gate{position:fixed;inset:0;z-index:999;background:var(--beton);display:flex;align-items:center;justify-content:center;padding:20px}
 #gate .box{width:min(400px,100%);background:var(--kartka);border:1px solid var(--linia);border-radius:14px;padding:28px 26px;box-shadow:0 20px 50px rgba(22,32,42,.12)}
-.gateMark{width:44px;height:44px;border-radius:10px;background:var(--tusz);position:relative;margin-bottom:16px}
+.gateMark{width:44px;height:44px;border-radius:10px;background:var(--odwr);position:relative;margin-bottom:16px}
 .gateMark::after{content:'';position:absolute;left:10px;right:10px;bottom:10px;height:8px;border-radius:2px;background:var(--sygnal)}
 #gate h2{font-family:var(--font-d);font-size:26px;font-weight:700}
 .gateSub{color:var(--szary);margin:4px 0 20px}
@@ -373,7 +403,7 @@ mark{background:var(--sygnalJasny);color:inherit;border-radius:3px;padding:0 1px
 
 /* ---------- POWIADOMIENIA ---------- */
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;max-width:calc(100vw - 24px);
-  background:var(--tusz);color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;font-weight:600;
+  background:var(--odwr);color:var(--odwrTxt);padding:12px 18px;border-radius:10px;font-size:14px;font-weight:600;
   box-shadow:0 10px 30px rgba(22,32,42,.3);display:flex;align-items:center;gap:10px;transition:opacity .3s,transform .3s}
 .toast::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--sygnal);flex:0 0 auto}
 .toast.info::before{background:var(--blady)}
@@ -446,8 +476,8 @@ mark{background:var(--sygnalJasny);color:inherit;border-radius:3px;padding:0 1px
   .sheetGrid button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 6px;border-radius:12px;border:1px solid var(--linia);
     background:var(--kartka);font:inherit;font-size:13.5px;font-weight:600;color:var(--tusz);cursor:pointer}
   .sheetGrid button .ic{width:24px;height:24px}
-  .sheetGrid button.active{background:var(--tusz);color:#fff;border-color:var(--tusz)}
-  .sheetGrid button.active .ic{color:var(--sygnal)}
+  .sheetGrid button.active{background:var(--odwr);color:var(--odwrTxt);border-color:var(--odwr)}
+  .sheetGrid button.active .ic{color:var(--odwrIkona)}
   .sheetLista{margin-top:12px;border-top:1px solid var(--linia);padding-top:6px}
   .sheetLista button{display:flex;align-items:center;gap:12px;width:100%;padding:13px 6px;border:none;background:none;font:inherit;font-size:15px;color:var(--tusz);cursor:pointer;text-align:left}
   .sheetLista button .ic{color:var(--szary)}
@@ -560,6 +590,8 @@ mark{background:var(--sygnalJasny);color:inherit;border-radius:3px;padding:0 1px
     <symbol id="i-kopia" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></symbol>
     <symbol id="i-import" viewBox="0 0 24 24"><path d="M12 21V9M7 14l5-5 5 5M4 5h16"/></symbol>
     <symbol id="i-dol" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-slonce" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+    <symbol id="i-ksiezyc" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
   </defs>
 </svg>
 
@@ -595,6 +627,7 @@ mark{background:var(--sygnalJasny);color:inherit;border-radius:3px;padding:0 1px
     <span class="dot" id="dbDot"></span>
     <span id="dbState">Łączenie z chmurą...</span>
     <span class="path" id="dbPath"></span>
+    <button class="iconBtn" onclick="przelaczMotyw()" id="motywBtn" title="Jasny / ciemny motyw" aria-label="Przełącz jasny lub ciemny motyw"><svg class="ic"><use href="#i-ksiezyc"/></svg></button>
     <button class="iconBtn" onclick="odswiezZChmury(true)" title="Pobierz najnowsze dane z chmury" aria-label="Odśwież dane"><svg class="ic"><use href="#i-odswiez"/></svg></button>
     <button class="iconBtn tylkoPC" onclick="logout()" title="Wyloguj" aria-label="Wyloguj"><svg class="ic"><use href="#i-wyloguj"/></svg></button>
     <input type="file" id="importFile" accept=".json,application/json" style="display:none">
@@ -869,7 +902,7 @@ mark{background:var(--sygnalJasny);color:inherit;border-radius:3px;padding:0 1px
 
       <div class="akcje">
         <button class="btn" onclick="saveQuote()">Zapisz wycenę</button>
-        <button class="btn sec" onclick="printQuote()">Drukuj / PDF</button>
+        <button class="btn sec" onclick="printQuote()">PDF / drukuj</button>
         <button class="btn sec" onclick="quoteToEstimate()">Przenieś do kosztorysu</button>
         <button class="btn sec" onclick="eksportujZakupy()">Lista zakupów (TXT)</button>
         <button class="btn sec" onclick="clearQuote()">Nowa wycena</button>
@@ -929,7 +962,7 @@ mark{background:var(--sygnalJasny);color:inherit;border-radius:3px;padding:0 1px
 
       <div class="akcje">
         <button class="btn" onclick="saveEstimate()">Zapisz kosztorys</button>
-        <button class="btn sec" onclick="printEstimate()">Drukuj / PDF</button>
+        <button class="btn sec" onclick="printEstimate()">PDF / drukuj</button>
         <button class="btn sec" onclick="clearEstimate()">Nowy kosztorys</button>
       </div>
       <details class="wiecejAkcji">
@@ -1048,7 +1081,7 @@ mark{background:var(--sygnalJasny);color:inherit;border-radius:3px;padding:0 1px
       </details>
 
       <div class="akcje">
-        <button class="btn" onclick="openDynoPdf()">Pobierz PDF</button>
+        <button class="btn" onclick="openDynoPdf()">Zrób PDF</button>
         <button class="btn sec" onclick="saveDyno()">Zapisz raport</button>
         <button class="btn sec" onclick="drawDyno()">Odśwież podgląd</button>
         <button class="btn sec" onclick="nowyRaport()">Nowy raport</button>
@@ -1233,6 +1266,19 @@ mark{background:var(--sygnalJasny);color:inherit;border-radius:3px;padding:0 1px
       <div><label>Kod QR — wielkość (px)</label><input type="number" id="s_qrs" value="120"></div>
     </div>
     <div class="akcje"><button class="btn" onclick="saveSettings()">Zapisz ustawienia</button></div>
+  </div>
+
+  <div class="card">
+    <h3>Wygląd programu</h3>
+    <div class="grid">
+      <div><label for="s_motyw">Motyw</label>
+        <select id="s_motyw" onchange="ustawMotyw(this.value)">
+          <option value="auto">Automatycznie (jak w telefonie / systemie)</option>
+          <option value="light">Jasny</option>
+          <option value="dark">Ciemny</option>
+        </select></div>
+    </div>
+    <div class="hint">Motyw zapamiętuje każde urządzenie osobno. Wydruki i PDF-y są zawsze jasne.</div>
   </div>
 
   <div class="card">
@@ -1775,6 +1821,22 @@ function goTab(name){
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>goTab(b.dataset.tab));
 
 /* ---------- telefon: arkusz „Więcej”, szukanie, zwijane formularze ---------- */
+/* ---------- motyw jasny / ciemny ---------- */
+function motywZapisany(){ try{return localStorage.getItem('warsztat-motyw')||'auto'}catch(e){return 'auto'} }
+function zastosujMotyw(){
+  const w=motywZapisany();
+  const ciemny=w==='dark'||(w==='auto'&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.setAttribute('data-theme',ciemny?'dark':'light');
+  const m=document.querySelector('meta[name=theme-color]'); if(m)m.content=ciemny?'#161C23':'#FFFFFF';
+  const u=document.querySelector('#motywBtn use'); if(u)u.setAttribute('href',ciemny?'#i-slonce':'#i-ksiezyc');
+  if($('s_motyw'))$('s_motyw').value=w;
+  try{ if($('start').classList.contains('active'))rysujWykres() }catch(e){}
+}
+function ustawMotyw(w){ try{localStorage.setItem('warsztat-motyw',w)}catch(e){} zastosujMotyw() }
+/* przycisk w pasku: przełącza na przeciwny do tego, co widać */
+function przelaczMotyw(){ ustawMotyw(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark') }
+try{ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){ if(motywZapisany()==='auto')zastosujMotyw() }) }catch(e){}
+
 function otworzWiecej(){ $('moreSheet').classList.add('on') }
 function zamknijWiecej(){ const m=$('moreSheet'); if(m)m.classList.remove('on') }
 function otworzSzukaj(){ document.body.classList.add('szukanie'); setTimeout(()=>$('gsearch').focus(),30) }
@@ -2112,7 +2174,7 @@ function printCarHistory(id){
       }).join('')+'</table>'
     : '';
 
-  const w=window.open('','_blank');
+  
   const html='<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Karta pojazdu '+
     esc(carLabel(v))+'</title><style>'+
    '@page{size:A4 portrait;margin:14mm 12mm}'+
@@ -2191,10 +2253,8 @@ function printCarHistory(id){
    '<div class="stopka"><div>'+esc(s.header||s.name||'')+' • '+esc(s.address||'')+'</div>'+
    '<div>Dokument wygenerowany z programu warsztatowego</div></div>'+
    '<div class="podpis"><div>Pieczątka i podpis warsztatu</div><div>Data i podpis klienta</div></div>'+
-   '<scr'+'ipt>window.onload=function(){window.print()}<\/scr'+'ipt>'+
    '</body></html>';
-  w.document.write(html);
-  w.document.close();
+  pokazPdfHtml(html,{tytul:'Historia auta '+carLabel(v),plik:'Historia_'+(v.reg||carLabel(v)),marg:[14,12,14,12]});
 }
 
 function carCard(id){
@@ -3168,12 +3228,9 @@ function printEstimate(){
   <div class="legal">Dokument wygenerowany w programie Warsztat • ${esc(e.number)} • ${esc(e.date)}</div>`;
   }
 
-  const w=window.open('','_blank');
-  w.document.open();
-  w.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Kosztorys '+esc(e.number)+'</title><style>'+estimateCss(st,ACC)+'</style></head><body>'+body+'</body></html>');
-  w.document.close();
-  try{ w.focus(); }catch(err){}
-  setTimeout(function(){ try{ w.print(); }catch(err){} }, 400);
+  pokazPdfHtml('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Kosztorys '+esc(e.number)+'</title><style>'+estimateCss(st,ACC)+'</style></head><body>'+body+'</body></html>',
+    {tytul:'Kosztorys '+e.number,plik:'Kosztorys_'+e.number+(v.reg?'_'+v.reg:''),marg:[10,12,10,12],
+     css:'.wrap{align-items:flex-start;min-height:0}.side{min-height:268mm}'});
 }
 
 function previewStyle(){
@@ -3238,316 +3295,222 @@ function trybPomiaru(){
   return {dwaHp:dwaHp, dwaNm:dwaNm};
 }
 
-async function renderReport(){
+async function renderReport(cvArg,szer){
   await refreshAssets();
   const s=db.settings;
-  const W=1754,H=Math.round(W/1.4142);            // A4 poziomo 297 × 210 mm
-  const cv=$('dynoCanvas');cv.width=W;cv.height=H;
+  const W=szer||1754, H=Math.round(W/1.4142);          // A4 poziomo 297 × 210 mm
+  const cv=cvArg||$('dynoCanvas');cv.width=W;cv.height=H;
   const ctx=cv.getContext('2d');
-  const k=W/1754;
-  const ACC=s.estcolor||'#e0301e';
-  const INK='#14161a';
-  const GREY='#6b7280';
-  const LINE='#dcdcdc';
-  const SOFT='#f6f7f8';
-  const PAD=34*k;
+  const k=W/1754, u=x=>x*k;
+  const ACC=s.estcolor||'#c8281c';
+  const INK='#141a21', GREY='#6b7480', LINE='#e2e6ea', SOFT='#f3f5f7', GREEN='#12813c', GREENBG='#e5f5eb';
+  const DISP="'Bahnschrift','DIN Alternate','Barlow','Roboto Condensed','Segoe UI',Arial,sans-serif";
+  const TXT="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif";
+  const PAD=u(60);
+  const font=(waga,px,rodz)=>{ctx.font=waga+' '+(px*k)+'px '+(rodz||TXT)};
+  const dopasuj=(tekst,waga,px,minPx,maxW,rodz)=>{   // zmniejsza czcionkę, aż tekst się zmieści
+    let p=px; font(waga,p,rodz);
+    while(ctx.measureText(tekst).width>maxW&&p>minPx){p-=1;font(waga,p,rodz)}
+    return p;
+  };
+  const prost=(x,y,w,h,r,kolor)=>{ctx.fillStyle=kolor;roundRect(ctx,x,y,w,h,r);ctx.fill()};
 
   ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle=ACC;ctx.fillRect(0,0,W,u(8));
+  ctx.textBaseline='alphabetic';ctx.textAlign='left';
+
+  /* ================= NAGŁÓWEK: logo | dane firmy | kod QR ================= */
   const logo=logoImg;
-
-  /* ================= NAGŁÓWEK ================= */
-  // Najpierw liczymy wysokość belki, potem rysujemy – dzięki temu nic na siebie nie nachodzi.
-  const iconH=+$('soc_size').value*k;
-  const fontPx=+$('soc_font').value*k;
-  const gap=+$('soc_gap').value*k;
-  const promo=(s.promo||'').split('|').map(x=>x.trim()).filter(Boolean);
-  const promoH=38*k, promoGap=12*k;
-  const prawaGranica=W-330*k;
-  const dostepnaSzer=prawaGranica-PAD-360*k;
-
-  ctx.font=`bold ${20*k}px Segoe UI,Arial`;
-  let wiersze=1, uzyte=0;
-  promo.forEach(t=>{
-    const tw=ctx.measureText(t.toUpperCase()).width+30*k;
-    if(uzyte>0 && uzyte+tw>dostepnaSzer){wiersze++;uzyte=tw+10*k}
-    else uzyte+=tw+10*k;
-  });
-  const promoTotal=promo.length?wiersze*promoH+(wiersze-1)*promoGap:0;
-  const socH=(socIg||socFb)?iconH:0;
-  const headH=Math.max(186*k, PAD+promoTotal+(promoTotal?22*k:0)+socH+PAD+18*k);
-  ctx.fillStyle=ACC;ctx.fillRect(0,0,W,6*k);
-
-  // LOGO — duże, wyrównane do góry belki
-  let logoRight=PAD;
+  let dolNaglowka=u(150);
   if(logo){
-    const boxH=150*k, boxW=430*k;
-    const lh=boxH*0.92, lw=Math.min(logo.width*lh/logo.height, boxW);
-    ctx.drawImage(logo,PAD,PAD,lw,lh);
-    logoRight=PAD+lw+34*k;
+    const maxH=u(112), maxW=u(420);
+    let lh=maxH, lw=logo.width*lh/logo.height;
+    if(lw>maxW){lw=maxW;lh=logo.height*lw/logo.width}
+    ctx.drawImage(logo,PAD,u(34)+(maxH-lh)/2,lw,lh);
+    dolNaglowka=Math.max(dolNaglowka,u(34)+maxH);
+  }else if(s.name){
+    ctx.fillStyle=INK;dopasuj(s.name,'700',44,24,u(560),DISP);
+    ctx.fillText(s.name,PAD,u(104));
   }
-
-  // --- PAS REKLAMOWY ---
-  let px=logoRight, py=(PAD+6*k);
-  let uzyte2=0;
-  ctx.font=`bold ${20*k}px Segoe UI,Arial`;
-  promo.forEach(t=>{
-    const txt=t.toUpperCase();
-    const tw=ctx.measureText(txt).width+30*k;
-    if(uzyte2>0 && uzyte2+tw>dostepnaSzer){px=logoRight;py+=promoH+promoGap;uzyte2=0}
-    ctx.fillStyle=SOFT;roundRect(ctx,px,py,tw,promoH,6*k);ctx.fill();
-    ctx.fillStyle=ACC;ctx.fillRect(px,py,4*k,promoH);
-    ctx.fillStyle=INK;ctx.textAlign='left';ctx.fillText(txt,px+14*k,py+25*k);
-    px+=tw+10*k; uzyte2+=tw+10*k;
-  });
-
-  // --- SOCIAL — zawsze POD pasem reklamowym, z odstępem ---
-  const items=[];
-  if(socIg)items.push({img:socIg,label:s.ig||''});
-  if(socFb)items.push({img:socFb,label:s.fb||''});
-  let sx=logoRight;
-  const socTop=py+(promo.length?promoH+18*k:0);   // górna krawędź ikon
-  const sy=socTop+iconH;                          // linia bazowa ikon
-  ctx.textBaseline='middle';
-  items.forEach(it=>{
-    const iw=it.img.width*iconH/it.img.height;
-    ctx.drawImage(it.img,sx,sy-iconH,iw,iconH);
-    let nx=sx+iw;
-    if(it.label){
-      // podpis: czysta czcionka bez ozdobników, dopasowana do wysokości ikony
-      const cy=sy-iconH/2;
-      let size=Math.max(fontPx, 16*k);
-      ctx.font=`600 ${size}px "Segoe UI", Arial, sans-serif`;
-      const maxW=300*k;
-      while(ctx.measureText(it.label).width>maxW && size>12*k){size-=1*k;ctx.font=`600 ${size}px "Segoe UI", Arial, sans-serif`}
-      // wyraźny podkreślnik: rysujemy kreskę pod tekstem zamiast liczyć na glif
-      const tx=nx+12*k;
-      ctx.fillStyle=INK;
-      if(!/[_]/.test(it.label) || !/[_]/.test(it.label)) {
-        // nic – poniżej i tak rysujemy kreski dla znaków '_'
-      }
-      const parts=it.label.split('');
-      let cx=tx;
-      parts.forEach(ch=>{
-        const w=ctx.measureText(ch).width;
-        if(ch==='_'){
-          // kreska na wysokości podkreślnika, gruba i wyraźna
-          ctx.fillStyle=INK;
-          ctx.fillRect(cx+0.5*k, cy+size*0.30, w-1*k, Math.max(2*k,size*0.10));
-        }else{
-          ctx.fillStyle=INK;
-          ctx.fillText(ch,cx,cy);
-        }
-        cx+=w;
-      });
-      nx=tx+ctx.measureText(it.label).width;
-      ctx.font=`600 ${size}px "Segoe UI", Arial, sans-serif`;
-    }
-    sx=nx+gap;
-  });
-  ctx.textBaseline='alphabetic';
-
-  // KOD QR — prawy górny róg, obok danych kontaktowych (bez żadnego opisu)
-  let contactRight=W-PAD;
-  const qrOn=($('qr_on')?$('qr_on').checked:true) && !!qrImg;
+  let prawa=W-PAD;
+  const qrOn=($('qr_on')?$('qr_on').checked:true)&&!!qrImg;
   if(qrOn){
-    const qSize=(+($('soc_qr')?$('soc_qr').value:($('s_qrs')?$('s_qrs').value:120))||120)*k;
-    const qx=W-PAD-qSize, qy=PAD;
-    ctx.fillStyle='#fff';
-    roundRect(ctx,qx-6*k,qy-6*k,qSize+12*k,qSize+12*k,6*k);ctx.fill();
-    ctx.strokeStyle='#e2e2e2';ctx.lineWidth=1.5*k;
-    roundRect(ctx,qx-6*k,qy-6*k,qSize+12*k,qSize+12*k,6*k);ctx.stroke();
-    ctx.drawImage(qrImg,qx,qy,qSize,qSize);
-    contactRight=qx-24*k;
+    const q=Math.min(+($('soc_qr')?$('soc_qr').value:(s.qrs||120))||120,180)*k;
+    const qx=W-PAD-q, qy=u(30);
+    prost(qx-u(8),qy-u(8),q+u(16),q+u(16),u(12),'#fff');
+    ctx.strokeStyle=LINE;ctx.lineWidth=u(2);roundRect(ctx,qx-u(8),qy-u(8),q+u(16),q+u(16),u(12));ctx.stroke();
+    ctx.drawImage(qrImg,qx,qy,q,q);
+    prawa=qx-u(34);
+    dolNaglowka=Math.max(dolNaglowka,qy+q+u(8));
   }
-
-  // BLOK FIRMY — prawy górny róg (wysokość stała, mieści się w belce)
-  const rx=contactRight;
   ctx.textAlign='right';
-  ctx.fillStyle=INK;ctx.font=`bold ${32*k}px Segoe UI,Arial`;
-  ctx.fillText(s.name,rx,50*k);
-  ctx.fillStyle=GREY;ctx.font=`${18*k}px Segoe UI,Arial`;
-  if(s.address)ctx.fillText(s.address,rx,80*k);
-  ctx.fillStyle=ACC;ctx.font=`bold ${26*k}px Segoe UI,Arial`;
-  ctx.fillText('tel. '+s.phone+(s.phone2?'   /   '+s.phone2:''),rx,118*k);
-  if(s.web){ctx.fillStyle=GREY;ctx.font=`${18*k}px Segoe UI,Arial`;ctx.fillText(s.web,rx,146*k)}
+  const blokW=u(620);
+  let fy=u(66);
+  if(logo&&s.name){ctx.fillStyle=INK;dopasuj(s.name,'700',30,18,blokW,DISP);ctx.fillText(s.name,prawa,fy);fy+=u(32)}
+  else fy+=u(4);
+  if(s.address){ctx.fillStyle=GREY;dopasuj(s.address,'400',18,13,blokW);ctx.fillText(s.address,prawa,fy);fy+=u(36)}
+  const tel=[s.phone,s.phone2].filter(Boolean).join('   ');
+  if(tel){ctx.fillStyle=INK;dopasuj('tel. '+tel,'700',26,16,blokW,DISP);ctx.fillText('tel. '+tel,prawa,fy);fy+=u(30)}
+  if(s.web){ctx.fillStyle=GREY;dopasuj(s.web,'400',18,13,blokW);ctx.fillText(s.web,prawa,fy)}
   ctx.textAlign='left';
+  dolNaglowka+=u(22);
 
-  ctx.fillStyle=LINE;ctx.fillRect(0,headH-2*k,W,2*k);
-
-  /* ================= PANEL DANYCH ================= */
-  const y0=headH, infoH=196*k;
-  ctx.fillStyle=SOFT;ctx.fillRect(0,y0,W,infoH);
-
-  // --- LEWA STRONA: pojazd + tablica (szerokość stała -> prawa strona ma gwarantowane miejsce) ---
-  const leftW=470*k;
-  ctx.fillStyle=INK;ctx.fillRect(PAD,y0+26*k,7*k,62*k);
-  {
-    const carTxt=$('d_carDesc').value||'—';
-    const maxCarW=leftW-PAD-30*k;
-    let carSize=36;
-    ctx.font=`bold ${carSize*k}px Segoe UI,Arial`;
-    while(ctx.measureText(carTxt).width>maxCarW && carSize>18){carSize-=2;ctx.font=`bold ${carSize*k}px Segoe UI,Arial`}
-    ctx.fillText(carTxt,PAD+22*k,y0+70*k);
+  /* ================= PASEK: usługi warsztatu + media społecznościowe ================= */
+  const SEP={bar:'|',dot:'•',slash:'/',dash:'–',none:''}[s.promosep||'bar'];
+  const promo=(s.promo||'').split('|').map(x=>x.trim()).filter(Boolean);
+  const iconH=Math.min(+$('soc_size').value||52,80)*k;
+  const socFont=+$('soc_font').value||26;
+  const socGap=(+$('soc_gap').value||22)*k;
+  const social=[];
+  if(socIg)social.push({img:socIg,label:s.ig||''});
+  if(socFb)social.push({img:socFb,label:s.fb||''});
+  let pasekH=0;
+  if(promo.length||social.length){
+    pasekH=Math.max(iconH+u(24),u(64));
+    const py=dolNaglowka, srodek=py+pasekH/2;
+    ctx.fillStyle=SOFT;roundRect(ctx,PAD,py,W-2*PAD,pasekH,u(14));ctx.fill();
+    // media: od prawej
+    let sx=W-PAD-u(20);
+    const szer=[];
+    social.forEach(it=>{
+      const iw=it.img.width*iconH/it.img.height;
+      let tw=0;
+      if(it.label){font('600',Math.max(socFont,16));tw=ctx.measureText(it.label).width+u(10)}
+      szer.push({it,iw,tw});
+    });
+    const socW=szer.reduce((a,x)=>a+x.iw+x.tw,0)+Math.max(0,szer.length-1)*socGap;
+    sx-=socW;
+    const socStart=sx;
+    ctx.textBaseline='middle';
+    szer.forEach(({it,iw,tw})=>{
+      ctx.drawImage(it.img,sx,srodek-iconH/2,iw,iconH);
+      sx+=iw;
+      if(it.label){
+        font('600',Math.max(socFont,16));ctx.fillStyle=INK;
+        let cx=sx+u(10);
+        // podkreślnik rysowany kreską – część czcionek go nie ma
+        it.label.split('').forEach(ch=>{
+          const w=ctx.measureText(ch).width;
+          if(ch==='_')ctx.fillRect(cx,srodek+socFont*k*0.32,w,Math.max(u(2),socFont*k*0.09));
+          else ctx.fillText(ch,cx,srodek);
+          cx+=w;
+        });
+        sx+=tw;
+      }
+      sx+=socGap;
+    });
+    // usługi: od lewej, z separatorem w kolorze akcentu
+    if(promo.length){
+      const maxW=(social.length?socStart-u(40):W-PAD-u(20))-(PAD+u(24));
+      const odst=u(SEP?16:22);
+      const pomiar=px=>{font('600',px,DISP);const sw=SEP?ctx.measureText(SEP).width:0;
+        return promo.reduce((a,t)=>a+ctx.measureText(t).width,0)+(promo.length-1)*(sw+2*odst)};
+      let px=22;while(pomiar(px)>maxW&&px>12)px--;
+      font('600',px,DISP);
+      let x=PAD+u(24);
+      promo.forEach((t,i)=>{
+        if(i){ if(SEP){x+=odst;ctx.fillStyle=ACC;ctx.fillText(SEP,x,srodek);x+=ctx.measureText(SEP).width+odst}else x+=odst*2 }
+        ctx.fillStyle=INK;ctx.fillText(t,x,srodek);x+=ctx.measureText(t).width;
+      });
+    }
+    ctx.textBaseline='alphabetic';
   }
 
-  const reg=$('d_reg').value.toUpperCase();
+  /* ================= POJAZD + WYNIKI ================= */
+  const infoTop=dolNaglowka+pasekH+u(pasekH?30:10);
+  const kartaW=u(372), kartaH=u(206), kartyGap=u(20);
+  const kartyX=W-PAD-2*kartaW-kartyGap;
+  const lewaMaxW=kartyX-PAD-u(40);
+
+  ctx.fillStyle=GREY;font('600',17);ctx.fillText('Pojazd',PAD,infoTop+u(20));
+  const auto=$('d_carDesc').value||'—';
+  ctx.fillStyle=INK;dopasuj(auto,'700',52,26,lewaMaxW,DISP);
+  ctx.fillText(auto,PAD,infoTop+u(74));
+
+  let specY=infoTop+u(176);
+  const reg=($('d_reg').value||'').toUpperCase().trim();
   if(reg){
-    ctx.font=`bold ${25*k}px Arial`;
-    const rw=Math.min(ctx.measureText(reg).width+78*k, leftW-PAD-16*k);
-    const rh=52*k, ry=y0+96*k;
-    ctx.fillStyle='#fff';ctx.strokeStyle=INK;ctx.lineWidth=3*k;
-    roundRect(ctx,PAD,ry,rw,rh,5*k);ctx.fill();ctx.stroke();
-    ctx.fillStyle='#003399';roundRect(ctx,PAD,ry,36*k,rh,5*k);ctx.fill();
-    ctx.fillStyle='#003399';ctx.fillRect(PAD+28*k,ry,8*k,rh);
-    ctx.fillStyle='#fff';ctx.font=`bold ${13*k}px Arial`;ctx.fillText('PL',PAD+8*k,ry+34*k);
-    ctx.fillStyle=INK;ctx.font=`bold ${25*k}px Arial`;
-    let regSize=25;
-    while(ctx.measureText(reg).width>rw-60*k && regSize>14){regSize-=1;ctx.font=`bold ${regSize*k}px Arial`}
-    ctx.fillText(reg,PAD+52*k,ry+37*k);
-  }
+    let r=reg; if(r.indexOf(' ')<0){const m=/^([A-Z]{2,3})(\d.*)$/.exec(r);if(m)r=m[1]+' '+m[2]}
+    const ph=u(50), py=infoTop+u(94);
+    dopasuj(r,'700',30,18,u(300),DISP);
+    const tw=ctx.measureText(r).width, pw=tw+u(70);
+    prost(PAD,py,pw,ph,u(7),'#fff');
+    ctx.save();roundRect(ctx,PAD,py,pw,ph,u(7));ctx.clip();
+    ctx.fillStyle='#1D4FA6';ctx.fillRect(PAD,py,u(30),ph);ctx.restore();
+    ctx.strokeStyle=INK;ctx.lineWidth=u(3);roundRect(ctx,PAD,py,pw,ph,u(7));ctx.stroke();
+    ctx.fillStyle='#fff';font('700',12,'Arial');ctx.textAlign='center';ctx.fillText('PL',PAD+u(15),py+ph-u(9));
+    ctx.textAlign='left';ctx.fillStyle=INK;font('700',30,DISP);
+    ctx.textBaseline='middle';ctx.fillText(r,PAD+u(44),py+ph/2+u(1));ctx.textBaseline='alphabetic';
+  }else specY=infoTop+u(120);
 
-  // --- PRAWA STRONA: metadane w dwóch kolumnach, zawsze na prawo od pojazdu ---
-  const metaLeft=PAD+leftW+26*k;
-  const metaRight=W-590*k;                       // kafelki mocy zaczynają się tutaj
-  const colW=Math.max((metaRight-metaLeft-16*k)/2, 210*k);
-  const metaRow=(x,y,label,val)=>{
-    if(!val)return;
-    ctx.font=`${18*k}px Segoe UI,Arial`;
-    ctx.fillStyle=GREY;ctx.fillText(label,x,y);
-    const lw=ctx.measureText(label).width;
-    ctx.font=`bold ${19*k}px Segoe UI,Arial`;
-    ctx.fillStyle=INK;
-    let text=String(val), size=19;
-    const maxW=colW-lw-16*k;
-    while(ctx.measureText(text).width>maxW && size>12){size-=1;ctx.font=`bold ${size*k}px Segoe UI,Arial`}
-    ctx.fillText(text,x+lw+8*k,y);
-  };
-  const wTxt=withUnit($('d_weight').value,'kg'), tTxt=withUnit($('d_temp').value,'°C');
-  metaRow(metaLeft,      y0+62*k,'Data: ',$('d_date').value);
-  metaRow(metaLeft+colW, y0+62*k,'Waga: ',wTxt);
-  metaRow(metaLeft,      y0+104*k,'Bieg: ',$('d_gear').value);
-  metaRow(metaLeft+colW, y0+104*k,'Temperatura: ',tTxt);
+  const spec=[['Data pomiaru',$('d_date').value?$('d_date').value.split('-').reverse().join('.'):''],
+    ['Waga',withUnit($('d_weight').value,'kg')],['Bieg',$('d_gear').value],['Temperatura',withUnit($('d_temp').value,'°C')]]
+    .filter(x=>String(x[1]||'').trim());
+  let spx=PAD;
+  spec.forEach(([l,v])=>{
+    font('400',15);const lw=ctx.measureText(l).width;
+    font('700',22,DISP);const vw=ctx.measureText(v).width;
+    const w=Math.max(lw,vw);
+    if(spx+w>PAD+lewaMaxW)return;
+    ctx.fillStyle=GREY;font('400',15);ctx.fillText(l,spx,specY);
+    ctx.fillStyle=INK;font('700',22,DISP);ctx.fillText(v,spx,specY+u(28));
+    spx+=w+u(40);
+  });
 
-/* ================= KAFELKI MOCY ================= */
   const tryb=trybPomiaru();
-  const tile=(x,label,b,a,unit,tylkoWynik)=>{
-    const tw=270*k, th=170*k, ty=y0+10*k;
-    ctx.fillStyle='rgba(0,0,0,0.10)';roundRect(ctx,x+4*k,ty+4*k,tw,th,10*k);ctx.fill();
-    ctx.fillStyle='#fff';roundRect(ctx,x,ty,tw,th,10*k);ctx.fill();
-    ctx.strokeStyle=INK;ctx.lineWidth=3*k;roundRect(ctx,x,ty,tw,th,10*k);ctx.stroke();
-    // pas nagłówka
-    ctx.save();roundRect(ctx,x,ty,tw,th,10*k);ctx.clip();
-    ctx.fillStyle=INK;ctx.fillRect(x,ty,tw,42*k);
-    ctx.fillStyle=ACC;ctx.fillRect(x,ty+42*k,tw,4*k);
-    ctx.restore();
-    ctx.textAlign='center';
-    ctx.fillStyle='#fff';ctx.font=`bold ${17*k}px Segoe UI,Arial`;
-    ctx.fillText(label,x+tw/2,ty+28*k);
-    // TRYB "TYLKO WYNIK": jedna duża liczba, bez strzałki i bez przyrostu
-    if(tylkoWynik){
-      const val=String(a||b||'—');
-      ctx.font=`700 ${56*k}px "Hemi Head", "Race Tech", Impact, "Arial Black", sans-serif`;
-      const vw=ctx.measureText(val).width;
-      ctx.font=`${22*k}px "Hemi Head", "Race Tech", Impact, "Arial Black", sans-serif`;
-      const uw=ctx.measureText(unit).width;
-      let cur=x+tw/2-(vw+8*k+uw)/2;
-      ctx.textAlign='left';
-      ctx.fillStyle=INK;
-      ctx.font=`700 ${56*k}px "Hemi Head", "Race Tech", Impact, "Arial Black", sans-serif`;
-      ctx.fillText(val,cur,ty+112*k);
-      cur+=vw+8*k;
-      ctx.fillStyle=GREY;
-      ctx.font=`${22*k}px "Hemi Head", "Race Tech", Impact, "Arial Black", sans-serif`;
-      ctx.fillText(unit,cur,ty+112*k);
-      // podpis pod liczbą
-      ctx.textAlign='center';
-      ctx.fillStyle=GREY;
-      ctx.font=`${16*k}px "Segoe UI", Arial, sans-serif`;
-      ctx.fillText('wynik pomiaru',x+tw/2,ty+140*k);
-      ctx.textAlign='left';
+  const karta=(x,tytul,b,a,jedn,tylkoWynik)=>{
+    const y=infoTop;
+    prost(x,y,kartaW,kartaH,u(18),SOFT);
+    ctx.fillStyle=ACC;ctx.fillRect(x+u(24),y+u(22),u(28),u(4));
+    ctx.fillStyle=INK;font('600',18);ctx.fillText(tytul,x+u(24),y+u(52));
+    const wynik=tylkoWynik?(a||b):a;
+    const wTxt=wynik?String(wynik):'—';
+    font('700',76,DISP);const ww=ctx.measureText(wTxt).width;
+    ctx.fillStyle=INK;ctx.fillText(wTxt,x+u(22),y+u(128));
+    ctx.fillStyle=GREY;font('600',24,DISP);ctx.fillText(jedn,x+u(30)+ww,y+u(128));
+    if(tylkoWynik||!(a&&b)){
+      ctx.fillStyle=GREY;font('400',16);
+      ctx.fillText(tylkoWynik?'wynik pomiaru':(b?'seryjnie '+b+' '+jedn:'brak wyniku przed tuningiem'),x+u(24),y+u(176));
       return;
     }
-
-    // SZEREG: seria -> po tuningu, duże liczby, strzałka pogrubiona
-    const before = b?String(b):'—';
-    const after  = a?String(a):'—';
-    ctx.font=`700 ${42*k}px "Hemi Head", "Race Tech", Impact, "Arial Black", sans-serif`;
-    const bw1=ctx.measureText(before).width;
-    const bw2=ctx.measureText(after).width;
-    ctx.font=`700 ${34*k}px "Hemi Head", "Race Tech", Impact, "Arial Black", sans-serif`;
-    const arrow='→';
-    const aw=ctx.measureText(arrow).width;
-    ctx.font=`${20*k}px "Hemi Head", "Race Tech", Impact, "Arial Black", sans-serif`;
-    const uw=ctx.measureText(unit).width;
-
-    const total=bw1+14*k+aw+14*k+bw2+10*k+uw;
-    let cur=x+tw/2-total/2;
-    const baseY=ty+100*k;
+    ctx.textAlign='right';ctx.fillStyle=GREY;font('400',16);
+    ctx.fillText('seryjnie',x+kartaW-u(24),y+u(40));
+    ctx.fillStyle=INK;font('700',24,DISP);ctx.fillText(b+' '+jedn,x+kartaW-u(24),y+u(68));
     ctx.textAlign='left';
-
-    // wartość seryjna (szara, mniejsza)
-    ctx.font=`700 ${42*k}px "Hemi Head", "Race Tech", Impact, "Arial Black", sans-serif`;
-    ctx.fillStyle='#9aa0a6';
-    ctx.fillText(before,cur,baseY);
-    cur+=bw1+14*k;
-
-    // strzałka w kolorze akcentu
-    ctx.font=`700 ${34*k}px "Hemi Head", "Race Tech", Impact, "Arial Black", sans-serif`;
-    ctx.fillStyle=ACC;
-    ctx.fillText(arrow,cur,baseY);
-    cur+=aw+14*k;
-
-    // wartość po tuningu (czarna, mocna)
-    ctx.font=`700 ${42*k}px "Hemi Head", "Race Tech", Impact, "Arial Black", sans-serif`;
-    ctx.fillStyle=INK;
-    ctx.fillText(after,cur,baseY);
-    cur+=bw2+10*k;
-
-    // jednostka
-    ctx.font=`${20*k}px "Hemi Head", "Race Tech", Impact, "Arial Black", sans-serif`;
-    ctx.fillStyle=GREY;
-    ctx.fillText(unit,cur,baseY+2*k);
-
-    // przyrost na dole – tylko gdy są oba wyniki
-    if(a&&b&&!tylkoWynik){
-      const d=a-b,pct=(d/b*100).toFixed(0);
-      const txt='+'+d+' '+unit+'     +'+pct+'%';
-      ctx.font=`700 ${20*k}px "Hemi Head", "Race Tech", Impact, "Arial Black", sans-serif`;
-      const gw=ctx.measureText(txt).width+34*k, gh=32*k, gy=ty+th-gh-9*k;
-      ctx.fillStyle='#e9f9ef';
-      roundRect(ctx,x+tw/2-gw/2,gy,gw,gh,8*k);ctx.fill();
-      ctx.fillStyle='#12813c';
-      ctx.textAlign='center';
-      ctx.fillText(txt,x+tw/2,gy+23*k);
-    }
-    ctx.textAlign='left';
+    // pasek porównania: seryjnie (szary) na tle wyniku (akcent)
+    const bx=x+u(24), bw=kartaW-u(48), by=y+u(146), bh=u(10);
+    prost(bx,by,bw,bh,bh/2,ACC);
+    prost(bx,by,Math.max(bh,bw*Math.min(1,b/a)),bh,bh/2,'#9aa1ab');
+    const d=a-b, pct=Math.round(d/b*100);
+    const txt=(d>=0?'+':'')+d+' '+jedn+'  ('+(pct>=0?'+':'')+pct+'%)';
+    font('700',19,DISP);const tw=ctx.measureText(txt).width;
+    prost(bx,y+u(166),tw+u(22),u(30),u(15),GREENBG);
+    ctx.fillStyle=GREEN;ctx.textBaseline='middle';ctx.fillText(txt,bx+u(11),y+u(181)+u(1));ctx.textBaseline='alphabetic';
   };
-  tile(W-590*k,'MOC',+$('d_hpBefore').value,+$('d_hpAfter').value,'KM',!tryb.dwaHp);
-  tile(W-300*k,'MOMENT',+$('d_nmBefore').value,+$('d_nmAfter').value,'Nm',!tryb.dwaNm);
+  karta(kartyX,'Moc',+$('d_hpBefore').value,+$('d_hpAfter').value,'KM',!tryb.dwaHp);
+  karta(kartyX+kartaW+kartyGap,'Moment obrotowy',+$('d_nmBefore').value,+$('d_nmAfter').value,'Nm',!tryb.dwaNm);
 
   /* ================= WYKRES ================= */
-  const servLines=$('d_services').value.split('\n').map(x=>x.trim()).filter(Boolean);
-  const servAll=servLines.join('   •   ');
-  const servH=64*k;                                  // stała wysokość: jedna linia
-  const footH=44*k;
-  const areaTop=y0+infoH;
-  const areaBottom=H-servH-footH;
-  const availH=Math.max(areaBottom-areaTop-10*k,80*k);
-  const availW=W-2*PAD;
-  const sc=Math.min(availW/dynoImg.width,availH/dynoImg.height);
+  const stopkaH=u(46);
+  const uslugi=$('d_services').value.split('\n').map(x=>x.trim()).filter(Boolean);
+  const uslH=uslugi.length?u(62):0;
+  const rTop=infoTop+kartaH+u(26);
+  const rBot=H-stopkaH-uslH-u(uslugi.length?18:22);
+  const rW=W-2*PAD, rH=Math.max(rBot-rTop,u(120));
+  prost(PAD,rTop,rW,rH,u(18),'#fff');
+  ctx.strokeStyle=LINE;ctx.lineWidth=u(2);roundRect(ctx,PAD,rTop,rW,rH,u(18));ctx.stroke();
+  const wew=u(14);
+  const sc=Math.min((rW-2*wew)/dynoImg.width,(rH-2*wew)/dynoImg.height);
   const iw=dynoImg.width*sc, ih=dynoImg.height*sc;
-  const ix=(W-iw)/2, IY=areaTop+(availH-ih)/2;
-
-  // ramka wokół obszaru wykresu
-  ctx.fillStyle='#fff';roundRect(ctx,ix-6*k,IY-6*k,iw+12*k,ih+12*k,6*k);ctx.fill();
+  const ix=PAD+(rW-iw)/2, IY=rTop+(rH-ih)/2;
   ctx.save();
-  ctx.beginPath();roundRect(ctx,ix,IY,iw,ih,2*k);ctx.clip();
+  roundRect(ctx,ix,IY,iw,ih,u(8));ctx.clip();
+  ctx.imageSmoothingQuality='high';
   ctx.drawImage(dynoImg,ix,IY,iw,ih);
-  // cenzura
+  // zamalowanie napisu
   ctx.fillStyle='#fff';
-  ctx.fillRect(ix+iw*(+$('cv_x').value)/100, IY+ih*(+$('cv_y').value)/100,
-               iw*(+$('cv_w').value)/100, ih*(+$('cv_h').value)/100);
-  // watermark
+  ctx.fillRect(ix+iw*(+$('cv_x').value)/100, IY+ih*(+$('cv_y').value)/100, iw*(+$('cv_w').value)/100, ih*(+$('cv_h').value)/100);
+  // logo w tle
   if(logo){
     const wmSize=+$('wm_size').value, wmAlpha=1-(+$('wm_alpha').value)/100;
     const wlw=iw*wmSize/100, wlh=logo.height*wlw/logo.width;
@@ -3555,47 +3518,63 @@ async function renderReport(){
     ctx.drawImage(logo,ix+iw/2-wlw/2,IY+ih/2-wlh/2,wlw,wlh);
     ctx.globalAlpha=1;
   }
-  // OPISY NA WYKRESIE — rysowane wewnątrz obszaru wykresu, pozycja w procentach
+  // opisy na wykresie – z białą obwódką, żeby były czytelne na liniach siatki
   if($('lblRows')){
     collectLabels().forEach(l=>{
       const lx=ix+iw*(l.x/100), ly=IY+ih*(l.y/100);
-      let size=Math.max((l.size||22)*k, 10*k);
-      ctx.font=`bold ${size}px "Segoe UI", Arial, sans-serif`;
-      ctx.fillStyle='#111';
-      ctx.textBaseline='middle';
-      ctx.fillText(l.text, lx, ly);
+      const size=Math.max((l.size||22)*k,10*k);
+      ctx.font='700 '+size+'px '+TXT;ctx.textBaseline='middle';
+      ctx.lineJoin='round';ctx.lineWidth=size*0.28;ctx.strokeStyle='rgba(255,255,255,.92)';
+      ctx.strokeText(l.text,lx,ly);
+      ctx.fillStyle='#111';ctx.fillText(l.text,lx,ly);
       ctx.textBaseline='alphabetic';
     });
   }
   ctx.restore();
-  ctx.strokeStyle=LINE;ctx.lineWidth=1.5*k;roundRect(ctx,ix,IY,iw,ih,2*k);ctx.stroke();
 
-  /* ================= USŁUGI — jedna linia, duża czcionka ================= */
-  let y=areaBottom;
-  ctx.fillStyle=SOFT;ctx.fillRect(0,y,W,servH);
-  ctx.fillStyle=ACC;ctx.fillRect(0,y,W,3*k);
-  if(servAll){
-    const maxW=W-2*PAD;
-    let size=23;
-    ctx.font=`600 ${size*k}px "Segoe UI", Arial, sans-serif`;
-    while(ctx.measureText(servAll).width>maxW && size>12){
-      size-=1;ctx.font=`600 ${size*k}px "Segoe UI", Arial, sans-serif`;
+  /* ================= WYKONANE PRACE ================= */
+  if(uslugi.length){
+    const y=rBot+u(18), ch=u(42), srodek=y+ch/2;
+    ctx.fillStyle=GREY;font('600',17);ctx.textBaseline='middle';
+    const etyk='Wykonane prace';ctx.fillText(etyk,PAD,srodek);
+    const startX=PAD+ctx.measureText(etyk).width+u(22), maxX=W-PAD;
+    const kropka=u(8), wnetrze=u(18), odstep=u(10);
+    const szerokosc=px=>{font('600',px,DISP);return uslugi.reduce((a,t)=>a+ctx.measureText(t).width+2*wnetrze+kropka+u(10),0)+(uslugi.length-1)*odstep};
+    let px=21;while(szerokosc(px)>maxX-startX&&px>14)px--;
+    font('600',px,DISP);
+    let x=startX;
+    for(let i=0;i<uslugi.length;i++){
+      const t=uslugi[i], w=ctx.measureText(t).width+2*wnetrze+kropka+u(10);
+      const zostalo=uslugi.length-i-1;
+      if(x+w>maxX-(zostalo?u(70):0)){           // nie mieści się: „+N”
+        const reszta='+'+(uslugi.length-i);
+        prost(x,y,ctx.measureText(reszta).width+2*wnetrze,ch,ch/2,SOFT);
+        ctx.fillStyle=GREY;ctx.fillText(reszta,x+wnetrze,srodek);
+        break;
+      }
+      prost(x,y,w,ch,ch/2,SOFT);
+      ctx.fillStyle=ACC;ctx.beginPath();ctx.arc(x+wnetrze+kropka/2,srodek,kropka/2,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle=INK;ctx.fillText(t,x+wnetrze+kropka+u(10),srodek);
+      x+=w+odstep;
     }
-    ctx.fillStyle=INK;
-    ctx.textBaseline='middle';
-    ctx.fillText(servAll,PAD,y+servH/2);
     ctx.textBaseline='alphabetic';
   }
 
   /* ================= STOPKA ================= */
-  y+=servH;
-  ctx.fillStyle='#fff';ctx.fillRect(0,y,W,footH);
-  ctx.fillStyle=ACC;ctx.fillRect(0,y,W,4*k);
-  ctx.fillStyle=GREY;ctx.font=`${15*k}px Segoe UI,Arial`;ctx.textAlign='center';
-  ctx.fillText(`${s.name}  •  ${s.address}  •  tel. ${s.phone}${s.phone2?' / '+s.phone2:''}  •  ${s.web}`,W/2,y+28*k);
-  ctx.textAlign='left';
-
-  return cv.toDataURL('image/png');
+  const fy2=H-stopkaH;
+  ctx.fillStyle=LINE;ctx.fillRect(PAD,fy2,W-2*PAD,u(2));
+  const czesci=[s.name,s.address,[s.phone,s.phone2].filter(Boolean).map(t=>'tel. '+t).join(', '),s.web].filter(x=>String(x||'').trim());
+  font('400',15);ctx.textBaseline='middle';
+  const kw=u(6), sp=u(18);
+  const calosc=czesci.reduce((a,t)=>a+ctx.measureText(t).width,0)+(czesci.length-1)*(kw+2*sp);
+  let x=W/2-calosc/2;const sy=fy2+stopkaH/2+u(2);
+  czesci.forEach((t,i)=>{
+    if(i){x+=sp;ctx.fillStyle=ACC;ctx.fillRect(x,sy-kw/2,kw,kw);x+=kw+sp}
+    ctx.fillStyle=GREY;ctx.fillText(t,x,sy);x+=ctx.measureText(t).width;
+  });
+  ctx.textBaseline='alphabetic';
+  ctx.fillStyle=ACC;ctx.fillRect(0,H-u(6),W,u(6));
+  return cv;
 }
 
 async function drawDyno(){
@@ -3604,24 +3583,17 @@ async function drawDyno(){
 }
 
 async function openDynoPdf(){
-  if(!dynoImg)return alert('Najpierw wgraj wykres');
-  const png=await renderReport();
-  const reg=($('d_reg').value||'').toUpperCase();
-  const title=reg?'raport_mocy_'+reg.replace(/\s/g,''):'raport_mocy';
-  const w=window.open('','_blank');
-  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${esc(title)}</title>
-  <style>
-  @page{size:A4 landscape;margin:0}
-  *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  html,body{margin:0;padding:0;background:#fff}
-  .page{width:297mm;height:210mm;display:flex;align-items:center;justify-content:center;
-        padding:5mm 5mm;overflow:hidden}
-  img{width:100%;height:100%;object-fit:contain;display:block}
-  @media print{ body{width:297mm;height:210mm} .page{padding:5mm 5mm} }
-  </style></head><body onload="window.print()">
-  <div class="page"><img src="${png}"></div>
-  </body></html>`);
-  w.document.close();
+  if(!dynoImg)return alert('Najpierw wgraj wykres z hamowni.');
+  const reg=($('d_reg').value||'').toUpperCase().replace(/\s/g,'');
+  const opis=$('d_carDesc').value||'';
+  pdfZapasowy=null;
+  // raport rysujemy od razu w wysokiej rozdzielczości (ok. 300 dpi) – PDF jest ostry przy druku
+  await pokazPdf('Raport mocy '+(opis||reg),'Raport_mocy_'+(reg||opis||today()),async function(){
+    const cv=document.createElement('canvas');
+    await renderReport(cv,3508);
+    return [cv];
+  },true);
+  drawDyno();
 }
 
 function renderDynos(q){
@@ -4411,12 +4383,7 @@ function printQuoteData(q){
   '<div class="data">Wyceniono dnia '+esc(q.date)+'</div>'+
   '</body></html>';
 
-  const w=window.open('','_blank');
-  w.document.open();
-  w.document.write(html);
-  w.document.close();
-  try{w.focus()}catch(e){}
-  setTimeout(function(){try{w.print()}catch(e){}},400);
+  pokazPdfHtml(html,{tytul:'Wycena '+(q.name||''),plik:'Wycena_'+(q.name||'')+(v.reg?'_'+v.reg:''),marg:[16,14,16,14]});
 }
 
 /* zadania na dziś – skrót na pulpicie */
@@ -4733,6 +4700,209 @@ document.addEventListener('click',e=>{
 });
 
 /* ============================================================
+   PDF – prawdziwe pliki zamiast okna drukowania przeglądarki
+   Dokument (kosztorys, wycena, historia auta) rysujemy w ukrytej ramce,
+   zamieniamy na obraz strona po stronie i składamy plik PDF A4.
+   Strony łamią się między wierszami tabel, nie w ich środku.
+   ============================================================ */
+const LIB_H2C='https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';
+const MM=96/25.4;                 // piksele CSS na milimetr
+let pdfBiezacy=null;              // {blob, plik, url}
+
+function wczytajSkrypt(url){
+  return new Promise(function(res,rej){
+    if(window.html2canvas)return res();
+    const s=document.createElement('script');
+    s.src=url;s.onload=()=>res();
+    s.onerror=()=>{s.remove();rej(new Error('Nie udało się pobrać modułu PDF. Sprawdź internet.'))};
+    document.head.appendChild(s);
+  });
+}
+
+/* --- zapis pliku PDF ze stron-obrazów JPEG (bez zewnętrznych bibliotek) --- */
+function pdfTekst(t){               // tekst w metadanych PDF (UTF-16, polskie znaki)
+  let h='FEFF';
+  for(const ch of String(t||'')){const c=ch.charCodeAt(0);h+=c.toString(16).padStart(4,'0').toUpperCase()}
+  return '<'+h+'>';
+}
+function zbudujPdf(strony,tytul){
+  const enc=new TextEncoder(), czesci=[], off=[];
+  let dl=0;
+  const dodaj=x=>{const b=(typeof x==='string')?enc.encode(x):x;czesci.push(b);dl+=b.length};
+  const obiekt=(n,tresc)=>{off[n]=dl;dodaj(n+' 0 obj\n');tresc();dodaj('\nendobj\n')};
+  dodaj('%PDF-1.4\n');dodaj(new Uint8Array([37,226,227,207,211,10]));
+  const ile=strony.length, info=3+3*ile;
+  obiekt(1,()=>dodaj('<< /Type /Catalog /Pages 2 0 R >>'));
+  obiekt(2,()=>dodaj('<< /Type /Pages /Kids ['+strony.map((_,i)=>(3+3*i)+' 0 R').join(' ')+'] /Count '+ile+' >>'));
+  strony.forEach(function(p,i){
+    const nr=3+3*i, tr=nr+1, ob=nr+2;
+    const W=p.pw.toFixed(2), H=p.ph.toFixed(2);
+    obiekt(nr,()=>dodaj('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+W+' '+H+'] /Resources << /XObject << /Im'+i+' '+ob+' 0 R >> >> /Contents '+tr+' 0 R >>'));
+    const rys='q '+W+' 0 0 '+H+' 0 0 cm /Im'+i+' Do Q';
+    obiekt(tr,()=>{dodaj('<< /Length '+rys.length+' >>\nstream\n');dodaj(rys);dodaj('\nendstream')});
+    obiekt(ob,()=>{dodaj('<< /Type /XObject /Subtype /Image /Width '+p.w+' /Height '+p.h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+p.jpeg.length+' >>\nstream\n');dodaj(p.jpeg);dodaj('\nendstream')});
+  });
+  obiekt(info,()=>dodaj('<< /Title '+pdfTekst(tytul)+' /Producer '+pdfTekst('Warsztat')+' >>'));
+  const xref=dl;
+  let x='xref\n0 '+(info+1)+'\n0000000000 65535 f \n';
+  for(let n=1;n<=info;n++)x+=String(off[n]).padStart(10,'0')+' 00000 n \n';
+  dodaj(x+'trailer\n<< /Size '+(info+1)+' /Root 1 0 R /Info '+info+' 0 R >>\nstartxref\n'+xref+'\n%%EOF\n');
+  return new Blob(czesci,{type:'application/pdf'});
+}
+function canvasDoStrony(cv,poziomo,jakosc){
+  const d=cv.toDataURL('image/jpeg',jakosc||0.92);
+  const bin=atob(d.split(',')[1]), u=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+  return {jpeg:u,w:cv.width,h:cv.height,pw:poziomo?841.89:595.28,ph:poziomo?595.28:841.89,podglad:d};
+}
+
+/* --- dokument HTML → strony A4 --- */
+function rozdzielHtml(pelny){
+  const css=[...pelny.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m[1]).join('\n');
+  const m=/<body[^>]*>([\s\S]*)<\/body>/i.exec(pelny);
+  const body=(m?m[1]:pelny).replace(/<script[\s\S]*?<\/script>/gi,'');
+  return {css,body};
+}
+const NIE_LAM='tr,.card2,.box,.f,.signs,.sign,.total,.notes,.foot,.podpis,.stopka,.bloki,.blok,.os,.boxtab,.hero,.titlebar,.docttl,.top,.fields,.cards,.legal,.uw,.data,.suma,.uwagi,h1,h2,h3,h4,.nazwaWyc';
+
+async function htmlDoStron(pelny,opcje){
+  await wczytajSkrypt(LIB_H2C);
+  const poziomo=opcje.poziomo, [mt,mr,mb,ml]=(opcje.marg||[12,12,12,12]).map(x=>Math.round(x*MM));
+  const pxW=Math.round((poziomo?297:210)*MM), pxH=Math.round((poziomo?210:297)*MM);
+  const uzyt=pxH-mt-mb, SKALA=2.2;
+  const {css,body}=rozdzielHtml(pelny);
+  const ramka=document.createElement('iframe');
+  ramka.setAttribute('aria-hidden','true');
+  ramka.style.cssText='position:fixed;left:-20000px;top:0;width:'+pxW+'px;height:'+pxH+'px;border:0;visibility:hidden';
+  document.body.appendChild(ramka);
+  try{
+    const doc=ramka.contentDocument;
+    doc.open();
+    doc.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><style>'+css+(opcje.css||'')
+      +'\nhtml,body{background:#fff!important}body{margin:0!important;width:'+pxW+'px;padding:0 '+mr+'px 0 '+ml+'px!important;box-sizing:border-box}</style></head><body>'+body+'</body></html>');
+    doc.close();
+    // poczekaj na czcionki i obrazki
+    try{await doc.fonts.ready}catch(e){}
+    await Promise.all([...doc.images].map(im=>im.complete?0:new Promise(r=>{im.onload=im.onerror=r})));
+    await new Promise(r=>setTimeout(r,60));
+    const wys=Math.ceil(doc.body.scrollHeight);
+    // miejsca, w których NIE wolno przeciąć strony
+    const gTop=doc.body.getBoundingClientRect().top;
+    const zakazy=[...doc.querySelectorAll(NIE_LAM)].map(el=>{const r=el.getBoundingClientRect();return [r.top-gTop,r.bottom-gTop]})
+      .filter(z=>z[1]-z[0]>2&&z[1]-z[0]<uzyt);
+    const kandydaci=[...new Set(zakazy.flat().map(Math.round))].sort((a,b)=>b-a);
+    const ciecia=[0];
+    while(wys-ciecia[ciecia.length-1]>uzyt){
+      const od=ciecia[ciecia.length-1], lim=od+uzyt;
+      let y=kandydaci.find(c=>c<=lim&&c>od+uzyt*0.45&&!zakazy.some(z=>c>z[0]+1&&c<z[1]-1));
+      if(!y)y=lim;
+      ciecia.push(y);
+    }
+    ciecia.push(wys);
+    const caly=await window.html2canvas(doc.body,{scale:SKALA,backgroundColor:'#ffffff',width:pxW,height:wys,
+      windowWidth:pxW,windowHeight:Math.max(wys,pxH),useCORS:true,logging:false});
+    const sk=caly.width/pxW;
+    const strony=[];
+    for(let i=0;i<ciecia.length-1;i++){
+      const y0=ciecia[i], y1=ciecia[i+1];
+      const cv=document.createElement('canvas');
+      cv.width=Math.round(pxW*sk);cv.height=Math.round(pxH*sk);
+      const c=cv.getContext('2d');
+      c.fillStyle='#fff';c.fillRect(0,0,cv.width,cv.height);
+      c.drawImage(caly,0,Math.round(y0*sk),caly.width,Math.round((y1-y0)*sk),0,Math.round(mt*sk),caly.width,Math.round((y1-y0)*sk));
+      if(ciecia.length>2){         // numer strony przy kilku stronach
+        c.fillStyle='#888';c.font=Math.round(8*sk)+'px Arial';c.textAlign='right';
+        c.fillText('Strona '+(i+1)+' z '+(ciecia.length-1),cv.width-mr*sk,cv.height-Math.round(5*MM*sk));
+      }
+      strony.push(cv);
+    }
+    return strony;
+  }finally{ ramka.remove(); }
+}
+
+/* --- okno podglądu: Pobierz / Udostępnij / Otwórz --- */
+function pdfOkno(stan,tytul,tresc){
+  let m=$('pdfOkno');
+  if(!m){
+    m=document.createElement('div');m.id='pdfOkno';
+    m.innerHTML='<div class="pdfBox" role="dialog" aria-modal="true"><div class="pdfHead"><div class="nTyt" id="pdfTyt"></div>'
+      +'<button class="nX" onclick="zamknijPdf()" aria-label="Zamknij">✕</button></div><div class="pdfTresc" id="pdfTresc"></div>'
+      +'<div class="pdfStopka" id="pdfStopka"></div></div>';
+    m.addEventListener('click',e=>{if(e.target===m)zamknijPdf()});
+    document.body.appendChild(m);
+  }
+  $('pdfTyt').textContent=tytul||'PDF';
+  $('pdfTresc').innerHTML=tresc||'';
+  $('pdfStopka').innerHTML=stan==='gotowy'
+    ? '<button class="btn" onclick="pdfPobierz()"><svg class="ic"><use href="#i-kopia"/></svg>Pobierz PDF</button>'
+      +(pdfMoznaUdostepnic()?'<button class="btn sec" onclick="pdfUdostepnij()">Udostępnij</button>':'')
+      +'<button class="btn sec" onclick="pdfOtworz()">Otwórz / drukuj</button>'
+    : '';
+  m.classList.add('on');
+}
+function zamknijPdf(){
+  const m=$('pdfOkno');if(m)m.classList.remove('on');
+  if(pdfBiezacy&&pdfBiezacy.url){setTimeout(()=>URL.revokeObjectURL(pdfBiezacy.url),60000)}
+}
+function nazwaPliku(t){
+  return String(t||'dokument').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ł/g,'l').replace(/Ł/g,'L')
+    .replace(/[^\w\-]+/g,'_').replace(/_+/g,'_').replace(/^_|_$/g,'')+'.pdf';
+}
+function pdfMoznaUdostepnic(){
+  try{return !!(navigator.canShare&&navigator.canShare({files:[new File([new Blob(['x'])],'a.pdf',{type:'application/pdf'})]}))}catch(e){return false}
+}
+function pdfPobierz(){
+  if(!pdfBiezacy)return;
+  const a=document.createElement('a');a.href=pdfBiezacy.url;a.download=pdfBiezacy.plik;
+  document.body.appendChild(a);a.click();a.remove();
+  pokazZapis('PDF',pdfBiezacy.plik,true,'⟳ ');
+}
+async function pdfUdostepnij(){
+  if(!pdfBiezacy)return;
+  try{await navigator.share({files:[new File([pdfBiezacy.blob],pdfBiezacy.plik,{type:'application/pdf'})],title:pdfBiezacy.tytul})}
+  catch(e){ if(e&&e.name!=='AbortError')pdfPobierz() }
+}
+function pdfOtworz(){
+  if(!pdfBiezacy)return;
+  const w=window.open(pdfBiezacy.url,'_blank');
+  if(!w)pdfPobierz();
+}
+
+/* wspólne wejście: strony (canvasy) → plik PDF + podgląd */
+async function pokazPdf(tytul,plik,daj,poziomo){
+  pdfOkno('praca',tytul,'<div class="pdfPraca"><span class="pdfKolo"></span>Przygotowuję PDF...</div>');
+  try{
+    const canvasy=await daj();
+    const strony=canvasy.map(cv=>canvasDoStrony(cv,poziomo));
+    const blob=zbudujPdf(strony,tytul);
+    if(pdfBiezacy&&pdfBiezacy.url)URL.revokeObjectURL(pdfBiezacy.url);
+    pdfBiezacy={blob,plik:nazwaPliku(plik),url:URL.createObjectURL(blob),tytul};
+    const kb=Math.round(blob.size/1024);
+    pdfOkno('gotowy',tytul,
+      '<div class="hint" style="margin:0 0 10px">'+esc(pdfBiezacy.plik)+', '+strony.length+' '+odm(strony.length,'strona','strony','stron')+', '+(kb>1024?(kb/1024).toFixed(1)+' MB':kb+' kB')+'</div>'
+      +strony.map(s=>'<img class="pdfStrona'+(poziomo?' poziomo':'')+'" src="'+s.podglad+'" alt="Podgląd strony">').join(''));
+  }catch(e){
+    console.error(e);
+    pdfOkno('blad',tytul,'<div class="pdfPraca" style="color:var(--blad)">'+esc(e&&e.message||'Nie udało się przygotować PDF.')+'</div>'
+      +'<div class="hint">Możesz spróbować ponownie albo wydrukować dokument przez przeglądarkę.</div>'
+      +(pdfZapasowy?'<div class="akcje"><button class="btn sec" onclick="zamknijPdf();drukujPrzegladarka()">Drukuj przez przeglądarkę</button></div>':''));
+  }
+}
+/* zapas: stare drukowanie oknem przeglądarki, gdy moduł PDF się nie wczyta */
+let pdfZapasowy=null;
+function drukujPrzegladarka(){
+  if(!pdfZapasowy)return;
+  const w=window.open('','_blank');
+  if(!w)return alert('Przeglądarka zablokowała nowe okno. Zezwól na wyskakujące okna dla tej strony.');
+  w.document.open();w.document.write(pdfZapasowy);w.document.close();
+  setTimeout(function(){try{w.focus();w.print()}catch(e){}},400);
+}
+function pokazPdfHtml(pelny,opcje){
+  pdfZapasowy=pelny;
+  return pokazPdf(opcje.tytul,opcje.plik,()=>htmlDoStron(pelny,opcje),!!opcje.poziomo);
+}
+
+/* ============================================================
    KOPIA ZAPASOWA DO FOLDERU
    ============================================================ */
 async function backupToFolder(){
@@ -4939,7 +5109,7 @@ async function pobierzPogode(recznie){
     let warn='', bg='', col='';
     if(temp<=0){warn='🥶 Mróz: '+Math.round(temp)+'°C. Uwaga przy wymianie opon i pracach na zewnątrz.';bg='var(--bladJasny)';col='var(--blad)'}
     else if(kod>=95){warn='⛈ Burza w okolicy – ostrożnie z pracami na zewnątrz.';bg='var(--uwagaJasny)';col='var(--uwaga)'}
-    else if(kod>=71&&kod<=86){warn='❄️ Opady śniegu – uważaj na drogę i klientów w drodze.';bg='#E8EEF8';col='var(--niebieski)'}
+    else if(kod>=71&&kod<=86){warn='❄️ Opady śniegu – uważaj na drogę i klientów w drodze.';bg='var(--infoJasny)';col='var(--niebieski)'}
     if(warn){al.style.display='block';al.style.background=bg;al.style.color=col;al.textContent=warn}
     else al.style.display='none';
 
@@ -5119,7 +5289,8 @@ async function rysujWykres(){
   const Y=function(v){return dol-(dol-gora)*((v-min)/zakres)};
 
   // siatka
-  ctx.strokeStyle='#D6DBE1';ctx.lineWidth=1;
+  const css=getComputedStyle(document.documentElement);
+  ctx.strokeStyle=css.getPropertyValue('--linia').trim()||'#D6DBE1';ctx.lineWidth=1;
   for(let g=0;g<=2;g++){
     const y=gora+(dol-gora)*(g/2);
     ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(w-pad,y);ctx.stroke();
@@ -5127,7 +5298,7 @@ async function rysujWykres(){
   // obszar pod linią
   const pierwszy=vals[0], ostatni=vals[vals.length-1];
   const wzrost=ostatni>=pierwszy;
-  const kolor=wzrost?'#17824A':'#C22B2B';
+  const kolor=(css.getPropertyValue(wzrost?'--ok':'--blad').trim())||(wzrost?'#17824A':'#C22B2B');
   ctx.beginPath();
   ctx.moveTo(X(0),dol);
   seria.forEach(function(p,i){ctx.lineTo(X(i),Y(p.v))});
@@ -5144,7 +5315,7 @@ async function rysujWykres(){
   ctx.strokeStyle=kolor;ctx.lineWidth=2;ctx.stroke();
 
   // podpisy min/max i zmiana
-  ctx.font='11px Segoe UI,Arial';ctx.fillStyle='#56616E';
+  ctx.font='11px Segoe UI,Arial';ctx.fillStyle=css.getPropertyValue('--szary').trim()||'#56616E';
   ctx.textAlign='left';ctx.fillText(max.toLocaleString('pl-PL',{maximumFractionDigits:4}),pad,gora-1);
   ctx.fillText(min.toLocaleString('pl-PL',{maximumFractionDigits:4}),pad,dol+12);
   ctx.textAlign='right';
@@ -6183,6 +6354,7 @@ window.addEventListener('beforeunload',function(e){
 });
 
 (function start(){
+  zastosujMotyw();
   zwinFormularze();
   refreshAll();loadSettings();
   dopelnijBaze();
@@ -6238,11 +6410,34 @@ window.addEventListener('beforeunload',function(e){
 #noteModal .nInfo{font-size:13px;color:var(--szary);margin-top:8px;line-height:1.55}
 #noteModal .nFoot{padding:14px 20px 18px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 #noteModal .nSp{flex:1}
-#noteModal .nFoot button{min-height:44px;padding:9px 18px;border-radius:var(--r-s);border:1px solid var(--sygnal);background:var(--sygnal);color:var(--tusz);
+#noteModal .nFoot button{min-height:44px;padding:9px 18px;border-radius:var(--r-s);border:1px solid var(--sygnal);background:var(--sygnal);color:var(--naSygnal);
   font:inherit;font-size:14px;font-weight:600;cursor:pointer}
-#noteModal .nFoot button.sec{background:var(--kartka);border-color:var(--linia2)}
+#noteModal .nFoot button.sec{background:var(--kartka);border-color:var(--linia2);color:var(--tusz)}
 #noteModal .nPod{font-size:12px;color:var(--blady);padding:0 20px 16px}
 #noteModal kbd{background:var(--wnek);border:1px solid var(--linia);border-radius:4px;padding:1px 5px;font-size:11px;font-family:inherit}
+/* okno PDF */
+#pdfOkno{position:fixed;inset:0;z-index:1500;display:none;background:rgba(10,14,18,.55);align-items:center;justify-content:center;padding:20px}
+#pdfOkno.on{display:flex}
+.pdfBox{width:min(760px,100%);max-height:94vh;background:var(--kartka);border-radius:14px;display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.pdfHead{display:flex;align-items:center;gap:12px;padding:16px 18px 10px}
+.pdfHead .nTyt{flex:1;font-family:var(--font-d);font-size:19px;font-weight:700}
+.pdfHead .nX{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;border:none;background:var(--wnek);color:var(--szary);cursor:pointer;font-size:16px}
+.pdfHead .nX:hover{color:var(--tusz)}
+.pdfTresc{overflow:auto;padding:4px 18px 14px;background:var(--kartka)}
+.pdfStrona{display:block;width:100%;max-width:560px;margin:0 auto 14px;border:1px solid var(--linia);border-radius:4px;box-shadow:0 2px 10px rgba(0,0,0,.08);background:#fff}
+.pdfStrona.poziomo{max-width:100%}
+.pdfStopka{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px 16px;border-top:1px solid var(--linia)}
+.pdfStopka:empty{display:none}
+.pdfStopka .btn:first-child{background:var(--sygnal);border-color:var(--sygnal);color:var(--naSygnal)}
+.pdfPraca{display:flex;align-items:center;gap:12px;padding:30px 4px;font-weight:600}
+.pdfKolo{width:22px;height:22px;border-radius:50%;border:3px solid var(--linia);border-top-color:var(--sygnal);animation:obrot .8s linear infinite}
+@keyframes obrot{to{transform:rotate(360deg)}}
+@media (max-width:860px){
+  #pdfOkno{padding:0;align-items:flex-end}
+  .pdfBox{border-radius:18px 18px 0 0;max-height:94vh;padding-bottom:env(safe-area-inset-bottom)}
+  .pdfStopka .btn{flex:1 1 calc(50% - 4px)}
+  .pdfStopka .btn:first-child{flex-basis:100%}
+}
 /* okno zadania z kalendarza */
 .okno{padding:20px}
 .oknoHead{display:flex;align-items:center;gap:12px;margin-bottom:14px}
