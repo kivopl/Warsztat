@@ -176,6 +176,87 @@ button.btn.small{min-height:34px;padding:6px 12px;font-size:13px}
 #gateBtn:hover,.akcje > button.btn:first-child:not(.sec):hover{background:#E6A900}
 button:disabled{opacity:.5;cursor:not-allowed}
 
+
+/* ---------- LISTA I EDYTOR ---------- */
+.listaNag{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:2px 0 16px}
+.listaNag h2,.epTytul h2{font-family:var(--font-d);font-size:26px;font-weight:700;line-height:1.15}
+.listaNag .hint{margin-top:2px}
+button.btn.zolty,label.btn.zolty{background:var(--sygnal);border-color:var(--sygnal);color:var(--naSygnal)}
+button.btn.zolty:hover{background:#E6A900}
+section.maEdytor:not(.edycja) .edytor{display:none}
+section.maEdytor.edycja .widokListy{display:none}
+.edytorPasek{position:sticky;top:var(--gora);z-index:50;display:flex;align-items:center;gap:12px;
+  margin:-22px -26px 18px;padding:12px 26px;background:var(--beton);border-bottom:1px solid var(--linia)}
+.edytorPasek .wstecz{border:1px solid var(--linia2);background:var(--kartka)}
+.epTytul{flex:1;min-width:0}
+.epTytul h2{font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.epTytul .hint{margin-top:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.epAkcje{display:flex;gap:8px;flex:0 0 auto}
+.edytorUklad{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
+.edytorUklad.waski{grid-template-columns:minmax(0,820px)}
+.edytorGlowna .card,.edytorBok .card{margin-bottom:16px}
+.edytorBok{position:sticky;top:calc(var(--gora) + 78px)}
+.edytorBok label{margin-top:10px}
+.edytorBok .grid2.ciasny{gap:0 10px}
+.edytorBok .grid2.ciasny label{margin-top:0}
+.edytorBok .grid2.ciasny{margin-bottom:4px}
+.edytorBok .card > label:first-of-type{margin-top:0}
+.pelny{width:100%;margin-top:12px}
+.akcjeBok{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.akcjeBok .btn{width:100%}
+.podsum .sum{margin-top:6px;text-align:left;background:none;padding:0}
+.sumWiersz{display:flex;justify-content:space-between;gap:10px;padding:5px 0;color:var(--szary);font-size:14px}
+.sumWiersz b{color:var(--tusz);font-variant-numeric:tabular-nums}
+.sumRazem{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:6px;padding-top:10px;border-top:1.5px solid var(--linia2)}
+.sumRazem span{font-weight:600}
+.sumRazem b{font-family:var(--font-d);font-size:28px;font-variant-numeric:tabular-nums}
+.sumRazem b.zysk{color:var(--ok);font-size:22px}
+.pasekDolny{display:none}
+.infoAuta:empty{display:none}
+.infoAuta{margin-top:10px;font-size:13.5px;color:var(--szary);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.importStrefa{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;padding:14px;border:1.5px dashed var(--linia2);border-radius:var(--r);background:var(--wnek)}
+.importStrefa .hint{margin:0}
+#qStatus:empty{display:none}
+details.wiecejAkcji.bezLinii{margin-top:0;border-top:none;padding-top:0}
+#dynoCanvas:not([width]),#dynoCanvas[width="300"]{display:none}
+#dynoCanvas{width:100%;height:auto}
+#dynoCanvas[width="300"] ~ #dynoPusto{display:block}
+
+/* ---------- WYBIERAK Z WYSZUKIWARKĄ ---------- */
+select.wybUkryty{position:absolute!important;width:1px!important;height:1px!important;opacity:0;pointer-events:none;padding:0;border:0}
+.wyb{position:relative}
+.wybPole{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:7px 12px;text-align:left;cursor:pointer;
+  background:var(--kartka);border:1px solid var(--linia2);border-radius:var(--r-s);font:inherit;color:var(--tusz)}
+.wybPole:hover{border-color:var(--tusz)}
+.wybPole:focus-visible,.wyb.otwarty .wybPole{border-color:var(--tusz);box-shadow:0 0 0 3px var(--sygnalJasny);outline:none}
+.wybWart{flex:1;min-width:0;display:flex;align-items:center;gap:10px}
+.wybWart .pusty{color:var(--blady)}
+.wybWart > *{flex:0 0 auto}
+.wybWart > .wN,.wybWart > .hint{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wybWart > .hint{flex-shrink:2}
+.wybPole > .ic{color:var(--szary)}
+.wybPanel{position:fixed;z-index:1600;background:var(--kartka);border:1px solid var(--linia2);border-radius:var(--r);
+  box-shadow:0 18px 50px rgba(10,14,18,.22);display:flex;flex-direction:column;overflow:hidden}
+.wybPanel[hidden]{display:none}
+.wybSzuk{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 12px;border-bottom:1px solid var(--linia)}
+.wybSzuk .ic{color:var(--blady);width:18px;height:18px}
+.wybSzuk input{border:none;box-shadow:none!important;padding:8px 4px;background:none}
+.wybSzuk input::-webkit-search-cancel-button{display:none}
+.wybZamknij{display:none}
+.wybLista{overflow-y:auto;overscroll-behavior:contain;flex:1}
+.wybEl{display:flex;align-items:center;gap:12px;padding:10px 14px;cursor:pointer;border-bottom:1px solid var(--linia)}
+.wybEl:last-child{border-bottom:none}
+.wybEl.akt{background:var(--wnek)}
+.wybEl.wybrany{box-shadow:inset 3px 0 0 var(--sygnal)}
+.wybEl .wT{min-width:0;flex:1}
+.wybEl .wN{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wybEl .wD{font-size:12.5px;color:var(--szary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wybEl .wBrak{width:64px;flex:0 0 auto;font-size:11px;color:var(--blady)}
+.wybInfo{padding:14px;color:var(--szary);font-size:13.5px}
+.wybDodaj{display:flex;align-items:center;gap:8px;width:100%;padding:12px 14px;border:none;border-top:1px solid var(--linia);background:var(--wnek);
+  font:inherit;font-weight:600;color:var(--tusz);cursor:pointer;text-align:left}
+.wybDodaj:hover{background:var(--sygnalJasny)}
+
 /* ---------- TABELE ---------- */
 table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
 thead th{font-size:12.5px;font-weight:600;color:var(--szary);text-align:left;padding:8px 10px;border-bottom:1.5px solid var(--linia2);white-space:nowrap}
@@ -201,7 +282,7 @@ table.edycja td:last-child .btn:hover{color:var(--blad);border-color:var(--blad)
 .q_lp{color:var(--blady);font-size:12.5px}
 .q_val{font-variant-numeric:tabular-nums;font-weight:600}
 #qRows tr:not(.wybrana){opacity:.55}
-#quotes.upusc .formCard{outline:3px dashed var(--sygnal);outline-offset:4px}
+#quotes.upusc .importStrefa{outline:3px dashed var(--sygnal);outline-offset:4px}
 #qRows tr.wybrana td:first-child{box-shadow:inset 4px 0 0 var(--ok)}
 #qRows input.q_st{width:22px;height:22px;accent-color:var(--ok)}
 
@@ -484,6 +565,36 @@ mark{background:var(--sygnalJasny);color:inherit;border-radius:3px;padding:0 1px
   .sheetLista button .ic{color:var(--szary)}
   .sheetKonto{text-align:center;margin-top:4px}
 
+
+  /* edytor na telefonie */
+  .listaNag{margin:4px 2px 12px}
+  .listaNag h2{display:none}
+  .listaNag .btn{flex:1}
+  .listaNag > div:first-child{display:none}
+  .edytorPasek{margin:-14px -12px 12px;padding:8px 12px;top:var(--gora)}
+  .epTytul h2{font-size:18px}
+  .epAkcje{display:none}
+  .edytorUklad,.edytorUklad.waski{grid-template-columns:minmax(0,1fr);gap:0}
+  .edytorBok{position:static}
+  .edytorBok .akcjeBok{display:none}
+  body.edytuje #tabBar{display:none}
+  body.edytuje{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .pasekDolny{display:flex;align-items:center;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:300;
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--kartka);border-top:1px solid var(--linia)}
+  .pasekDolny .btn{min-height:48px;flex:0 0 auto}
+  .pasekDolny .btn.zolty{flex:1}
+  .pdSuma{flex:1;display:flex;flex-direction:column;line-height:1.15;min-width:0}
+  .pdSuma span{font-size:12px;color:var(--szary)}
+  .pdSuma b{font-family:var(--font-d);font-size:20px;font-variant-numeric:tabular-nums}
+  .pdSuma + .btn.sec{flex:0 0 auto}
+  .pdSuma ~ .btn.zolty{flex:0 0 auto;padding:0 22px}
+  .wybPanel{inset:0!important;width:auto!important;max-height:none!important;border-radius:0;border:none}
+  .wybSzuk{padding:10px 8px 10px 14px}
+  .wybZamknij{display:inline-flex}
+  .wybEl{padding:13px 14px}
+  .wybWart > .hint{display:none}
+  .toast{bottom:calc(90px + env(safe-area-inset-bottom))}
+
   /* zwijane formularze */
   .fcToggle{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;border:1px solid var(--linia);background:var(--kartka);color:var(--tusz);cursor:pointer}
   .fcToggle .ic{transition:transform .2s}
@@ -591,6 +702,7 @@ mark{background:var(--sygnalJasny);color:inherit;border-radius:3px;padding:0 1px
     <symbol id="i-kopia" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></symbol>
     <symbol id="i-import" viewBox="0 0 24 24"><path d="M12 21V9M7 14l5-5 5 5M4 5h16"/></symbol>
     <symbol id="i-dol" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-wstecz" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
     <symbol id="i-slonce" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
     <symbol id="i-ksiezyc" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
   </defs>
@@ -787,315 +899,410 @@ mark{background:var(--sygnalJasny);color:inherit;border-radius:3px;padding:0 1px
 </section>
 
 <!-- KLIENCI -->
-<section id="clients">
-  <div class="card detail" id="clientDetail" style="display:none"></div>
-  <div class="card formCard">
-    <div class="cardHead"><h3 id="clientFormTitle">Nowy klient</h3><button class="fcToggle" onclick="przelaczForm(this)" aria-label="Pokaż lub ukryj formularz"><svg class="ic"><use href="#i-dol"/></svg></button></div>
-    <div class="fcBody">
-      <input type="hidden" id="c_id">
-      <div class="grid">
-        <div class="szer2"><label for="c_name">Imię i nazwisko / firma</label><input id="c_name" autocomplete="off"></div>
-        <div><label for="c_phone">Telefon</label><input id="c_phone" type="tel" inputmode="tel"></div>
-        <div><label for="c_email">E-mail</label><input id="c_email" type="email" inputmode="email"></div>
-        <div><label for="c_address">Adres</label><input id="c_address"></div>
-        <div><label for="c_nip">NIP</label><input id="c_nip" inputmode="numeric"></div>
-      </div>
-      <div class="pole"><label for="c_notes">Notatki o kliencie</label>
-        <textarea id="c_notes" placeholder="Np. klient stały, płaci gotówką, woli kontakt SMS..."></textarea>
-        <button class="btn sec small" onclick="clearNotes('c')">Wyczyść notatkę</button></div>
-      <div class="akcje">
-        <button class="btn" onclick="saveClient()">Zapisz klienta</button>
-        <button class="btn sec" onclick="clearClient()">Wyczyść formularz</button>
-      </div>
+<section id="clients" class="maEdytor">
+  <div class="widokListy">
+    <div class="listaNag">
+      <div><h2>Klienci</h2><div class="hint" id="licznikKlientow"></div></div>
+      <button class="btn zolty" onclick="nowyWpis('clients')"><svg class="ic"><use href="#i-plus"/></svg>Nowy klient</button>
+    </div>
+    <div class="card detail" id="clientDetail" style="display:none"></div>
+    <div class="card">
+      <input class="search" type="search" placeholder="Szukaj: nazwisko, telefon, e-mail, NIP..." oninput="renderClients(this.value)">
+      <table class="lista"><thead><tr><th>Klient</th><th>Telefon</th><th>E-mail</th><th>Auta</th><th></th></tr></thead><tbody id="clientList"></tbody></table>
     </div>
   </div>
-  <div class="card">
-    <div class="cardHead"><h3>Klienci</h3><button class="btn small tylkoTel" onclick="nowyWpis('clients')"><svg class="ic"><use href="#i-plus"/></svg>Nowy klient</button></div>
-    <input class="search" type="search" placeholder="Szukaj klienta..." oninput="renderClients(this.value)">
-    <table class="lista"><thead><tr><th>Klient</th><th>Telefon</th><th>E-mail</th><th>Auta</th><th></th></tr></thead><tbody id="clientList"></tbody></table>
+  <div class="edytor">
+    <div class="edytorPasek">
+      <button class="iconBtn wstecz" onclick="wrocDoListy()" aria-label="Wróć do listy klientów"><svg class="ic"><use href="#i-wstecz"/></svg></button>
+      <div class="epTytul"><h2 id="clientFormTitle">Nowy klient</h2></div>
+      <div class="epAkcje"><button class="btn zolty" onclick="saveClient()">Zapisz klienta</button></div>
+    </div>
+    <div class="edytorUklad waski">
+      <div class="edytorGlowna">
+        <div class="card">
+          <input type="hidden" id="c_id">
+          <div class="grid">
+            <div class="szer2"><label for="c_name">Imię i nazwisko / firma</label><input id="c_name" autocomplete="off"></div>
+            <div><label for="c_phone">Telefon</label><input id="c_phone" type="tel" inputmode="tel"></div>
+            <div><label for="c_email">E-mail</label><input id="c_email" type="email" inputmode="email"></div>
+            <div><label for="c_address">Adres</label><input id="c_address"></div>
+            <div><label for="c_nip">NIP</label><input id="c_nip" inputmode="numeric"></div>
+          </div>
+          <div class="pole"><label for="c_notes">Notatki o kliencie</label>
+            <textarea id="c_notes" placeholder="Np. klient stały, płaci gotówką, woli kontakt SMS..."></textarea></div>
+        </div>
+      </div>
+    </div>
+    <div class="pasekDolny"><button class="btn sec" onclick="clearClient()">Wyczyść</button><button class="btn zolty" onclick="saveClient()">Zapisz klienta</button></div>
   </div>
 </section>
 
 <!-- SAMOCHODY -->
-<section id="cars">
-  <div class="card detail" id="carDetail" style="display:none"></div>
-  <div class="card formCard">
-    <div class="cardHead"><h3 id="carFormTitle">Nowy samochód</h3><button class="fcToggle" onclick="przelaczForm(this)" aria-label="Pokaż lub ukryj formularz"><svg class="ic"><use href="#i-dol"/></svg></button></div>
-    <div class="fcBody">
-      <input type="hidden" id="v_id">
-      <div class="grid">
-        <div class="szer2"><label for="v_client">Właściciel</label><select id="v_client"></select></div>
-        <div><label for="v_reg">Nr rejestracyjny</label><input id="v_reg" class="wielkie" autocomplete="off"></div>
-        <div><label for="v_make">Marka</label><input id="v_make"></div>
-        <div><label for="v_model">Model</label><input id="v_model"></div>
-        <div><label for="v_year">Rocznik</label><input id="v_year" inputmode="numeric"></div>
-        <div><label for="v_engine">Silnik</label><input id="v_engine" placeholder="np. 2.0 TDI 150 KM"></div>
-        <div><label for="v_mileage">Przebieg (km)</label><input id="v_mileage" type="number" inputmode="numeric"></div>
-        <div class="szer2"><label for="v_vin">VIN</label><input id="v_vin" maxlength="17" class="wielkie mono" autocomplete="off"></div>
-      </div>
-      <div class="pole"><label for="v_order">Co zgłasza klient przy przyjęciu</label>
-        <textarea id="v_order" placeholder="Np. skrzypi w lewym kole przy skręcie, ubywa płynu chłodniczego..."></textarea>
-        <button class="btn sec small" onclick="clearNotes('v_order')">Wyczyść uwagi</button></div>
-      <div class="pole"><label for="v_notes">Notatki o samochodzie</label>
-        <textarea id="v_notes" placeholder="Np. auto sprowadzone, uwaga na aluminiową miskę, kod radia 1234..."></textarea>
-        <button class="btn sec small" onclick="clearNotes('v')">Wyczyść notatkę</button></div>
-      <div class="akcje">
-        <button class="btn" onclick="saveCar()">Zapisz samochód</button>
-        <button class="btn sec" onclick="clearCar()">Wyczyść formularz</button>
-      </div>
+<section id="cars" class="maEdytor">
+  <div class="widokListy">
+    <div class="listaNag">
+      <div><h2>Samochody</h2><div class="hint" id="licznikAut"></div></div>
+      <button class="btn zolty" onclick="nowyWpis('cars')"><svg class="ic"><use href="#i-plus"/></svg>Dodaj auto</button>
+    </div>
+    <div class="card detail" id="carDetail" style="display:none"></div>
+    <div class="card">
+      <input class="search" type="search" placeholder="Szukaj: rejestracja, marka, VIN, właściciel..." oninput="renderCars(this.value)">
+      <table class="lista"><thead><tr><th>Auto</th><th>Rejestracja</th><th>VIN</th><th>Przebieg</th><th>Właściciel</th><th></th></tr></thead><tbody id="carList"></tbody></table>
     </div>
   </div>
-  <div class="card">
-    <div class="cardHead"><h3>Samochody</h3><button class="btn small tylkoTel" onclick="nowyWpis('cars')"><svg class="ic"><use href="#i-plus"/></svg>Dodaj auto</button></div>
-    <input class="search" type="search" placeholder="Szukaj: marka, VIN, rejestracja..." oninput="renderCars(this.value)">
-    <table class="lista"><thead><tr><th>Auto</th><th>Rejestracja</th><th>VIN</th><th>Przebieg</th><th>Właściciel</th><th></th></tr></thead><tbody id="carList"></tbody></table>
+  <div class="edytor">
+    <div class="edytorPasek">
+      <button class="iconBtn wstecz" onclick="wrocDoListy()" aria-label="Wróć do listy aut"><svg class="ic"><use href="#i-wstecz"/></svg></button>
+      <div class="epTytul"><h2 id="carFormTitle">Nowy samochód</h2></div>
+      <div class="epAkcje"><button class="btn zolty" onclick="saveCar()">Zapisz samochód</button></div>
+    </div>
+    <div class="edytorUklad waski">
+      <div class="edytorGlowna">
+        <div class="card">
+          <h3>Właściciel</h3>
+          <select id="v_client" aria-label="Właściciel"></select>
+        </div>
+        <div class="card">
+          <h3>Dane auta</h3>
+          <input type="hidden" id="v_id">
+          <div class="grid">
+            <div><label for="v_reg">Nr rejestracyjny</label><input id="v_reg" class="wielkie" autocomplete="off"></div>
+            <div><label for="v_make">Marka</label><input id="v_make"></div>
+            <div><label for="v_model">Model</label><input id="v_model"></div>
+            <div><label for="v_year">Rocznik</label><input id="v_year" inputmode="numeric"></div>
+            <div><label for="v_engine">Silnik</label><input id="v_engine" placeholder="np. 2.0 TDI 150 KM"></div>
+            <div><label for="v_mileage">Przebieg (km)</label><input id="v_mileage" type="number" inputmode="numeric"></div>
+            <div class="szer2"><label for="v_vin">VIN</label><input id="v_vin" maxlength="17" class="wielkie mono" autocomplete="off"></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Przyjęcie i notatki</h3>
+          <div><label for="v_order">Co zgłasza klient przy przyjęciu</label>
+            <textarea id="v_order" placeholder="Np. skrzypi w lewym kole przy skręcie, ubywa płynu chłodniczego..."></textarea></div>
+          <div class="pole"><label for="v_notes">Notatki o samochodzie</label>
+            <textarea id="v_notes" placeholder="Np. auto sprowadzone, uwaga na aluminiową miskę, kod radia 1234..."></textarea></div>
+        </div>
+      </div>
+    </div>
+    <div class="pasekDolny"><button class="btn sec" onclick="clearCar()">Wyczyść</button><button class="btn zolty" onclick="saveCar()">Zapisz samochód</button></div>
   </div>
 </section>
 
 <!-- WYCENY -->
-<section id="quotes">
-  <div class="card formCard">
-    <div class="cardHead"><h3 id="qtTitle">Nowa wycena</h3><button class="fcToggle" onclick="przelaczForm(this)" aria-label="Pokaż lub ukryj formularz"><svg class="ic"><use href="#i-dol"/></svg></button></div>
-    <div class="fcBody">
-      <div class="hint" id="qtTotalInfo" style="margin:-4px 0 12px"></div>
-      <input type="hidden" id="q_id">
-      <div class="grid">
-        <div class="szer2"><label for="q_car">Samochód</label><select id="q_car" onchange="quoteCarChanged()"></select></div>
-        <div class="szer2"><label for="q_name">Nazwa wyceny</label><input id="q_name" placeholder="np. Rozrząd"></div>
-        <div><label for="q_date">Data</label><input id="q_date" type="date"></div>
-        <div><label for="q_margin">Marża (%)</label><input id="q_margin" type="number" step="0.1" value="10" inputmode="decimal"></div>
-      </div>
-
-      <div class="pasekNarzedzi">
-        <label class="btn plikBtn" title="Plik PDF koszyka z katalogu części (np. Auto Partner)"><input type="file" id="q_pdf" accept="application/pdf,.pdf" onchange="wczytajKoszykPdf(this.files[0]);this.value=''">Wczytaj koszyk z PDF</label>
-        <button class="btn sec" onclick="applyMarginAll()">Nalicz marżę wszystkim</button>
-        <button class="btn sec" onclick="zaznaczWszystkie(true)">Zaznacz wszystkie</button>
-        <button class="btn sec" onclick="zaznaczWszystkie(false)">Odznacz wszystkie</button>
-      </div>
-      <div class="hint" id="qStatus"></div>
-      <div class="hint">Możesz też przeciągnąć plik PDF na formularz wyceny. <span class="link" onclick="openQuotePaste()">Wklej tekst ręcznie</span>, jeśli PDF ma inny układ.</div>
-
-      <div id="pasteBox" class="ramkaWew" style="display:none">
-        <label for="pasteArea">Tekst skopiowany z PDF-a koszyka</label>
-        <textarea id="pasteArea" class="mono" style="min-height:180px"
-          placeholder="Ilość Kod produktu Producent / Kod produktu Grupa Opis produktu Zakup netto Zakup brutto ..."></textarea>
-        <div class="hint">Otwórz PDF, zaznacz całą tabelę, skopiuj (Ctrl+C) i wklej tutaj. Program wyciągnie nazwę, producenta, ilość i cenę zakupu.</div>
-        <div class="akcje">
-          <button class="btn" onclick="importQuoteFromPaste()">Wczytaj pozycje</button>
-          <button class="btn sec" onclick="openQuotePaste()">Zamknij</button>
-          <span class="hint" id="pasteStatus"></span>
-        </div>
-      </div>
-
-      <div class="tabWiersze">
-        <div class="tabNag"><h4>Pozycje</h4><span class="hint" id="qCount"></span></div>
-        <table class="edycja tabWyc"><thead><tr>
-          <th width="30">Lp.</th><th>Nazwa produktu</th><th width="112">Kod produktu</th><th width="118">Producent</th><th width="58">Ilość</th>
-          <th width="86">Zakup brutto</th><th width="86">Cena dla klienta</th><th width="92">Wartość</th><th width="44">W kosztorysie</th><th width="40"></th>
-        </tr></thead><tbody id="qRows"></tbody></table>
-        <button class="btn sec small" onclick="quoteRow()"><svg class="ic"><use href="#i-plus"/></svg>Dodaj pozycję</button>
-      </div>
-
-      <div class="sum" id="qSum"></div>
-      <div class="grid2">
-        <div class="pole"><label for="q_notes">Uwagi dla klienta (na wydruku)</label><textarea id="q_notes"></textarea></div>
-        <div class="pole"><label for="q_internal">Notatki wewnętrzne (bez wydruku)</label><textarea id="q_internal"></textarea></div>
-      </div>
-
-      <div class="akcje">
-        <button class="btn" onclick="saveQuote()">Zapisz wycenę</button>
-        <button class="btn sec" onclick="printQuote()">PDF / drukuj</button>
-        <button class="btn sec" onclick="quoteToEstimate()">Przenieś do kosztorysu</button>
-        <button class="btn sec" onclick="eksportujZakupy()">Lista zakupów (TXT)</button>
-        <button class="btn sec" onclick="clearQuote()">Nowa wycena</button>
-      </div>
+<section id="quotes" class="maEdytor">
+  <div class="widokListy">
+    <div class="listaNag">
+      <div><h2>Wyceny</h2><div class="hint" id="licznikWycen"></div></div>
+      <button class="btn zolty" onclick="nowyWpis('quotes')"><svg class="ic"><use href="#i-plus"/></svg>Nowa wycena</button>
+    </div>
+    <div class="card">
+      <input class="search" type="search" placeholder="Szukaj: nazwa, auto, klient, część..." oninput="renderQuotes(this.value)">
+      <table class="lista"><thead><tr><th>Nazwa</th><th>Data</th><th>Auto</th><th>Klient</th><th>Poz.</th><th>Zakup</th><th>Dla klienta</th><th></th></tr></thead>
+        <tbody id="quoteList"></tbody></table>
     </div>
   </div>
-  <div class="card">
-    <div class="cardHead"><h3>Zapisane wyceny</h3><button class="btn small tylkoTel" onclick="nowyWpis('quotes')"><svg class="ic"><use href="#i-plus"/></svg>Nowa wycena</button></div>
-    <input class="search" type="search" placeholder="Szukaj: nazwa, auto, klient..." oninput="renderQuotes(this.value)">
-    <table class="lista"><thead><tr><th>Nazwa</th><th>Data</th><th>Auto</th><th>Klient</th><th>Poz.</th><th>Zakup</th><th>Dla klienta</th><th></th></tr></thead>
-      <tbody id="quoteList"></tbody></table>
+  <div class="edytor">
+    <div class="edytorPasek">
+      <button class="iconBtn wstecz" onclick="wrocDoListy()" aria-label="Wróć do listy wycen"><svg class="ic"><use href="#i-wstecz"/></svg></button>
+      <div class="epTytul"><h2 id="qtTitle">Nowa wycena</h2><div class="hint" id="qPodtytul"></div></div>
+      <div class="epAkcje">
+        <button class="btn sec" onclick="printQuote()">PDF / drukuj</button>
+        <button class="btn zolty" onclick="saveQuote()">Zapisz wycenę</button>
+      </div>
+    </div>
+    <div class="edytorUklad">
+      <div class="edytorGlowna">
+        <div class="card">
+          <h3>Samochód</h3>
+          <input type="hidden" id="q_id">
+          <select id="q_car" onchange="quoteCarChanged()" aria-label="Samochód"></select>
+          <div id="q_info" class="infoAuta"></div>
+        </div>
+        <div class="card">
+          <div class="cardHead"><h3>Pozycje <span class="hint" id="qCount"></span></h3></div>
+          <div class="importStrefa" id="qStrefa">
+            <label class="btn plikBtn" title="Plik PDF koszyka z katalogu części (np. Auto Partner)"><input type="file" id="q_pdf" accept="application/pdf,.pdf" onchange="wczytajKoszykPdf(this.files[0]);this.value=''"><svg class="ic"><use href="#i-import"/></svg>Wczytaj koszyk z PDF</label>
+            <span class="hint tylkoPC">albo przeciągnij tu plik PDF</span>
+            <span class="hint"><span class="link" onclick="openQuotePaste()">wklej tekst ręcznie</span></span>
+          </div>
+          <div class="hint" id="qStatus"></div>
+          <div id="pasteBox" class="ramkaWew" style="display:none">
+            <label for="pasteArea">Tekst skopiowany z PDF-a koszyka</label>
+            <textarea id="pasteArea" class="mono" style="min-height:160px"
+              placeholder="Ilość Kod produktu Producent / Kod produktu Grupa Opis produktu Zakup netto Zakup brutto ..."></textarea>
+            <div class="akcje">
+              <button class="btn" onclick="importQuoteFromPaste()">Wczytaj pozycje</button>
+              <button class="btn sec" onclick="openQuotePaste()">Zamknij</button>
+              <span class="hint" id="pasteStatus"></span>
+            </div>
+          </div>
+          <table class="edycja tabWyc"><thead><tr>
+            <th width="30">Lp.</th><th>Nazwa produktu</th><th width="112">Kod produktu</th><th width="118">Producent</th><th width="58">Ilość</th>
+            <th width="86">Zakup brutto</th><th width="86">Cena dla klienta</th><th width="92">Wartość</th><th width="44">W kosztorysie</th><th width="40"></th>
+          </tr></thead><tbody id="qRows"></tbody></table>
+          <div class="akcje">
+            <button class="btn sec small" onclick="quoteRow()"><svg class="ic"><use href="#i-plus"/></svg>Dodaj pozycję</button>
+            <button class="btn sec small" onclick="zaznaczWszystkie(true)">Zaznacz wszystkie</button>
+            <button class="btn sec small" onclick="zaznaczWszystkie(false)">Odznacz wszystkie</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Uwagi</h3>
+          <div class="grid2">
+            <div><label for="q_notes">Dla klienta (na wydruku)</label><textarea id="q_notes"></textarea></div>
+            <div><label for="q_internal">Wewnętrzne (bez wydruku)</label><textarea id="q_internal"></textarea></div>
+          </div>
+        </div>
+      </div>
+      <aside class="edytorBok">
+        <div class="card">
+          <h3>Szczegóły</h3>
+          <label for="q_name">Nazwa wyceny</label><input id="q_name" placeholder="np. Rozrząd">
+          <div class="grid2 ciasny">
+            <div><label for="q_date">Data</label><input id="q_date" type="date"></div>
+            <div><label for="q_margin">Marża (%)</label><input id="q_margin" type="number" step="0.1" value="10" inputmode="decimal"></div>
+          </div>
+          <button class="btn sec small pelny" onclick="applyMarginAll()">Nalicz marżę wszystkim pozycjom</button>
+        </div>
+        <div class="card podsum">
+          <h3>Podsumowanie</h3>
+          <div class="hint" id="qtTotalInfo"></div>
+          <div class="sum" id="qSum"></div>
+          <div class="akcjeBok">
+            <button class="btn zolty" onclick="saveQuote()">Zapisz wycenę</button>
+            <button class="btn sec" onclick="printQuote()">PDF / drukuj</button>
+            <button class="btn sec" onclick="quoteToEstimate()">Przenieś do kosztorysu</button>
+            <button class="btn sec" onclick="eksportujZakupy()">Lista zakupów (TXT)</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <div class="pasekDolny"><div class="pdSuma"><span>Dla klienta</span><b id="qSumDol">0,00 zł</b></div>
+      <button class="btn sec" onclick="printQuote()" aria-label="PDF">PDF</button><button class="btn zolty" onclick="saveQuote()">Zapisz</button></div>
   </div>
 </section>
 
 <!-- KOSZTORYSY -->
-<section id="estimates">
-  <div class="card formCard">
-    <div class="cardHead"><h3 id="estTitle">Nowy kosztorys</h3><button class="fcToggle" onclick="przelaczForm(this)" aria-label="Pokaż lub ukryj formularz"><svg class="ic"><use href="#i-dol"/></svg></button></div>
-    <div class="fcBody">
-      <input type="hidden" id="e_id">
-      <div class="grid">
-        <div class="szer2"><label for="e_car">Samochód</label><select id="e_car" onchange="estCarChanged()"></select></div>
-        <div><label for="e_number">Numer</label><input id="e_number"></div>
-        <div><label for="e_date">Data</label><input id="e_date" type="date"></div>
-        <div><label for="e_mileage">Przebieg przy przyjęciu (km)</label><input id="e_mileage" type="number" inputmode="numeric"></div>
-        <div><label for="e_label">Nazwa robocza (tylko dla Ciebie)</label><input id="e_label" placeholder="np. Olej w skrzyni"></div>
-      </div>
-      <div id="e_info"></div>
-
-      <div class="tabWiersze">
-        <div class="tabNag"><h4>Robocizna</h4></div>
-        <table class="edycja tabRob"><thead><tr><th>Czynność</th><th width="150">Cena</th><th width="40"></th></tr></thead><tbody id="laborRows"></tbody></table>
-        <button class="btn sec small" onclick="addLabor()"><svg class="ic"><use href="#i-plus"/></svg>Dodaj czynność</button>
-      </div>
-
-      <div class="tabWiersze">
-        <div class="tabNag"><h4>Części</h4></div>
-        <table class="edycja tabCz"><thead><tr><th>Część</th><th width="170">Producent</th><th width="90">Ilość</th><th width="140">Cena</th><th width="40"></th></tr></thead><tbody id="partRows"></tbody></table>
-        <button class="btn sec small" onclick="addPart()"><svg class="ic"><use href="#i-plus"/></svg>Dodaj część</button>
-      </div>
-
-      <div class="sum" id="e_sum"></div>
-
-      <div class="pole">
-        <label for="e_photo">Zdjęcia (tylko dla Ciebie, bez wydruku)</label>
-        <label class="btn sec plikBtn"><input type="file" id="e_photo" accept="image/*" multiple onchange="estPhotoPick(this)">Dodaj zdjęcia</label>
-        <div id="e_photoInfo" class="hint"></div>
-        <div id="e_photoGrid"></div>
-        <button class="btn sec small" onclick="estPhotoClear()" id="e_photoDel" style="display:none">Usuń wszystkie zdjęcia</button>
-      </div>
-
-      <div class="grid2">
-        <div class="pole"><label for="e_notes">Uwagi dla klienta (na wydruku)</label><textarea id="e_notes"></textarea></div>
-        <div class="pole"><label for="e_internal">Notatki wewnętrzne (bez wydruku)</label>
-          <textarea id="e_internal" placeholder="Np. co było robione, na co uważać, historia auta..."></textarea></div>
-      </div>
-
-      <div class="akcje">
-        <button class="btn" onclick="saveEstimate()">Zapisz kosztorys</button>
-        <button class="btn sec" onclick="printEstimate()">PDF / drukuj</button>
-        <button class="btn sec" onclick="clearEstimate()">Nowy kosztorys</button>
-      </div>
-      <details class="wiecejAkcji">
-        <summary>Kopiowanie pozycji i import z wyceny</summary>
-        <div class="akcje">
-          <button class="btn sec small" onclick="copyPositions()">Kopiuj pozycje</button>
-          <button class="btn sec small" onclick="pastePositions('replace')">Wklej (zastąp)</button>
-          <button class="btn sec small" onclick="pastePositions('append')">Wklej (dodaj)</button>
-          <button class="btn sec small" onclick="openImportFromQuote()">Importuj z wyceny</button>
-        </div>
-      </details>
-
-      <div id="importQuoteBox" class="ramkaWew" style="display:none">
-        <label for="importQuoteSel">Wycena, z której wziąć pozycje</label>
-        <select id="importQuoteSel"></select>
-        <div class="hint">Pozycje trafią do części z ceną dla klienta. Możesz je potem poprawić.</div>
-        <div class="akcje">
-          <button class="btn small" onclick="doImportFromQuote()">Importuj pozycje</button>
-          <button class="btn sec small" onclick="document.getElementById('importQuoteBox').style.display='none'">Anuluj</button>
-        </div>
-      </div>
+<section id="estimates" class="maEdytor">
+  <div class="widokListy">
+    <div class="listaNag">
+      <div><h2>Kosztorysy</h2><div class="hint" id="licznikKosztorysow"></div></div>
+      <button class="btn zolty" onclick="nowyWpis('estimates')"><svg class="ic"><use href="#i-plus"/></svg>Nowy kosztorys</button>
+    </div>
+    <div class="card">
+      <input class="search" type="search" placeholder="Szukaj: numer, auto, rejestracja, klient, notatki..." oninput="renderEstimates(this.value)">
+      <table class="lista"><thead><tr><th>Numer</th><th>Data</th><th>Auto</th><th>Klient</th><th>Kwota</th><th>Notatki</th><th></th></tr></thead><tbody id="estList"></tbody></table>
     </div>
   </div>
-  <div class="card">
-    <div class="cardHead"><h3>Kosztorysy</h3><button class="btn small tylkoTel" onclick="nowyWpis('estimates')"><svg class="ic"><use href="#i-plus"/></svg>Nowy kosztorys</button></div>
-    <input class="search" type="search" placeholder="Szukaj: numer, auto, rejestracja, klient, notatki..." oninput="renderEstimates(this.value)">
-    <table class="lista"><thead><tr><th>Numer</th><th>Data</th><th>Auto</th><th>Klient</th><th>Kwota</th><th>Notatki</th><th></th></tr></thead><tbody id="estList"></tbody></table>
+  <div class="edytor">
+    <div class="edytorPasek">
+      <button class="iconBtn wstecz" onclick="wrocDoListy()" aria-label="Wróć do listy kosztorysów"><svg class="ic"><use href="#i-wstecz"/></svg></button>
+      <div class="epTytul"><h2 id="estTitle">Nowy kosztorys</h2><div class="hint" id="estPodtytul"></div></div>
+      <div class="epAkcje">
+        <button class="btn sec" onclick="printEstimate()">PDF / drukuj</button>
+        <button class="btn zolty" onclick="saveEstimate()">Zapisz kosztorys</button>
+      </div>
+    </div>
+    <div class="edytorUklad">
+      <div class="edytorGlowna">
+        <div class="card">
+          <h3>Samochód</h3>
+          <input type="hidden" id="e_id">
+          <select id="e_car" onchange="estCarChanged()" aria-label="Samochód"></select>
+          <div id="e_info" class="infoAuta"></div>
+        </div>
+        <div class="card">
+          <div class="cardHead"><h3>Robocizna</h3></div>
+          <table class="edycja tabRob"><thead><tr><th>Czynność</th><th width="150">Cena</th><th width="40"></th></tr></thead><tbody id="laborRows"></tbody></table>
+          <button class="btn sec small" onclick="addLabor()"><svg class="ic"><use href="#i-plus"/></svg>Dodaj czynność</button>
+        </div>
+        <div class="card">
+          <div class="cardHead"><h3>Części</h3><button class="btn sec small" onclick="openImportFromQuote()">Importuj z wyceny</button></div>
+          <div id="importQuoteBox" class="ramkaWew" style="display:none">
+            <label for="importQuoteSel">Wycena, z której wziąć pozycje</label>
+            <select id="importQuoteSel"></select>
+            <div class="hint">Pozycje trafią do części z ceną dla klienta. Możesz je potem poprawić.</div>
+            <div class="akcje">
+              <button class="btn small" onclick="doImportFromQuote()">Importuj pozycje</button>
+              <button class="btn sec small" onclick="document.getElementById('importQuoteBox').style.display='none'">Anuluj</button>
+            </div>
+          </div>
+          <table class="edycja tabCz"><thead><tr><th>Część</th><th width="170">Producent</th><th width="90">Ilość</th><th width="140">Cena</th><th width="40"></th></tr></thead><tbody id="partRows"></tbody></table>
+          <div class="akcje">
+            <button class="btn sec small" onclick="addPart()"><svg class="ic"><use href="#i-plus"/></svg>Dodaj część</button>
+            <button class="btn sec small" onclick="copyPositions()">Kopiuj pozycje</button>
+            <button class="btn sec small" onclick="pastePositions('append')">Wklej pozycje</button>
+            <button class="btn sec small" onclick="pastePositions('replace')">Wklej i zastąp</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Zdjęcia <span class="hint">tylko dla Ciebie, bez wydruku</span></h3>
+          <label class="btn sec plikBtn"><input type="file" id="e_photo" accept="image/*" multiple onchange="estPhotoPick(this)">Dodaj zdjęcia</label>
+          <div id="e_photoInfo" class="hint"></div>
+          <div id="e_photoGrid"></div>
+          <button class="btn sec small" onclick="estPhotoClear()" id="e_photoDel" style="display:none">Usuń wszystkie zdjęcia</button>
+        </div>
+        <div class="card">
+          <h3>Uwagi</h3>
+          <div class="grid2">
+            <div><label for="e_notes">Dla klienta (na wydruku)</label><textarea id="e_notes"></textarea></div>
+            <div><label for="e_internal">Wewnętrzne (bez wydruku)</label>
+              <textarea id="e_internal" placeholder="Np. co było robione, na co uważać, historia auta..."></textarea></div>
+          </div>
+        </div>
+      </div>
+      <aside class="edytorBok">
+        <div class="card">
+          <h3>Szczegóły</h3>
+          <div class="grid2 ciasny">
+            <div><label for="e_number">Numer</label><input id="e_number"></div>
+            <div><label for="e_date">Data</label><input id="e_date" type="date"></div>
+          </div>
+          <label for="e_mileage">Przebieg przy przyjęciu (km)</label><input id="e_mileage" type="number" inputmode="numeric">
+          <label for="e_label">Nazwa robocza (tylko dla Ciebie)</label><input id="e_label" placeholder="np. Olej w skrzyni">
+        </div>
+        <div class="card podsum">
+          <h3>Podsumowanie</h3>
+          <div class="sum" id="e_sum"></div>
+          <div class="akcjeBok">
+            <button class="btn zolty" onclick="saveEstimate()">Zapisz kosztorys</button>
+            <button class="btn sec" onclick="printEstimate()">PDF / drukuj</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <div class="pasekDolny"><div class="pdSuma"><span>Razem</span><b id="e_sumDol">0,00 zł</b></div>
+      <button class="btn sec" onclick="printEstimate()">PDF</button><button class="btn zolty" onclick="saveEstimate()">Zapisz</button></div>
   </div>
 </section>
 
 <!-- RAPORT MOCY -->
-<section id="dyno">
-  <div class="card formCard">
-    <div class="cardHead"><h3>Raport z hamowni</h3><button class="fcToggle" onclick="przelaczForm(this)" aria-label="Pokaż lub ukryj formularz"><svg class="ic"><use href="#i-dol"/></svg></button></div>
-    <div class="fcBody">
-      <div class="hint">Wgraj wykres z hamowni, uzupełnij dane i pobierz gotowy PDF (A4 poziomo).</div>
-      <div class="grid">
-        <div class="szer2"><label for="d_file">Wykres z hamowni (JPG/PNG)</label>
-          <label class="btn sec plikBtn"><input type="file" id="d_file" accept="image/*">Wybierz plik wykresu</label></div>
-        <div class="szer2"><label for="d_car">Samochód z bazy (opcjonalnie)</label><select id="d_car" onchange="dynoCarChanged()"></select></div>
-        <div class="szer2"><label for="d_carDesc">Opis auta</label><input id="d_carDesc" placeholder="Audi A4 B8 2.0 TDI"></div>
-        <div><label for="d_reg">Nr rejestracyjny</label><input id="d_reg" class="wielkie"></div>
-        <div><label for="d_date">Data pomiaru</label><input id="d_date" type="date"></div>
-        <div><label for="d_gear">Bieg pomiarowy</label><input id="d_gear" placeholder="np. 4. bieg"></div>
-        <div><label for="d_weight">Waga pojazdu (kg)</label><input id="d_weight" placeholder="np. 1450" inputmode="numeric"></div>
-        <div><label for="d_temp">Temperatura (°C)</label><input id="d_temp" placeholder="np. 18" inputmode="numeric"></div>
-        <div><label for="d_mode">Tryb pomiaru</label>
-          <select id="d_mode" onchange="trybPomiaru()">
-            <option value="auto">Automatycznie</option>
-            <option value="before_after">Przed i po tuningu</option>
-            <option value="only">Tylko jeden wynik</option>
-          </select></div>
-      </div>
-      <div class="grid wyniki">
-        <div><label for="d_hpBefore">Moc seryjna (KM)</label><input id="d_hpBefore" type="number" step="any" inputmode="decimal" oninput="trybPomiaru()"></div>
-        <div><label for="d_hpAfter" id="lbl_hpAfter">Moc po tuningu (KM)</label><input id="d_hpAfter" type="number" step="any" inputmode="decimal"></div>
-        <div><label for="d_nmBefore">Moment seryjny (Nm)</label><input id="d_nmBefore" type="number" step="any" inputmode="decimal"></div>
-        <div><label for="d_nmAfter" id="lbl_nmAfter">Moment po tuningu (Nm)</label><input id="d_nmAfter" type="number" step="any" inputmode="decimal"></div>
-      </div>
-      <script>
-      // odświeżanie trybu przy każdej zmianie pól pomiaru
-      (function(){
-        ['d_hpBefore','d_hpAfter','d_nmBefore','d_nmAfter'].forEach(function(id){
-          const el=document.getElementById(id);
-          if(el)el.addEventListener('input',function(){trybPomiaru()});
-        });
-      })();
-      </script>
-      <div class="pole"><label for="d_services">Wykonane usługi (każda w nowej linii)</label>
-        <textarea id="d_services" placeholder="Stage 1 – modyfikacja oprogramowania ECU&#10;Wyłączenie EGR&#10;Pomiar na hamowni"></textarea></div>
-
-      <details class="wiecejAkcji">
-        <summary>Wygląd wykresu: zamalowanie, opisy, logo, ikony, kod QR</summary>
-
-        <h4>Zamalowanie napisu na wykresie</h4>
-        <div class="grid">
-          <div><label for="cv_x">Pozycja pozioma (%)</label><input type="range" id="cv_x" min="0" max="100" value="62" oninput="drawDyno();rememberCensor()"></div>
-          <div><label for="cv_y">Pozycja pionowa (%)</label><input type="range" id="cv_y" min="0" max="100" value="88" oninput="drawDyno();rememberCensor()"></div>
-          <div><label for="cv_w">Szerokość (% wykresu)</label><input type="range" id="cv_w" min="5" max="70" value="36" oninput="drawDyno();rememberCensor()"></div>
-          <div><label for="cv_h">Wysokość (% wykresu)</label><input type="range" id="cv_h" min="2" max="40" value="10" oninput="drawDyno();rememberCensor()"></div>
-        </div>
-        <div class="akcje">
-          <button class="btn sec small" onclick="saveCensorDefaults()">Zapisz jako domyślne</button>
-          <button class="btn sec small" onclick="loadCensorDefaults(true)">Przywróć domyślne</button>
-        </div>
-
-        <h4>Opisy na wykresie</h4>
-        <div class="hint">Np. Seria_pom3, modv2_pom3. Pozycja w procentach wykresu: 0% to lewy górny róg, 100% prawy dolny.</div>
-        <table class="edycja tabOpis"><thead><tr><th>Tekst</th><th width="80">X (%)</th><th width="80">Y (%)</th><th width="90">Wielkość</th><th width="40"></th></tr></thead>
-          <tbody id="lblRows"></tbody></table>
-        <div class="akcje">
-          <button class="btn sec small" onclick="addLabel()"><svg class="ic"><use href="#i-plus"/></svg>Dodaj opis</button>
-          <button class="btn sec small" onclick="saveLabelDefaults()">Zapisz opisy jako domyślne</button>
-        </div>
-
-        <h4>Logo w tle (znak wodny)</h4>
-        <div class="grid">
-          <div><label for="wm_alpha">Przezroczystość (100 = niewidoczne)</label><input type="range" id="wm_alpha" min="2" max="100" value="95" oninput="drawDyno();rememberCensor()"></div>
-          <div><label for="wm_size">Wielkość (% szerokości)</label><input type="range" id="wm_size" min="10" max="90" value="35" oninput="drawDyno();rememberCensor()"></div>
-        </div>
-
-        <h4>Ikony Facebook i Instagram</h4>
-        <div class="grid">
-          <div><label for="soc_size">Wielkość ikon</label><input type="range" id="soc_size" min="20" max="120" value="52" oninput="drawDyno();rememberCensor()"></div>
-          <div><label for="soc_font">Wielkość napisów</label><input type="range" id="soc_font" min="12" max="60" value="26" oninput="drawDyno();rememberCensor()"></div>
-          <div><label for="soc_gap">Odstęp między ikonami</label><input type="range" id="soc_gap" min="0" max="60" value="22" oninput="drawDyno();rememberCensor()"></div>
-        </div>
-        <div class="hint">Pliki ikon i nazwy kont ustawiasz w Ustawieniach.</div>
-
-        <h4>Kod QR</h4>
-        <div class="grid">
-          <div><label class="check"><input type="checkbox" id="qr_on" onchange="drawDyno();rememberCensor()"> Pokaż kod QR w raporcie</label></div>
-          <div><label for="soc_qr">Wielkość kodu</label><input type="range" id="soc_qr" min="60" max="260" value="120" oninput="drawDyno();rememberCensor()"></div>
-        </div>
-        <div class="hint">Kod QR wgrywasz w Ustawieniach.</div>
-      </details>
-
-      <div class="akcje">
-        <button class="btn" onclick="openDynoPdf()">Zrób PDF</button>
-        <button class="btn sec" onclick="saveDyno()">Zapisz raport</button>
-        <button class="btn sec" onclick="drawDyno()">Odśwież podgląd</button>
-        <button class="btn sec" onclick="nowyRaport()">Nowy raport</button>
-      </div>
-      <canvas id="dynoCanvas"></canvas>
-      <div class="hint">PDF powstaje z dokładnie tego obrazu, który widzisz na podglądzie.</div>
+<section id="dyno" class="maEdytor">
+  <div class="widokListy">
+    <div class="listaNag">
+      <div><h2>Raporty mocy</h2><div class="hint" id="licznikRaportow"></div></div>
+      <button class="btn zolty" onclick="nowyWpis('dyno')"><svg class="ic"><use href="#i-plus"/></svg>Nowy raport</button>
+    </div>
+    <div class="card">
+      <input class="search" type="search" placeholder="Szukaj: auto, rejestracja, klient..." oninput="renderDynos(this.value)">
+      <table class="lista"><thead><tr><th>Auto</th><th>Data</th><th>Rejestracja</th><th>Moc</th><th>Moment</th><th>Bieg</th><th>Klient</th><th></th></tr></thead><tbody id="dynoList"></tbody></table>
     </div>
   </div>
-  <div class="card">
-    <div class="cardHead"><h3>Zapisane raporty</h3><button class="btn small tylkoTel" onclick="nowyWpis('dyno')"><svg class="ic"><use href="#i-plus"/></svg>Nowy raport</button></div>
-    <input class="search" type="search" placeholder="Szukaj: auto, rejestracja, klient..." oninput="renderDynos(this.value)">
-    <table class="lista"><thead><tr><th>Data</th><th>Auto</th><th>Rejestracja</th><th>Moc</th><th>Moment</th><th>Bieg</th><th>Klient</th><th></th></tr></thead><tbody id="dynoList"></tbody></table>
+  <div class="edytor">
+    <div class="edytorPasek">
+      <button class="iconBtn wstecz" onclick="wrocDoListy()" aria-label="Wróć do listy raportów"><svg class="ic"><use href="#i-wstecz"/></svg></button>
+      <div class="epTytul"><h2>Raport z hamowni</h2><div class="hint" id="dPodtytul">Wgraj wykres, uzupełnij dane i zrób PDF (A4 poziomo).</div></div>
+      <div class="epAkcje">
+        <button class="btn sec" onclick="saveDyno()">Zapisz raport</button>
+        <button class="btn zolty" onclick="openDynoPdf()">Zrób PDF</button>
+      </div>
+    </div>
+    <div class="edytorUklad">
+      <div class="edytorGlowna">
+        <div class="card">
+          <div class="cardHead"><h3>Wykres z hamowni</h3>
+            <label class="btn sec small plikBtn"><input type="file" id="d_file" accept="image/*">Wybierz plik wykresu</label></div>
+          <canvas id="dynoCanvas"></canvas>
+          <div class="hint" id="dynoPusto">Wgraj zdjęcie albo zrzut wykresu (JPG/PNG). Podgląd pokaże dokładnie to, co trafi do PDF.</div>
+        </div>
+        <div class="card">
+          <h3>Pojazd i pomiar</h3>
+          <label for="d_car">Samochód z bazy (opcjonalnie)</label>
+          <select id="d_car" onchange="dynoCarChanged()" aria-label="Samochód z bazy"></select>
+          <div class="grid" style="margin-top:12px">
+            <div class="szer2"><label for="d_carDesc">Opis auta</label><input id="d_carDesc" placeholder="Audi A4 B8 2.0 TDI"></div>
+            <div><label for="d_reg">Nr rejestracyjny</label><input id="d_reg" class="wielkie"></div>
+            <div><label for="d_date">Data pomiaru</label><input id="d_date" type="date"></div>
+            <div><label for="d_gear">Bieg pomiarowy</label><input id="d_gear" placeholder="np. 4. bieg"></div>
+            <div><label for="d_weight">Waga pojazdu (kg)</label><input id="d_weight" placeholder="np. 1450" inputmode="numeric"></div>
+            <div><label for="d_temp">Temperatura (°C)</label><input id="d_temp" placeholder="np. 18" inputmode="numeric"></div>
+            <div><label for="d_mode">Tryb pomiaru</label>
+              <select id="d_mode" onchange="trybPomiaru()">
+                <option value="auto">Automatycznie</option>
+                <option value="before_after">Przed i po tuningu</option>
+                <option value="only">Tylko jeden wynik</option>
+              </select></div>
+          </div>
+          <div class="grid wyniki">
+            <div><label for="d_hpBefore">Moc seryjna (KM)</label><input id="d_hpBefore" type="number" step="any" inputmode="decimal" oninput="trybPomiaru()"></div>
+            <div><label for="d_hpAfter" id="lbl_hpAfter">Moc po tuningu (KM)</label><input id="d_hpAfter" type="number" step="any" inputmode="decimal"></div>
+            <div><label for="d_nmBefore">Moment seryjny (Nm)</label><input id="d_nmBefore" type="number" step="any" inputmode="decimal"></div>
+            <div><label for="d_nmAfter" id="lbl_nmAfter">Moment po tuningu (Nm)</label><input id="d_nmAfter" type="number" step="any" inputmode="decimal"></div>
+          </div>
+          <script>
+          // odświeżanie trybu i podglądu przy każdej zmianie pól pomiaru
+          (function(){
+            ['d_hpBefore','d_hpAfter','d_nmBefore','d_nmAfter'].forEach(function(id){
+              const el=document.getElementById(id);
+              if(el)el.addEventListener('input',function(){trybPomiaru()});
+            });
+          })();
+          </script>
+          <div class="pole"><label for="d_services">Wykonane usługi (każda w nowej linii)</label>
+            <textarea id="d_services" placeholder="Stage 1 – modyfikacja oprogramowania ECU&#10;Wyłączenie EGR&#10;Pomiar na hamowni"></textarea></div>
+        </div>
+        <div class="card">
+          <details class="wiecejAkcji bezLinii">
+            <summary>Wygląd raportu: zamalowanie, opisy, logo w tle, ikony, kod QR</summary>
+
+            <h4>Zamalowanie napisu na wykresie</h4>
+            <div class="grid">
+              <div><label for="cv_x">Pozycja pozioma (%)</label><input type="range" id="cv_x" min="0" max="100" value="62" oninput="drawDyno();rememberCensor()"></div>
+              <div><label for="cv_y">Pozycja pionowa (%)</label><input type="range" id="cv_y" min="0" max="100" value="88" oninput="drawDyno();rememberCensor()"></div>
+              <div><label for="cv_w">Szerokość (% wykresu)</label><input type="range" id="cv_w" min="5" max="70" value="36" oninput="drawDyno();rememberCensor()"></div>
+              <div><label for="cv_h">Wysokość (% wykresu)</label><input type="range" id="cv_h" min="2" max="40" value="10" oninput="drawDyno();rememberCensor()"></div>
+            </div>
+            <div class="akcje">
+              <button class="btn sec small" onclick="saveCensorDefaults()">Zapisz jako domyślne</button>
+              <button class="btn sec small" onclick="loadCensorDefaults(true)">Przywróć domyślne</button>
+            </div>
+
+            <h4>Opisy na wykresie</h4>
+            <div class="hint">Np. Seria_pom3, modv2_pom3. Pozycja w procentach wykresu: 0% to lewy górny róg, 100% prawy dolny.</div>
+            <table class="edycja tabOpis"><thead><tr><th>Tekst</th><th width="80">X (%)</th><th width="80">Y (%)</th><th width="90">Wielkość</th><th width="40"></th></tr></thead>
+              <tbody id="lblRows"></tbody></table>
+            <div class="akcje">
+              <button class="btn sec small" onclick="addLabel()"><svg class="ic"><use href="#i-plus"/></svg>Dodaj opis</button>
+              <button class="btn sec small" onclick="saveLabelDefaults()">Zapisz opisy jako domyślne</button>
+            </div>
+
+            <h4>Logo w tle (znak wodny)</h4>
+            <div class="grid">
+              <div><label for="wm_alpha">Przezroczystość (100 = niewidoczne)</label><input type="range" id="wm_alpha" min="2" max="100" value="95" oninput="drawDyno();rememberCensor()"></div>
+              <div><label for="wm_size">Wielkość (% szerokości)</label><input type="range" id="wm_size" min="10" max="90" value="35" oninput="drawDyno();rememberCensor()"></div>
+            </div>
+
+            <h4>Ikony Facebook i Instagram</h4>
+            <div class="grid">
+              <div><label for="soc_size">Wielkość ikon</label><input type="range" id="soc_size" min="20" max="120" value="52" oninput="drawDyno();rememberCensor()"></div>
+              <div><label for="soc_font">Wielkość napisów</label><input type="range" id="soc_font" min="12" max="60" value="26" oninput="drawDyno();rememberCensor()"></div>
+              <div><label for="soc_gap">Odstęp między ikonami</label><input type="range" id="soc_gap" min="0" max="60" value="22" oninput="drawDyno();rememberCensor()"></div>
+            </div>
+            <div class="hint">Pliki ikon i nazwy kont ustawiasz w Ustawieniach.</div>
+
+            <h4>Kod QR</h4>
+            <div class="grid">
+              <div><label class="check"><input type="checkbox" id="qr_on" onchange="drawDyno();rememberCensor()"> Pokaż kod QR w raporcie</label></div>
+              <div><label for="soc_qr">Wielkość kodu</label><input type="range" id="soc_qr" min="60" max="260" value="120" oninput="drawDyno();rememberCensor()"></div>
+            </div>
+            <div class="hint">Kod QR wgrywasz w Ustawieniach.</div>
+          </details>
+        </div>
+      </div>
+      <aside class="edytorBok">
+        <div class="card podsum">
+          <h3>Raport</h3>
+          <div class="hint">PDF ma format A4 poziomo, z tekstem do zaznaczania. Zapisany raport trafia do historii auta.</div>
+          <div class="akcjeBok">
+            <button class="btn zolty" onclick="openDynoPdf()">Zrób PDF</button>
+            <button class="btn sec" onclick="saveDyno()">Zapisz raport</button>
+            <button class="btn sec" onclick="drawDyno()">Odśwież podgląd</button>
+            <button class="btn sec" onclick="nowyRaport()">Wyczyść i zacznij nowy</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <div class="pasekDolny"><button class="btn sec" onclick="saveDyno()">Zapisz</button><button class="btn zolty" onclick="openDynoPdf()">Zrób PDF</button></div>
   </div>
 </section>
 
@@ -1801,7 +2008,11 @@ function goTab(name){
   const zmiana=!$(name).classList.contains('active');
   document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===name));
   $('tabWiecej').classList.toggle('active',W_ARKUSZU.indexOf(name)>=0);
+  const stara=sekcjaAktywna();
+  // edytor bez zmian zamykamy przy wyjściu z zakładki; z niezapisanymi zmianami zostaje jako szkic
+  if(stara&&stara.id!==name&&stara.classList.contains('edycja')&&stara._stan!=null&&stanEdytora(stara)===stara._stan)stara.classList.remove('edycja');
   document.querySelectorAll('main > section').forEach(x=>x.classList.toggle('active',x.id===name));
+  document.body.classList.toggle('edytuje',$(name).classList.contains('edycja'));
   $('viewTitle').textContent=NAZWY_ZAKLADEK[name]||'';
   zamknijWiecej();
   if(zmiana)window.scrollTo(0,0);
@@ -1848,36 +2059,296 @@ function zamknijSzukaj(){
 }
 const naTelefonie=()=>window.matchMedia('(max-width:860px)').matches;
 /* formularze na telefonie są zwinięte – lista jest od razu pod ręką */
-function zwinFormularze(){
-  document.querySelectorAll('.formCard').forEach(f=>{ if(naTelefonie())f.classList.add('zwin') });
-}
-function przelaczForm(btn){ btn.closest('.formCard').classList.toggle('zwin') }
-document.querySelectorAll('.formCard .cardHead').forEach(h=>h.addEventListener('click',function(e){
-  if(e.target.closest('button'))return;
-  if(naTelefonie())h.closest('.formCard').classList.toggle('zwin');
-}));
-function rozwinFormularz(){
-  const f=document.querySelector('main > section.active .formCard');
-  if(!f)return;
-  f.classList.remove('zwin');
-  if(naTelefonie())setTimeout(()=>f.scrollIntoView({block:'start',behavior:'smooth'}),30);
-}
+
+
+
+
 /* „+ Nowy …” nad listą: czysty formularz i od razu otwarty */
+
+
+
+/* ============================================================
+   LISTA ↔ EDYTOR
+   Każda sekcja ma widok listy i edytor na całą stronę.
+   Wyjście z edytora z niezapisanymi zmianami – pytamy.
+   ============================================================ */
+const sekcjaAktywna=()=>document.querySelector('main > section.active');
+function stanEdytora(s){
+  if(!s)return '';
+  const pola=[...s.querySelectorAll('.edytor input,.edytor select,.edytor textarea')]
+    .filter(el=>el.type!=='file'&&el.type!=='range'&&!el.closest('.wybPanel')&&el.id!=='pasteArea');
+  return pola.map(el=>el.type==='checkbox'?el.checked:el.value).join('\u0001')+'|'+(s.id==='estimates'?estPhotos.length:'')+(s.id==='dyno'?(dynoImgPath||(dynoImgData?'nowy':'')):'');
+}
+function zapamietajStan(s){ s=s||sekcjaAktywna(); if(s)s._stan=stanEdytora(s) }
+function otworzEdytor(){
+  const s=sekcjaAktywna();
+  if(!s||!s.classList.contains('maEdytor'))return;
+  s.classList.add('edycja');
+  document.body.classList.add('edytuje');
+  window.scrollTo(0,0);
+  setTimeout(()=>zapamietajStan(s),0);
+}
+/* zwraca false, gdy użytkownik woli zostać w edytorze */
+function wrocDoListy(bezPytania,sekcja){
+  const s=sekcja||sekcjaAktywna();
+  if(!s||!s.classList.contains('edycja'))return true;
+  if(!bezPytania&&s._stan!=null&&stanEdytora(s)!==s._stan&&
+     !confirm('Masz niezapisane zmiany.\n\nWyjść bez zapisywania?'))return false;
+  s.classList.remove('edycja');
+  if(s===sekcjaAktywna())document.body.classList.remove('edytuje');
+  window.scrollTo(0,0);
+  return true;
+}
+function rozwinFormularz(){ otworzEdytor() }
+function zwinFormularze(){}
+/* „Nowy …”: czysty formularz w edytorze */
 function nowyWpis(co){
+  const s=$(co);
+  if(s&&s.classList.contains('edycja')&&!wrocDoListy(false,s))return;
+  if(sekcjaAktywna()!==s)goTab(co);
   if(co==='clients')clearClient(true);
   else if(co==='cars')clearCar(true);
   else if(co==='estimates')clearEstimate();
   else if(co==='quotes')clearQuote();
-  else if(co==='dyno'){ if(dynoImg||dynoId)nowyRaport(); }
-  rozwinFormularz();
-  const pierwsze=document.querySelector('main > section.active .formCard .fcBody input:not([type=hidden]),main > section.active .formCard .fcBody select');
-  if(pierwsze&&!naTelefonie())pierwsze.focus();
+  else if(co==='dyno'){ wyczyscRaport(); }
+  otworzEdytor();
+  if(!naTelefonie()){
+    const pierwsze={clients:'c_name',cars:'v_client_w',estimates:'e_car_w',quotes:'q_car_w',dyno:'d_file'}[co];
+    setTimeout(()=>{const el=$(pierwsze),a=document.activeElement;if(el&&el.type!=='file'&&(!a||a===document.body||!a.closest('.edytor')))el.focus()},50);
+  }
 }
 function szybkaAkcja(co){
-  if(co==='kosztorys'){goTab('estimates');nowyWpis('estimates')}
-  else if(co==='auto'){goTab('cars');nowyWpis('cars')}
+  if(co==='kosztorys')nowyWpis('estimates');
+  else if(co==='auto')nowyWpis('cars');
   else if(co==='zadanie'){goTab('kalendarz');kalNowe()}
-  else if(co==='moc'){goTab('dyno');rozwinFormularz()}
+  else if(co==='moc')nowyWpis('dyno');
+}
+/* skrót Ctrl+S w edytorze */
+document.addEventListener('keydown',function(e){
+  if((e.ctrlKey||e.metaKey)&&(e.key==='s'||e.key==='S')){
+    const s=sekcjaAktywna();
+    if(!s||!s.classList.contains('edycja'))return;
+    e.preventDefault();
+    ({clients:saveClient,cars:saveCar,estimates:saveEstimate,quotes:saveQuote,dyno:saveDyno})[s.id]();
+  }
+});
+/* karty klienta i auta są w widoku listy */
+['clientCard','carCard'].forEach(function(n){
+  const f=window[n];
+  window[n]=function(){
+    const s=$(n==='clientCard'?'clients':'cars');
+    if(s.classList.contains('edycja')&&!wrocDoListy(false,s))return;
+    const r=f.apply(this,arguments);
+    document.body.classList.remove('edytuje');
+    return r;
+  };
+});
+/* po zapisie: stan „zapisany”, klient i auto wracają do listy,
+   a jeśli auto/klienta dodawaliśmy z innego formularza – wracamy tam */
+let powrotWyboru=null;
+['saveClient','saveCar','saveQuote','saveEstimate','saveDyno'].forEach(function(n){
+  const f=window[n];
+  window[n]=async function(){
+    const przed=n==='saveCar'?db.cars.length:n==='saveClient'?db.clients.length:0;
+    const r=await f.apply(this,arguments);
+    const s={saveClient:'clients',saveCar:'cars',saveQuote:'quotes',saveEstimate:'estimates',saveDyno:'dyno'}[n];
+    let ok=false;
+    if(n==='saveClient')ok=!$('c_name').value;
+    else if(n==='saveCar')ok=!$('v_make').value&&!$('v_reg').value&&!$('v_id').value;
+    else if(n==='saveQuote')ok=db.quotes.some(q=>q.id===$('q_id').value);
+    else if(n==='saveEstimate')ok=db.estimates.some(x=>x.id===$('e_id').value);
+    else ok=db.dynos.some(d=>d.id===dynoId);
+    if(!ok)return r;
+    if(n==='saveEstimate'){ $('estTitle').textContent=$('e_number').value; }
+    if(n==='saveQuote'){ $('qtTitle').textContent=$('q_name').value||'Wycena'; }
+    if(n==='saveClient'||n==='saveCar'){
+      wrocDoListy(true,$(s));
+      const nowy=n==='saveCar'?(db.cars.length>przed?db.cars[db.cars.length-1]:null):(db.clients.length>przed?db.clients[db.clients.length-1]:null);
+      if(powrotWyboru&&nowy&&powrotWyboru.typ===(n==='saveCar'?'auto':'klient')){
+        const p=powrotWyboru;powrotWyboru=null;
+        goTab(p.sekcja);
+        const sel=$(p.select);sel.value=nowy.id;sel.dispatchEvent(new Event('change',{bubbles:true}));
+        pokazZapis('Wybrano',n==='saveCar'?carLabel(nowy):nowy.name,true,'⟳ ');
+      }
+    }else zapamietajStan($(s));
+    return r;
+  };
+});
+
+/* ---------- sumy w edytorach ---------- */
+function wierszSumy(t,k){return '<div class="sumWiersz"><span>'+t+'</span><b>'+k+'</b></div>'}
+function calcEst(){
+  const e=collectEst();
+  const L=e.labor.reduce((s,l)=>s+l.price,0),P=e.parts.reduce((s,p)=>s+p.qty*p.price,0);
+  $('e_sum').innerHTML=wierszSumy('Robocizna ('+e.labor.filter(l=>l.desc||l.price).length+')',money(L))
+    +wierszSumy('Części ('+e.parts.filter(p=>p.name||p.price).length+')',money(P))
+    +'<div class="sumRazem"><span>Razem</span><b>'+money(L+P)+'</b></div>';
+  if($('e_sumDol'))$('e_sumDol').textContent=money(L+P);
+}
+function calcQuote(){
+  const q=collectQuote();
+  przenumeruj();
+  [...$('qRows').children].forEach(tr=>{
+    const v=(+tr.querySelector('.q_qty').value||0)*(+tr.querySelector('.q_sell').value||0);
+    tr.querySelector('.q_val').textContent=money(v);
+  });
+  const zazn=q.items.filter(i=>i.use);
+  const buySum=zazn.reduce((a,i)=>a+i.qty*i.purchase,0);
+  const sellSum=zazn.reduce((a,i)=>a+i.qty*i.client,0);
+  $('qSum').innerHTML=wierszSumy('Zakup brutto',money(buySum))+wierszSumy('Dla klienta',money(sellSum))
+    +'<div class="sumRazem"><span>Zysk</span><b class="zysk">'+money(sellSum-buySum)+'</b></div>';
+  [...$('qRows').children].forEach(markRow);
+  const info=$('qtTotalInfo');
+  if(info)info.innerHTML=zazn.length
+    ? (zazn.length===q.items.length?'Wszystkie pozycje: ':'Zaznaczone pozycje: ')+'<b>'+zazn.length+'</b>'+(zazn.length===q.items.length?'':' z '+q.items.length)
+    : 'Zaznacz pozycje, które mają trafić do wydruku i kosztorysu.';
+  if($('qSumDol'))$('qSumDol').textContent=money(sellSum);
+}
+function opisAuta(v){const c=clientOf(v.clientId);return [carLabel(v),c.name].filter(Boolean).join(', ')}
+function estCarChanged(){
+  const v=carOf($('e_car').value),c=clientOf(v.clientId);
+  if(!$('e_id').value&&v.mileage)$('e_mileage').value=v.mileage;
+  $('e_info').innerHTML=v.id?`<span>${esc(c.name||'')}${c.phone?', <a class="link" href="tel:'+esc(c.phone.replace(/\s/g,''))+'">'+esc(c.phone)+'</a>':''}</span>${v.engine?'<span>'+esc(v.engine)+'</span>':''}${v.vin?'<span class="mono">'+esc(v.vin)+'</span>':''}${v.mileage?'<span>'+(+v.mileage).toLocaleString('pl-PL')+' km</span>':''}`:'';
+  if($('estPodtytul'))$('estPodtytul').textContent=v.id?opisAuta(v):'Wybierz samochód';
+}
+function quoteCarChanged(){
+  const v=carOf($('q_car').value),c=clientOf(v.clientId);
+  if(v.id&&!$('q_name').value)$('q_name').placeholder='np. Rozrząd – '+carLabel(v);
+  if($('q_info'))$('q_info').innerHTML=v.id?`<span>${esc(c.name||'')}${c.phone?', '+esc(c.phone):''}</span>${v.engine?'<span>'+esc(v.engine)+'</span>':''}${v.vin?'<span class="mono">'+esc(v.vin)+'</span>':''}`:'';
+  if($('qPodtytul'))$('qPodtytul').textContent=v.id?opisAuta(v):'Wybierz samochód';
+}
+function liczniki(){
+  const u=(id,n,a,b,c)=>{if($(id))$(id).textContent=n+' '+odm(n,a,b,c)};
+  u('licznikKlientow',db.clients.length,'klient','klientów','klientów');
+  u('licznikAut',db.cars.length,'samochód','samochody','samochodów');
+  u('licznikWycen',db.quotes.length,'wycena','wyceny','wycen');
+  u('licznikKosztorysow',db.estimates.length,'kosztorys','kosztorysy','kosztorysów');
+  u('licznikRaportow',db.dynos.length,'raport','raporty','raportów');
+}
+
+/* ============================================================
+   WYBIERAK – lista z wyszukiwarką zamiast długiego <select>
+   Wpisz rejestrację, markę, VIN, nazwisko albo telefon.
+   ============================================================ */
+const bezOgonkow=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ł/g,'l');
+function wybierak(id,typ,opcje){
+  const sel=$(id);
+  if(!sel||sel._wyb)return;
+  opcje=opcje||{};
+  const box=document.createElement('div');box.className='wyb';
+  box.innerHTML='<button type="button" class="wybPole" id="'+id+'_w" aria-haspopup="listbox" aria-expanded="false"><span class="wybWart"></span><svg class="ic"><use href="#i-dol"/></svg></button>'
+    +'<div class="wybPanel" hidden><div class="wybSzuk"><svg class="ic"><use href="#i-szukaj"/></svg>'
+    +'<input type="search" autocomplete="off" enterkeyhint="search" placeholder="'+esc(opcje.szukaj||'Szukaj...')+'" aria-label="'+esc(opcje.szukaj||'Szukaj')+'">'
+    +'<button type="button" class="iconBtn wybZamknij" aria-label="Zamknij"><svg class="ic"><use href="#i-x"/></svg></button></div>'
+    +'<div class="wybLista" role="listbox"></div>'
+    +(opcje.dodaj?'<button type="button" class="wybDodaj"><svg class="ic"><use href="#i-plus"/></svg>'+esc(opcje.dodaj)+'</button>':'')+'</div>';
+  sel.after(box);sel.classList.add('wybUkryty');sel.tabIndex=-1;
+  document.querySelectorAll('label[for="'+id+'"]').forEach(l=>l.htmlFor=id+'_w');
+  const pole=box.querySelector('.wybPole'), panel=box.querySelector('.wybPanel'), inp=panel.querySelector('input'), lista=panel.querySelector('.wybLista');
+  let wyniki=[], akt=0;
+
+  const elementy=()=>[...sel.options].map(o=>{
+    const v=o.value;
+    if(!v)return {v:'',pusty:true,html:'<span class="wBrak"></span><div class="wT"><div class="wN">'+esc(opcje.pusty||o.text)+'</div></div>',szuk:''};
+    if(typ==='auto'){
+      const a=carOf(v),c=clientOf(a.clientId);
+      return {v,html:(tablica(a.reg)||'<span class="wBrak">bez tablic</span>')+'<div class="wT"><div class="wN">'+esc(((a.make||'')+' '+(a.model||'')).trim()||o.text)+(a.year?' <span class="hint">'+esc(a.year)+'</span>':'')+'</div>'
+        +'<div class="wD">'+esc([c.name,c.phone,a.engine].filter(Boolean).join(', '))+'</div></div>',
+        szuk:bezOgonkow([a.make,a.model,a.year,a.engine,a.reg,String(a.reg||'').replace(/\s/g,''),a.vin,c.name,c.phone,String(c.phone||'').replace(/\s/g,'')].join(' ')),
+        etykieta:(tablica(a.reg)||'')+'<span class="wN">'+esc(((a.make||'')+' '+(a.model||'')).trim())+'</span><span class="hint" style="margin:0">'+esc(c.name||'')+'</span>'};
+    }
+    if(typ==='klient'){
+      const c=clientOf(v), auta=db.cars.filter(x=>x.clientId===v);
+      return {v,html:'<div class="wT"><div class="wN">'+esc(c.name||o.text)+'</div><div class="wD">'+esc([c.phone,c.email,c.nip&&('NIP '+c.nip)].filter(Boolean).join(', ')||'brak danych kontaktowych')+'</div></div>'
+        +'<div>'+auta.slice(0,2).map(x=>tablica(x.reg)).join(' ')+'</div>',
+        szuk:bezOgonkow([c.name,c.phone,String(c.phone||'').replace(/\s/g,''),c.email,c.nip,c.address,...auta.map(x=>x.reg+' '+x.make+' '+x.model)].join(' ')),
+        etykieta:'<span class="wN">'+esc(c.name||o.text)+'</span>'+(c.phone?'<span class="hint" style="margin:0">'+esc(c.phone)+'</span>':'')};
+    }
+    return {v,html:'<div class="wT"><div class="wN">'+esc(o.text)+'</div></div>',szuk:bezOgonkow(o.text),etykieta:'<span class="wN">'+esc(o.text)+'</span>'};
+  });
+  const odswiez=()=>{
+    const v=sel.selectedIndex>=0?sel.options[sel.selectedIndex].value:'';
+    const o=[...sel.options].find(x=>x.value===v);
+    const w=v&&o?elementy().find(e=>e.v===v):null;
+    box.querySelector('.wybWart').innerHTML=w?w.etykieta:'<span class="pusty">'+esc(opcje.placeholder||'Wybierz...')+'</span>';
+  };
+  sel._wybOdswiez=odswiez;
+  const opis=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value');
+  Object.defineProperty(sel,'value',{configurable:true,get(){return opis.get.call(this)},set(x){opis.set.call(this,x);odswiez()}});
+  new MutationObserver(odswiez).observe(sel,{childList:true});
+
+  const rysuj=()=>{
+    const q=bezOgonkow(inp.value).trim(), slowa=q.split(/\s+/).filter(Boolean);
+    let wsz=elementy();
+    const pusty=wsz.find(e=>e.pusty);
+    wsz=wsz.filter(e=>!e.pusty);
+    if(typ==='auto')wsz.reverse();                    // najnowsze auta na górze
+    if(typ==='klient')wsz.sort((a,b)=>a.szuk.localeCompare(b.szuk,'pl'));
+    wyniki=slowa.length?wsz.filter(e=>slowa.every(s=>e.szuk.indexOf(s)>=0||e.szuk.replace(/\s/g,'').indexOf(s)>=0)):wsz;
+    if(pusty&&!slowa.length)wyniki.unshift(pusty);
+    const MAX=60, aktualna=sel.value;
+    akt=Math.max(0,wyniki.findIndex(e=>e.v===aktualna));if(slowa.length)akt=0;
+    lista.innerHTML=wyniki.length
+      ? wyniki.slice(0,MAX).map((e,i)=>'<div class="wybEl'+(i===akt?' akt':'')+(e.v===aktualna&&!e.pusty?' wybrany':'')+'" role="option" data-i="'+i+'">'+e.html+'</div>').join('')
+        +(wyniki.length>MAX?'<div class="wybInfo">…i jeszcze '+(wyniki.length-MAX)+'. Wpisz więcej, żeby zawęzić.</div>':'')
+      : '<div class="wybInfo">Nic nie pasuje do „'+esc(inp.value)+'”.</div>';
+  };
+  const ustaw=()=>{
+    if(naTelefonie())return;
+    const r=pole.getBoundingClientRect(), vh=window.innerHeight;
+    const w=Math.min(Math.max(r.width,360),window.innerWidth-16);
+    let left=Math.min(r.left,window.innerWidth-w-8);
+    const dolMiejsce=vh-r.bottom-12, goraMiejsce=r.top-12;
+    panel.style.width=w+'px';panel.style.left=Math.max(8,left)+'px';
+    if(dolMiejsce<260&&goraMiejsce>dolMiejsce){panel.style.top='';panel.style.bottom=(vh-r.top+4)+'px';panel.style.maxHeight=Math.min(goraMiejsce,440)+'px'}
+    else{panel.style.bottom='';panel.style.top=(r.bottom+4)+'px';panel.style.maxHeight=Math.min(dolMiejsce,440)+'px'}
+  };
+  const otworz=()=>{
+    document.querySelectorAll('.wyb.otwarty').forEach(x=>{if(x!==box)x._zamknij()});
+    box.classList.add('otwarty');panel.hidden=false;pole.setAttribute('aria-expanded','true');
+    inp.value='';rysuj();ustaw();inp.focus({preventScroll:true});
+    setTimeout(()=>{const a=lista.querySelector('.akt');if(a)a.scrollIntoView({block:'nearest'})},20);
+  };
+  const zamknij=()=>{box.classList.remove('otwarty');panel.hidden=true;pole.setAttribute('aria-expanded','false')};
+  box._zamknij=zamknij;
+  const wybierz=i=>{
+    const e=wyniki[i];if(!e)return;
+    zamknij();
+    if(sel.value!==e.v){sel.value=e.v;sel.dispatchEvent(new Event('change',{bubbles:true}))}
+    pole.focus();
+  };
+  pole.addEventListener('click',()=>panel.hidden?otworz():zamknij());
+  pole.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='Enter'||(e.key.length===1&&!e.ctrlKey&&!e.metaKey)){e.preventDefault();if(panel.hidden)otworz();if(e.key.length===1){inp.value+=e.key;rysuj()}}});
+  inp.addEventListener('input',rysuj);
+  inp.addEventListener('keydown',e=>{
+    const n=Math.min(wyniki.length,60);
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();akt=(akt+(e.key==='ArrowDown'?1:-1)+n)%Math.max(n,1);
+      lista.querySelectorAll('.wybEl').forEach((el,i)=>el.classList.toggle('akt',i===akt));
+      const a=lista.querySelector('.akt');if(a)a.scrollIntoView({block:'nearest'})}
+    else if(e.key==='Enter'){e.preventDefault();wybierz(akt)}
+    else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();zamknij();pole.focus()}
+  });
+  lista.addEventListener('click',e=>{const el=e.target.closest('.wybEl');if(el)wybierz(+el.dataset.i)});
+  panel.querySelector('.wybZamknij').addEventListener('click',zamknij);
+  const dodaj=panel.querySelector('.wybDodaj');
+  if(dodaj)dodaj.addEventListener('click',()=>{zamknij();opcje.onDodaj&&opcje.onDodaj()});
+  document.addEventListener('mousedown',e=>{if(!panel.hidden&&!box.contains(e.target))zamknij()});
+  window.addEventListener('resize',()=>{if(!panel.hidden)ustaw()});
+  window.addEventListener('scroll',()=>{if(!panel.hidden)ustaw()},true);
+  sel._wyb=true;
+  odswiez();
+}
+/* „Dodaj nowe auto / klienta” z poziomu wybieraka – po zapisie wracamy tutaj */
+function dodajZWybieraka(typ,selectId){
+  powrotWyboru={typ,select:selectId,sekcja:sekcjaAktywna().id};
+  nowyWpis(typ==='auto'?'cars':'clients');
+}
+function ustawWybieraki(){
+  const auto={szukaj:'Rejestracja, marka, VIN, właściciel, telefon...',placeholder:'Wybierz samochód',dodaj:'Dodaj nowe auto'};
+  wybierak('e_car','auto',{...auto,onDodaj:()=>dodajZWybieraka('auto','e_car')});
+  wybierak('q_car','auto',{...auto,onDodaj:()=>dodajZWybieraka('auto','q_car')});
+  wybierak('d_car','auto',{...auto,placeholder:'Bez auta z bazy (dane wpiszesz ręcznie)',pusty:'Bez auta z bazy',onDodaj:()=>dodajZWybieraka('auto','d_car')});
+  wybierak('v_client','klient',{szukaj:'Nazwisko, telefon, NIP, rejestracja...',placeholder:'Wybierz właściciela',dodaj:'Dodaj nowego klienta',onDodaj:()=>dodajZWybieraka('klient','v_client')});
 }
 
 /* tablica rejestracyjna – tak rozpoznajemy auta w całym programie */
@@ -2422,17 +2893,8 @@ function collectEst(){
     photos:estPhotos.map(function(p){return p.path}).filter(Boolean),labor,parts};
 }
 function estTotal(e){return (e.labor||[]).reduce((s,l)=>s+(+l.price||0),0)+(e.parts||[]).reduce((s,p)=>s+(+p.qty||0)*(+p.price||0),0)}
-function calcEst(){
-  const e=collectEst();
-  const L=e.labor.reduce((s,l)=>s+l.price,0),P=e.parts.reduce((s,p)=>s+p.qty*p.price,0);
-  $('e_sum').innerHTML=`Robocizna: <b>${money(L)}</b> &nbsp; Części: <b>${money(P)}</b><br>
-  <span style="font-size:20px">Razem <b>${money(L+P)}</b></span>`;
-}
-function estCarChanged(){
-  const v=carOf($('e_car').value),c=clientOf(v.clientId);
-  if(!$('e_id').value&&v.mileage)$('e_mileage').value=v.mileage;
-  $('e_info').innerHTML=v.id?`${tablica(v.reg)}<span>${esc(c.name||'')}${c.phone?', '+esc(c.phone):''}</span>${v.engine?'<span>'+esc(v.engine)+'</span>':''}${v.vin?'<span class="mono">'+esc(v.vin)+'</span>':''}`:'';
-}
+
+
 function clearEstimate(){
   $('e_id').value='';$('e_number').value=nextNumber();$('e_date').value=today();$('e_mileage').value='';
   $('e_notes').value='';$('e_internal').value='';$('e_label').value='';
@@ -2972,6 +3434,10 @@ function newDynoForClient(id){
 function nowyRaport(){
   const zajete = $('d_file').value || dynoImg;
   if(zajete && !confirm('Zacząć nowy raport?\n\nWprowadzone dane pomiaru zostaną wyczyszczone (zapisane raporty w bazie pozostaną nietknięte).')) return;
+  wyczyscRaport();
+  zapamietajStan($('dyno'));
+}
+function wyczyscRaport(){
 
   dynoId=null;
   // wyczyść tylko pomiar
@@ -2987,8 +3453,7 @@ function nowyRaport(){
 
   // wyczyść podgląd
   const cv=$('dynoCanvas');
-  const ctx=cv.getContext('2d');
-  ctx.clearRect(0,0,cv.width,cv.height);
+  cv.removeAttribute('width');cv.removeAttribute('height');
   if($('dynoLabels'))$('dynoLabels').innerHTML='';
 
   // ustawienia cenzury i watermarku zostają – są takie same dla każdego wykresu
@@ -3003,7 +3468,7 @@ function newDynoFor(carId){
   if($('d_mode'))$('d_mode').value='auto';renderDynos();
   $('d_car').value=carId;dynoCarChanged();applyCensorDefaults();
   $('d_file').value='';dynoImg=null;dynoImgData='';dynoImgPath=null;
-  const ctx=$('dynoCanvas').getContext('2d');ctx.clearRect(0,0,$('dynoCanvas').width,$('dynoCanvas').height);
+  $('dynoCanvas').removeAttribute('width');$('dynoCanvas').removeAttribute('height');
   scrollTo(0,0);
 }
 
@@ -3747,28 +4212,7 @@ function przenumeruj(){
     return tr.querySelector('.q_name')&&tr.querySelector('.q_name').value.trim();
   }).length)+'</b>';
 }
-function calcQuote(){
-  const q=collectQuote();
-  przenumeruj();
-  [...$('qRows').children].forEach(tr=>{
-    const v=(+tr.querySelector('.q_qty').value||0)*(+tr.querySelector('.q_sell').value||0);
-    tr.querySelector('.q_val').textContent=money(v);
-  });
-  // kwoty liczymy TYLKO z zaznaczonych pozycji (te, które faktycznie idą do wyceny)
-  const zazn=q.items.filter(i=>i.use);
-  const buySum=zazn.reduce((a,i)=>a+i.qty*i.purchase,0);
-  const sellSum=zazn.reduce((a,i)=>a+i.qty*i.client,0);
-  const useSum=sellSum;
-  const opis=zazn.length===q.items.length?'':(' <span class="hint">(zaznaczone: '+zazn.length+' z '+q.items.length+')</span>');
-  $('qSum').innerHTML=`Zakup brutto: <b>${money(buySum)}</b> &nbsp; Cena dla klienta: <b>${money(sellSum)}</b>${opis}<br>
-    <span style="font-size:22px">Zysk <b style="color:var(--ok)">${money(sellSum-buySum)}</b></span>`;
-  [...$('qRows').children].forEach(markRow);
-  const info=$('qtTotalInfo');
-  const ile=q.items.filter(i=>i.use).length;
-  if(info)info.innerHTML = ile
-    ? `Zaznaczone pozycje: <b>${ile}</b>, razem ${money(useSum)}`
-    : `Zaznacz pozycje, które mają trafić do wydruku i kosztorysu.`;
-}
+
 function clearQuote(){
   $('q_id').value='';$('q_name').value='';$('q_date').value=today();
   $('q_notes').value='';$('q_internal').value='';$('qRows').innerHTML='';
@@ -3776,10 +4220,7 @@ function clearQuote(){
   $('qtTitle').textContent='Nowa wycena';
   quoteRow();calcQuote();przenumeruj();quoteCarChanged();
 }
-function quoteCarChanged(){
-  const v=carOf($('q_car').value);
-  if(v.id&&!$('q_name').value)$('q_name').placeholder='np. Rozrząd – '+carLabel(v);
-}
+
 function saveQuote(){
   const q=collectQuote();if(!q.carId)return alert('Wybierz samochód');
   if(!q.name.trim())return alert('Nadaj wycenie nazwę, np. „Rozrząd".');
@@ -4126,6 +4567,8 @@ function kalOtworz(id, dataDomyslna){
   pokazOkno(html);
   const ks=$('kzKlient'); if(ks) ks.value=o.klient||'';
   const as=$('kzAuto'); if(as) as.value=o.auto||'';
+  wybierak('kzKlient','tekst',{szukaj:'Szukaj klienta...',placeholder:'— nie dotyczy —',pusty:'— nie dotyczy —'});
+  wybierak('kzAuto','tekst',{szukaj:'Rejestracja, marka, właściciel...',placeholder:'— nie dotyczy —',pusty:'— nie dotyczy —'});
 }
 
 function kalZapisz(id){
@@ -6778,6 +7221,7 @@ function refreshAll(){
   const qc=$('q_car')?$('q_car').value:'';
   if($('q_car')){$('q_car').innerHTML='<option value="">-- wybierz --</option>'+vOpts;$('q_car').value=qc;}
   renderClients();renderCars();renderEstimates();renderDynos();renderQuotes();
+  try{liczniki()}catch(e){}
   try{renderLiczniki(false)}catch(e){}
 }
 
@@ -6834,15 +7278,21 @@ window.addEventListener('beforeunload',function(e){
 /* ============================================================
    START: logowanie → wczytanie danych z chmury
    ============================================================ */
-/* po otwarciu do edycji formularz na telefonie się rozwija */
+/* otwarcie wpisu do edycji przełącza sekcję w tryb edytora */
 ['editClient','editCar','editEstimate','newEstimateFor','editQuote','newQuoteFor','openDyno','newDynoFor','quoteToEstimate'].forEach(function(n){
   const f=window[n]; if(typeof f!=='function')return;
-  window[n]=function(){ const r=f.apply(this,arguments); rozwinFormularz(); return r };
+  window[n]=function(){
+    const s=sekcjaAktywna();
+    const r=f.apply(this,arguments);
+    otworzEdytor();
+    try{const id=sekcjaAktywna().id;if(id==='estimates')estCarChanged();if(id==='quotes')quoteCarChanged()}catch(e){}
+    Promise.resolve(r).then(()=>setTimeout(()=>zapamietajStan(),30));
+    return r };
 });
 
 (function start(){
   zastosujMotyw();
-  zwinFormularze();
+  ustawWybieraki();
   refreshAll();loadSettings();
   dopelnijBaze();
   startOdswiez();          // zegar, data i pogoda na stronie Start
