@@ -163,15 +163,15 @@ details.wiecejAkcji summary::-webkit-details-marker{display:none}
 .grid.wyniki input{font-family:var(--font-d);font-size:18px;font-weight:700}
 
 /* ---------- PRZYCISKI ---------- */
-button.btn,label.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:9px 16px;
+button.btn,label.btn,a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:9px 16px;
   border-radius:var(--r-s);border:1px solid var(--odwr);background:var(--odwr);color:var(--odwrTxt);font:inherit;font-size:14px;font-weight:600;
   cursor:pointer;white-space:nowrap;transition:background .12s,border-color .12s}
 button.btn:hover{background:var(--odwrHover)}
 button.btn:active{transform:translateY(1px)}
 button.btn .ic{width:18px;height:18px}
-button.btn.sec,label.btn.sec{background:var(--kartka);color:var(--tusz);border-color:var(--linia2)}
-button.btn.sec:hover,label.btn.sec:hover{border-color:var(--tusz);background:var(--wnek)}
-button.btn.small{min-height:34px;padding:6px 12px;font-size:13px}
+button.btn.sec,label.btn.sec,a.btn.sec{background:var(--kartka);color:var(--tusz);border-color:var(--linia2)}
+button.btn.sec:hover,label.btn.sec:hover,a.btn.sec:hover{border-color:var(--tusz);background:var(--wnek)}
+button.btn.small,a.btn.small,label.btn.small{min-height:34px;padding:6px 12px;font-size:13px}
 #gateBtn,.akcje > button.btn:first-child:not(.sec){background:var(--sygnal);border-color:var(--sygnal);color:var(--naSygnal)}
 #gateBtn:hover,.akcje > button.btn:first-child:not(.sec):hover{background:#E6A900}
 button:disabled{opacity:.5;cursor:not-allowed}
@@ -222,6 +222,46 @@ details.wiecejAkcji.bezLinii{margin-top:0;border-top:none;padding-top:0}
 #dynoCanvas{width:100%;height:auto}
 #dynoCanvas[width="300"] ~ #dynoPusto{display:block}
 
+
+/* ---------- STEROWNIKI BOSCH ---------- */
+.ecuPole{display:flex;align-items:center;gap:12px;margin-top:10px;padding:0 16px;background:var(--kartka);border:1.5px solid var(--linia2);border-radius:var(--r)}
+.ecuPole:focus-within{border-color:var(--tusz);box-shadow:0 0 0 3px var(--sygnalJasny)}
+.ecuPole .ic{width:26px;height:26px;color:var(--szary);flex:0 0 auto}
+.ecuPole input{border:none;box-shadow:none!important;background:none;font-family:var(--font-d);font-size:24px;font-weight:600;padding:14px 0;letter-spacing:.02em}
+.ecuWpis{padding:12px 0;border-top:1px solid var(--linia)}
+.ecuWpis:first-child{border-top:none;padding-top:0}
+.ecuTyp{font-family:var(--font-d);font-size:20px;font-weight:700;line-height:1.15}
+.ecuWpis.duzy .ecuTyp{font-size:40px;letter-spacing:.01em}
+.ecuDane{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:4px;color:var(--szary);font-size:14px}
+.ecuNumer{color:var(--tusz);font-weight:600}
+.ecuWpis.duzy .ecuNumer{font-size:16px}
+.ecuAuto{margin-top:4px;font-size:14px}
+.ecuZrodlo{margin-top:6px;font-size:12.5px;color:var(--blady)}
+.ecuZrodlo .link{font-size:12.5px;margin-left:6px}
+.ecuBrak .ecuTyp{font-size:22px}
+.ecuSasiedzi{margin-top:16px;padding-top:12px;border-top:1px solid var(--linia)}
+.ecuSasiad{display:flex;align-items:baseline;gap:12px;width:100%;padding:8px 0;background:none;border:none;font:inherit;color:var(--tusz);cursor:pointer;text-align:left}
+.ecuSasiad:hover b{text-decoration:underline}
+#ecuWklej{margin-top:10px}
+.ecuSzukam{display:flex;align-items:center;gap:10px;margin:14px 0 4px;color:var(--szary)}
+.krecik{width:16px;height:16px;border:2px solid var(--linia2);border-top-color:var(--tusz);border-radius:50%;animation:krec .8s linear infinite}
+@keyframes krec{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.krecik{animation-duration:3s}}
+.ecuSiecBlad{margin:14px 0 4px;color:var(--szary);font-size:14px}
+.ecuSiecTrafienie{margin:16px 0 6px;padding:14px 16px;border-radius:var(--r);background:var(--wnek);border-left:4px solid var(--sygnal)}
+.ecuSiecTrafienie .ecuTyp{font-size:34px;margin-top:2px}
+.ecuPewnosc{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-top:6px;font-size:13.5px;color:var(--szary)}
+.ecuPewnosc .pasek{width:90px;height:6px;border-radius:3px;background:var(--linia);overflow:hidden}
+.ecuPewnosc .pasek i{display:block;height:100%;background:var(--sygnal)}
+.ecuZrodla{margin:8px 0 0;padding-left:18px;font-size:13px}
+.ecuZrodla li{margin:2px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ecuZrodla a{color:var(--niebieski)}
+.ecuInne{margin-top:12px;padding-top:10px;border-top:1px solid var(--linia)}
+.ecuInnyTyp{display:flex;align-items:baseline;gap:10px;padding:3px 0}
+.ecuNiepewne{color:var(--uwaga);font-weight:600}
+#ecuWklejWynik{margin-top:8px}
+
+
 /* ---------- WYBIERAK Z WYSZUKIWARKĄ ---------- */
 select.wybUkryty{position:absolute!important;width:1px!important;height:1px!important;opacity:0;pointer-events:none;padding:0;border:0}
 .wyb{position:relative}
@@ -268,6 +308,7 @@ table.lista td:last-child .btn{margin-left:4px}
 td input,td select{padding:8px 9px;font-size:14px}
 td.r,.r{text-align:right}
 .link{color:var(--tusz);cursor:pointer;font-weight:600}
+button.link{background:none;border:none;padding:0;font:inherit;font-weight:600;text-decoration:underline;color:var(--tusz);cursor:pointer}
 .link:hover{color:var(--niebieski);text-decoration:underline}
 .search{max-width:380px;margin-bottom:4px;padding-left:38px;border-radius:999px;background:var(--wnek);border-color:transparent;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238792A0' stroke-width='2.2'><circle cx='11' cy='11' r='6'/><path d='M20 20l-4.5-4.5'/></svg>");
@@ -532,7 +573,7 @@ mark{background:var(--sygnalJasny);color:inherit;border-radius:3px;padding:0 1px
   h3{font-size:17px}
   .grid{grid-template-columns:1fr 1fr;gap:12px 10px}
   .grid2{grid-template-columns:1fr}
-  button.btn,label.btn{min-height:46px}
+  button.btn,label.btn,a.btn{min-height:46px}
   button.btn.small{min-height:38px}
   .akcje > .btn:not(.small){flex:1 1 calc(50% - 4px)}
   .akcje > .btn:first-child:not(.small){flex-basis:100%}
@@ -592,6 +633,8 @@ mark{background:var(--sygnalJasny);color:inherit;border-radius:3px;padding:0 1px
   .wybSzuk{padding:10px 8px 10px 14px}
   .wybZamknij{display:inline-flex}
   .wybEl{padding:13px 14px}
+  .ecuPole input{font-size:19px}
+  .ecuWpis.duzy .ecuTyp{font-size:32px}
   .wybWart > .hint{display:none}
   .toast{bottom:calc(90px + env(safe-area-inset-bottom))}
 
@@ -702,6 +745,7 @@ mark{background:var(--sygnalJasny);color:inherit;border-radius:3px;padding:0 1px
     <symbol id="i-kopia" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></symbol>
     <symbol id="i-import" viewBox="0 0 24 24"><path d="M12 21V9M7 14l5-5 5 5M4 5h16"/></symbol>
     <symbol id="i-dol" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3"/></symbol>
     <symbol id="i-wstecz" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
     <symbol id="i-slonce" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
     <symbol id="i-ksiezyc" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
@@ -760,6 +804,7 @@ mark{background:var(--sygnalJasny);color:inherit;border-radius:3px;padding:0 1px
     <button data-tab="dyno"><svg class="ic"><use href="#i-moc"/></svg><span>Raport mocy</span></button>
     <div class="sGrp">Narzędzia</div>
     <button data-tab="kody"><svg class="ic"><use href="#i-kod"/></svg><span>Kody błędów</span></button>
+    <button data-tab="ecu"><svg class="ic"><use href="#i-chip"/></svg><span>Sterowniki Bosch</span></button>
     <button data-tab="moc"><svg class="ic"><use href="#i-blyska"/></svg><span>Katalog mocy</span></button>
     <button data-tab="settings"><svg class="ic"><use href="#i-ustaw"/></svg><span>Ustawienia</span></button>
     <div class="sideFoot">
@@ -1344,6 +1389,39 @@ mark{background:var(--sygnalJasny);color:inherit;border-radius:3px;padding:0 1px
   </div>
 </section>
 
+<!-- STEROWNIKI BOSCH -->
+<section id="ecu">
+  <div class="card ecuSzukCard">
+    <h3>Numer sterownika Bosch</h3>
+    <div class="ecuPole">
+      <svg class="ic"><use href="#i-chip"/></svg>
+      <input id="ecuSzukaj" type="search" inputmode="text" autocomplete="off" enterkeyhint="search"
+             placeholder="np. 0281016926, 0 261 S07 523, 03L906022KD, EDC17C46"
+             oninput="ecuSzukaj()" aria-label="Numer sterownika">
+    </div>
+    <div class="hint">Wpisz numer z naklejki (spacje nie mają znaczenia), numer producenta auta, typ sterownika albo model auta.</div>
+  </div>
+
+  <div id="ecuWynik"></div>
+
+  <div class="card">
+    <div class="cardHead"><h3>Twoja baza sterowników <span class="hint" id="ecuLicznik"></span></h3>
+      <button class="btn sec small" onclick="ecuFormularz()"><svg class="ic"><use href="#i-plus"/></svg>Dodaj</button></div>
+    <div id="ecuLista"></div>
+    <details class="wiecejAkcji">
+      <summary>Import i eksport</summary>
+      <div class="hint">Plik CSV albo tekst skopiowany z Excela, po jednym sterowniku w linii:
+        <span class="mono">numer Bosch; typ; marka; numer producenta; auto</span>.</div>
+      <div class="akcje">
+        <label class="btn sec small">Wczytaj plik CSV<input type="file" accept=".csv,.txt,text/csv,text/plain" hidden onchange="ecuImportPlik(this.files[0]);this.value=''"></label>
+        <button class="btn sec small" onclick="ecuEksport()">Pobierz CSV</button>
+      </div>
+      <textarea id="ecuWklej" rows="4" placeholder="0281016926;EDC17CP02;BMW;;320d E90"></textarea>
+      <div class="akcje"><button class="btn sec small" onclick="ecuImportTekst($('ecuWklej').value)">Dodaj wklejone</button></div>
+    </details>
+  </div>
+</section>
+
 <!-- KODY BŁĘDÓW -->
 <section id="kody">
   <div class="card">
@@ -1535,6 +1613,7 @@ mark{background:var(--sygnalJasny);color:inherit;border-radius:3px;padding:0 1px
       <button data-tab="quotes"><svg class="ic"><use href="#i-wyc"/></svg><span>Wyceny</span></button>
       <button data-tab="dyno"><svg class="ic"><use href="#i-moc"/></svg><span>Raport mocy</span></button>
       <button data-tab="kody"><svg class="ic"><use href="#i-kod"/></svg><span>Kody błędów</span></button>
+      <button data-tab="ecu"><svg class="ic"><use href="#i-chip"/></svg><span>Sterowniki</span></button>
       <button data-tab="moc"><svg class="ic"><use href="#i-blyska"/></svg><span>Katalog mocy</span></button>
       <button data-tab="settings"><svg class="ic"><use href="#i-ustaw"/></svg><span>Ustawienia</span></button>
     </div>
@@ -1561,7 +1640,7 @@ const DEF={name:'Mój Warsztat',header:'',address:'',nip:'',phone:'',phone2:'',w
   cvx:62,cvy:88,cvw:36,cvh:10,wma:95,wms:35,socs:52,socf:26,socg:22,
   };
 
-function emptyDb(){return {version:15,settings:{...DEF},clients:[],cars:[],estimates:[],dynos:[],quotes:[],zadania:[],kodyZapisane:[],tlumaczenia:{}}}
+function emptyDb(){return {version:15,settings:{...DEF},clients:[],cars:[],estimates:[],dynos:[],quotes:[],zadania:[],sterowniki:[],kodyZapisane:[],tlumaczenia:{}}}
 
 let db=emptyDb();
 /* starsze bazy nie mają tablicy zadań – zakładamy pustą przy wczytaniu */
@@ -1593,7 +1672,7 @@ function withUnit(val,units){
 const SUPA_URL='https://qcrcomwjkrqnjhmobppq.supabase.co';
 const SUPA_KEY='sb_publishable_EiHfWEPIHDDIq6_q02vvCQ_cpLullBR';
 const BUCKET='zdjecia';
-const KOLEKCJE=['clients','cars','estimates','dynos','quotes','zadania'];
+const KOLEKCJE=['clients','cars','estimates','dynos','quotes','zadania','sterowniki'];
 const OBRAZY_USTAWIEN=['logo','fbimg','igimg','qrimg'];   // trzymane osobno, żeby nie wysyłać ich przy każdej zmianie suwaka
 
 const sb=(window.supabase&&window.supabase.createClient)
@@ -2002,8 +2081,8 @@ function afterDataReady(){
    ZAKŁADKI
    ============================================================ */
 const NAZWY_ZAKLADEK={start:'Pulpit',clients:'Klienci',cars:'Samochody',kalendarz:'Kalendarz',estimates:'Kosztorysy',
-  quotes:'Wyceny',dyno:'Raport mocy',kody:'Kody błędów',moc:'Katalog mocy',settings:'Ustawienia'};
-const W_ARKUSZU=['clients','quotes','dyno','kody','moc','settings'];   // na telefonie schowane pod „Więcej”
+  quotes:'Wyceny',dyno:'Raport mocy',kody:'Kody błędów',ecu:'Sterowniki Bosch',moc:'Katalog mocy',settings:'Ustawienia'};
+const W_ARKUSZU=['clients','quotes','dyno','kody','ecu','moc','settings'];   // na telefonie schowane pod „Więcej”
 function goTab(name){
   const zmiana=!$(name).classList.contains('active');
   document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===name));
@@ -2020,6 +2099,7 @@ function goTab(name){
   refreshAll();
   if(name==='quotes'&&!document.getElementById('qRows').children.length)clearQuote();
   if(name==='kody')renderZapisaneKody();
+  if(name==='ecu'){renderEcu();if(!naTelefonie())setTimeout(()=>$('ecuSzukaj').focus(),30)}
   if(name==='kalendarz')kalRysuj();
   if(name==='moc')wczytajKatalog();
   if(name==='start'){
@@ -2264,6 +2344,13 @@ function wybierak(id,typ,opcje){
         szuk:bezOgonkow([c.name,c.phone,String(c.phone||'').replace(/\s/g,''),c.email,c.nip,c.address,...auta.map(x=>x.reg+' '+x.make+' '+x.model)].join(' ')),
         etykieta:'<span class="wN">'+esc(c.name||o.text)+'</span>'+(c.phone?'<span class="hint" style="margin:0">'+esc(c.phone)+'</span>':'')};
     }
+    if(typ==='wycena'){
+      const q=db.quotes.find(x=>x.id===v)||{items:[]}, a=carOf(q.carId), c=clientOf(a.clientId);
+      return {v,html:(tablica(a.reg)||'<span class="wBrak">bez auta</span>')+'<div class="wT"><div class="wN">'+esc(q.name||'bez nazwy')+' <span class="hint">'+esc(q.date||'')+'</span></div>'
+        +'<div class="wD">'+esc([((a.make||'')+' '+(a.model||'')).trim(),c.name,q.items.length+' poz.',money(quoteTotal(q))].filter(Boolean).join(', '))+'</div></div>',
+        szuk:bezOgonkow([q.name,q.date,a.make,a.model,a.reg,String(a.reg||'').replace(/\s/g,''),c.name,c.phone,...q.items.map(i=>i.name+' '+(i.kod||'')+' '+(i.prod||''))].join(' ')),
+        etykieta:(tablica(a.reg)||'')+'<span class="wN">'+esc(q.name||'bez nazwy')+'</span><span class="hint" style="margin:0">'+esc(q.items.length+' poz., '+money(quoteTotal(q)))+'</span>'};
+    }
     return {v,html:'<div class="wT"><div class="wN">'+esc(o.text)+'</div></div>',szuk:bezOgonkow(o.text),etykieta:'<span class="wN">'+esc(o.text)+'</span>'};
   });
   const odswiez=()=>{
@@ -2282,7 +2369,7 @@ function wybierak(id,typ,opcje){
     let wsz=elementy();
     const pusty=wsz.find(e=>e.pusty);
     wsz=wsz.filter(e=>!e.pusty);
-    if(typ==='auto')wsz.reverse();                    // najnowsze auta na górze
+    if(typ==='auto')wsz.reverse();                    // najnowsze auta na górze (wyceny są już ułożone)
     if(typ==='klient')wsz.sort((a,b)=>a.szuk.localeCompare(b.szuk,'pl'));
     wyniki=slowa.length?wsz.filter(e=>slowa.every(s=>e.szuk.indexOf(s)>=0||e.szuk.replace(/\s/g,'').indexOf(s)>=0)):wsz;
     if(pusty&&!slowa.length)wyniki.unshift(pusty);
@@ -2310,7 +2397,7 @@ function wybierak(id,typ,opcje){
     setTimeout(()=>{const a=lista.querySelector('.akt');if(a)a.scrollIntoView({block:'nearest'})},20);
   };
   const zamknij=()=>{box.classList.remove('otwarty');panel.hidden=true;pole.setAttribute('aria-expanded','false')};
-  box._zamknij=zamknij;
+  box._zamknij=zamknij;sel._wybOtworz=otworz;
   const wybierz=i=>{
     const e=wyniki[i];if(!e)return;
     zamknij();
@@ -2349,6 +2436,295 @@ function ustawWybieraki(){
   wybierak('q_car','auto',{...auto,onDodaj:()=>dodajZWybieraka('auto','q_car')});
   wybierak('d_car','auto',{...auto,placeholder:'Bez auta z bazy (dane wpiszesz ręcznie)',pusty:'Bez auta z bazy',onDodaj:()=>dodajZWybieraka('auto','d_car')});
   wybierak('v_client','klient',{szukaj:'Nazwisko, telefon, NIP, rejestracja...',placeholder:'Wybierz właściciela',dodaj:'Dodaj nowego klienta',onDodaj:()=>dodajZWybieraka('klient','v_client')});
+}
+
+/* ============================================================
+   STEROWNIKI BOSCH – numer z naklejki → typ sterownika
+   Baza wbudowana (sprawdzone wpisy z serwisu Bosch Electronic Service)
+   + własna baza warsztatu, synchronizowana w chmurze.
+   ============================================================ */
+const ECU_WBUDOWANE=[
+  // [numer Bosch, typ, marka, numer producenta auta, auto]
+  ['0281011834','EDC16CP34','Audi','4E0910401A',''],
+  ['0281012262','EDC16U34','Audi','03G906021AA',''],
+  ['0281012944','EDC16U34','VW','03G906021FE',''],
+  ['0281013186','EDC16U34','Seat','03G906021EC',''],
+  ['0281013881','EDC16CP34','Audi','4F0910409E',''],
+  ['0281015335','EDC17CP14','VW','03L906022KD',''],
+  ['0281015469','EDC17CP01','Mercedes-Benz','A6421503500',''],
+  ['0281015871','EDC17CP14','VW','7L0907401N','VW Touareg 3.0 TDI (7L6) 176 kW, 2007–2010'],
+  ['0281016027','EDC16U34','Škoda','03G997013K',''],
+  ['0281016030','EDC16U34','','',''],
+  ['0281016373','EDC17C46','VW','03L907309P',''],
+  ['0281016700','EDC16U34','VW','03G906056AC',''],
+  ['0281017550','EDC17CP02','BMW','13618512498','BMW 120d E82/E88, X1 sDrive/xDrive 20d E84, 120 kW'],
+  ['0281017771','EDC16C34','Ford','9M5112A650BH',''],
+  ['0281018333','EDC17CP46','Mercedes-Benz','A6519002501',''],
+  ['0281019007','EDC17C46','Audi','03L906018JN',''],
+  ['0281020444','EDC17CV42','MAN','51258047842',''],
+  ['0281020449','EDC17CV54','Hatz','04293510',''],
+  ['0281031091','EDC17CP47','GM','12662376',''],
+  ['0281031195','EDC17CP10','Mercedes-Benz','A6429007501',''],
+  ['0281032231','EDC17CP49','BMW','8588995',''],
+  ['0281033496','EDC17C57','','',''],
+  ['0281033544','EDC17CP44','Audi','4G0907589F',''],
+  ['0281201481','EDC16U34','Škoda','07C906018EC','']
+].map(([nr,typ,marka,oem,auto])=>({nr,typ,marka,oem,auto,wbud:true}));
+
+const ecuNr=t=>String(t||'').toUpperCase().replace(/[^0-9A-Z]/g,'');            // „0 281 016 926” → „0281016926”
+const ecuLadnie=n=>/^\d{10}$/.test(n)?n.replace(/^(\d)(\d{3})(\d{3})(\d{3})$/,'$1 $2 $3 $4'):n;
+function ecuWlasne(){ if(!Array.isArray(db.sterowniki))db.sterowniki=[]; return db.sterowniki }
+/* własny wpis o tym samym numerze zastępuje wbudowany */
+function ecuWszystkie(){
+  const wl=ecuWlasne(), nry=new Set(wl.map(e=>ecuNr(e.nr)));
+  return wl.concat(ECU_WBUDOWANE.filter(e=>!nry.has(e.nr)));
+}
+function ecuRodzaj(n){
+  if(/^0281/.test(n))return 'sterownik silnika Diesla (EDC / MD1)';
+  if(/^0261/.test(n))return 'sterownik silnika benzynowego (ME / MED / MEVD / MG1)';
+  if(/^0986/.test(n))return 'część zamienna / regenerowana Bosch';
+  if(/^0285/.test(n))return 'sterownik poduszek powietrznych';
+  if(/^0265/.test(n))return 'sterownik ABS / ESP';
+  return '';
+}
+function ecuKarta(e,duza){
+  const n=ecuNr(e.nr);
+  return '<div class="ecuWpis'+(duza?' duzy':'')+'">'
+    +'<div class="ecuTyp">'+esc(e.typ||'typ nieznany')+'</div>'
+    +'<div class="ecuDane"><span class="mono ecuNumer">'+esc(ecuLadnie(n))+'</span>'
+    +(e.marka?'<span>'+esc(e.marka)+'</span>':'')
+    +(e.oem?'<span class="mono">'+esc(e.oem)+'</span>':'')+'</div>'
+    +(e.auto?'<div class="ecuAuto">'+esc(e.auto)+'</div>':'')
+    +(e.uwagi?'<div class="ecuAuto'+(e.zrodlo==='internet'?' hint':'')+'">'+esc(e.uwagi)+'</div>':'')
+    +'<div class="ecuZrodlo">'+(e.wbud?'Źródło: Bosch Electronic Service':e.zrodlo==='internet'?'<span class="ecuNiepewne">Z internetu, niepotwierdzone</span> <button class="link" onclick="ecuPotwierdz(\''+esc(e.id)+'\')">Potwierdź</button>':'Twoja baza'+(e.data?', dodano '+esc(e.data):''))
+    +' <button class="link" onclick="ecuFormularz(\''+esc(n)+'\')">'+(e.wbud?'Uzupełnij':'Edytuj')+'</button>'
+    +(e.wbud?'':' <button class="link" onclick="ecuUsun(\''+esc(e.id)+'\')">Usuń</button>')+'</div></div>';
+}
+function ecuLinki(n){
+  const q=encodeURIComponent;
+  return '<div class="akcje">'
+    +'<a class="btn sec small" target="_blank" rel="noopener" href="https://www.google.com/search?q='+q('site:bosch-repair-service.com '+n)+'">Szukaj w katalogu Bosch</a>'
+    +'<a class="btn sec small" target="_blank" rel="noopener" href="https://www.google.com/search?q='+q('"'+n+'" ECU EDC OR MED OR ME7')+'">Szukaj w Google</a>'
+    +'<button class="btn small" onclick="ecuFormularz(\''+esc(n)+'\')"><svg class="ic"><use href="#i-plus"/></svg>Dodaj do bazy</button></div>';
+}
+function ecuSzukaj(){
+  const surowe=$('ecuSzukaj').value.trim(), q=ecuNr(surowe), out=$('ecuWynik');
+  if(!q){out.innerHTML='';return}
+  const wsz=ecuWszystkie();
+  const dokladne=wsz.filter(e=>ecuNr(e.nr)===q||ecuNr(e.oem)===q);
+  const slowa=bezOgonkow(surowe).split(/\s+/).filter(Boolean);
+  const pasujace=wsz.filter(e=>dokladne.indexOf(e)<0&&(
+    ecuNr(e.nr).indexOf(q)>=0||(q.length>=4&&ecuNr(e.oem).indexOf(q)>=0)||
+    slowa.every(s=>bezOgonkow([e.typ,e.marka,e.auto,e.uwagi].join(' ')).indexOf(s)>=0||ecuNr(e.typ).indexOf(ecuNr(s))>=0)));
+  let h='';
+  if(dokladne.length){
+    h+='<div class="card">'+dokladne.map(e=>ecuKarta(e,true)).join('')+'</div>';
+  }else if(/^\d{10}$/.test(q)){
+    const rodz=ecuRodzaj(q);
+    h+='<div class="card ecuBrak"><div class="ecuTyp">Nie ma tego numeru w bazie</div>'
+      +'<div class="ecuDane"><span class="mono ecuNumer">'+ecuLadnie(q)+'</span>'+(rodz?'<span>'+rodz+'</span>':'')+'</div>'
+      +'<div id="ecuSiecWynik"></div>'
+      +ecuLinki(q)
+      +'<details class="wiecejAkcji"><summary>Wklej tekst ze strony z wynikami</summary>'
+      +'<div class="hint">Skopiuj stronę z wynikami wyszukiwania (Ctrl+A, Ctrl+C) i wklej tutaj – program sam wyłapie typ sterownika.</div>'
+      +'<textarea id="ecuWklejWynik" rows="3" oninput="ecuZWklejonego(\''+q+'\')"></textarea><div id="ecuWklejTypy" class="akcje"></div></details>';
+    // sąsiednie numery – tylko podpowiedź
+    const liczba=+q, blisko=wsz.filter(e=>/^\d{10}$/.test(ecuNr(e.nr))&&ecuNr(e.nr).slice(0,4)===q.slice(0,4))
+      .map(e=>({e,d:Math.abs(+ecuNr(e.nr)-liczba)})).sort((a,b)=>a.d-b.d).slice(0,3).filter(x=>x.d<5000);
+    if(blisko.length)h+='<div class="ecuSasiedzi"><div class="hint">Najbliższe numery w bazie (tylko podpowiedź – sąsiednie numery mogą być innym typem):</div>'
+      +blisko.map(x=>'<button class="ecuSasiad" onclick="$(\'ecuSzukaj\').value=\''+ecuNr(x.e.nr)+'\';ecuSzukaj()"><span class="mono">'+ecuLadnie(ecuNr(x.e.nr))+'</span><b>'+esc(x.e.typ)+'</b><span class="hint">'+esc(x.e.marka||'')+'</span></button>').join('')+'</div>';
+    h+='</div>';
+  }else if(/^\d{5,9}$/.test(q)&&!pasujace.length){
+    h+='<div class="card hint">Numer Bosch ma 10 cyfr – wpisz resztę ('+q.length+' z 10).</div>';
+  }
+  if(pasujace.length){
+    h+='<div class="card"><div class="hint" style="margin:0 0 6px">'+(dokladne.length?'Podobne':'Pasujące')+' ('+pasujace.length+')</div>'
+      +pasujace.slice(0,30).map(e=>ecuKarta(e,false)).join('')+'</div>';
+  }else if(!dokladne.length&&!/^\d+$/.test(q)){
+    h+='<div class="card ecuBrak"><div class="hint">Nic nie pasuje do „'+esc(surowe)+'”.</div>'+(q.length>=6?ecuLinki(q):'')+'</div>';
+  }
+  out.innerHTML=h;
+  clearTimeout(ecuSzukaj._t);
+  if($('ecuSiecWynik'))ecuSzukaj._t=setTimeout(()=>ecuSzukajWSieci(q),350);
+}
+/* ---------- szukanie numeru w internecie (funkcja Supabase „ecu-szukaj” + Tavily) ---------- */
+const ECU_WZORY=[
+  /\bEDC\s?1[5-7]\s?[A-Z]{1,3}\s?\d{1,3}\+?/g,          // EDC17CP02, EDC16U34, EDC15C2, EDC15P+
+  /\bMEDC\s?17\.\d+(?:\.\d+)*/g,                         // MEDC17.x
+  /\bME(?:D|V|VD|DG)?\s?(?:7|9|17)\.\d+(?:\.\d+)*/g,     // ME7.5, MED9.5.10, MED17.5.2, MEVD17.2.9
+  /\bM[DG]1\s?[A-Z]{2,3}\s?\d{3}\b/g                     // MD1CS004, MG1CS011
+];
+function ecuTypyZTekstu(t){
+  const s=String(t||'').toUpperCase(), wyn=new Set();
+  ECU_WZORY.forEach(re=>{re.lastIndex=0;let m;while((m=re.exec(s)))wyn.add(m[0].replace(/\s+/g,''))});
+  return [...wyn];
+}
+const ecuCyfry=t=>String(t||'').replace(/\b(0)[ .\-]?(\d{3})[ .\-]?(\d{3})[ .\-]?(\d{3})\b/g,'$1$2$3$4');   // „0 281 016 926” → „0281016926”
+/* każda strona głosuje na typy, które podaje obok tego numeru; tytuł liczy się podwójnie */
+function ecuOcen(n,wyniki){
+  const glosy={};
+  let trafne=0;
+  (wyniki||[]).forEach(w=>{
+    const caly=(w.tytul||'')+'\n'+(w.tekst||'');
+    if(ecuCyfry(caly).indexOf(n)<0)return;            // strona nie wspomina tego numeru – pomijamy
+    trafne++;
+    // typy bierzemy tylko z fragmentu, w którym stoi numer; przy listach – tylko ten tuż obok numeru
+    const zFragmentu=txt=>{
+      const c=ecuCyfry(String(txt||'').toUpperCase()), p=c.indexOf(n);
+      if(p<0)return [];
+      const t=ecuTypyZTekstu(c);
+      if(t.length<=2)return t;
+      const odl=x=>{const i=c.indexOf(x);return i>=p?i-(p+10):p-(i+x.length)};
+      return t.sort((x,y)=>odl(x)-odl(y)).slice(0,1);
+    };
+    const wTyt=zFragmentu(w.tytul), wTresc=zFragmentu(w.tekst);
+    const typy=[...new Set(wTyt.concat(wTresc))];
+    typy.forEach(t=>{
+      const g=glosy[t]=glosy[t]||{typ:t,pkt:0,zrodla:[]};
+      g.pkt+=wTyt.indexOf(t)>=0?2:1;
+      g.zrodla.push({tytul:w.tytul,url:w.url});
+    });
+  });
+  // EDC17C46 i EDC17C46+ to ten sam typ
+  const kand=Object.values(glosy).sort((a,b)=>b.pkt-a.pkt||b.zrodla.length-a.zrodla.length);
+  const suma=kand.reduce((a,k)=>a+k.pkt,0);
+  kand.forEach(k=>k.udzial=suma?k.pkt/suma:0);
+  return {kandydaci:kand,trafne,wszystkie:(wyniki||[]).length};
+}
+const ecuSiec={};                       // wyniki z tej sesji, żeby nie zużywać limitu
+async function ecuSzukajWSieci(n,wymus){
+  const box=$('ecuSiecWynik');
+  if(!box)return;
+  if(ecuSiec[n]&&!wymus)return ecuPokazSiec(n,ecuSiec[n]);
+  box.innerHTML='<div class="ecuSzukam"><span class="krecik"></span>Szukam numeru w internecie...</div>';
+  let wynik;
+  try{
+    if(!sb||!sb.functions)throw new Error('brak połączenia z chmurą');
+    const {data,error}=await sb.functions.invoke('ecu-szukaj',{body:{numer:n}});
+    if(error){
+      let opis=error.message||String(error);
+      try{const j=await error.context.json();if(j&&j.blad)opis=j.blad}catch(e){}
+      if(/not found|404|failed to send/i.test(opis))opis='NIEUSTAWIONE';
+      throw new Error(opis);
+    }
+    if(data&&data.blad)throw new Error(data.blad);
+    wynik=ecuOcen(n,data&&data.wyniki);
+  }catch(e){
+    if(ecuNr($('ecuSzukaj').value)!==n)return;
+    const nieust=e.message==='NIEUSTAWIONE';
+    box.innerHTML='<div class="ecuSiecBlad">'+(nieust
+      ?'Automatyczne szukanie w internecie nie jest jeszcze włączone (brak funkcji „ecu-szukaj” w Supabase).'
+      :'Nie udało się przeszukać internetu: '+esc(e.message))+' Możesz użyć przycisków poniżej.</div>';
+    return;
+  }
+  ecuSiec[n]=wynik;
+  if(ecuNr($('ecuSzukaj').value)!==n)return;          // w międzyczasie wpisano inny numer
+  ecuPokazSiec(n,wynik);
+}
+function ecuPokazSiec(n,w){
+  const box=$('ecuSiecWynik');if(!box)return;
+  const k=w.kandydaci;
+  if(!k.length){
+    box.innerHTML='<div class="ecuSiecBlad">W internecie nie znalazłem typu sterownika dla tego numeru'
+      +(w.trafne?' ('+w.trafne+' '+odm(w.trafne,'strona wspomina','strony wspominają','stron wspomina')+' numer, ale bez typu).':'.')+'</div>';
+    return;
+  }
+  const naj=k[0], pewny=naj.zrodla.length>=2&&naj.udzial>=0.6;
+  const linki=z=>'<ul class="ecuZrodla">'+z.slice(0,4).map(x=>'<li><a target="_blank" rel="noopener" href="'+esc(x.url)+'">'+esc(x.tytul||x.url)+'</a></li>').join('')+'</ul>';
+  box.innerHTML='<div class="ecuSiecTrafienie">'
+    +'<div class="hint" style="margin:0">Z internetu, '+(pewny?'prawdopodobnie':'niepewne')+':</div>'
+    +'<div class="ecuTyp">'+esc(naj.typ)+'</div>'
+    +'<div class="ecuPewnosc"><span class="pasek"><i style="width:'+Math.round(naj.udzial*100)+'%"></i></span>'
+    +naj.zrodla.length+' z '+w.trafne+' '+odm(w.trafne,'strony wskazuje','stron wskazuje','stron wskazuje').replace(/^strony wskazuje$/,'strony wskazuje')+' ten typ. Nie ma 100% pewności – sprawdź źródła.</div>'
+    +linki(naj.zrodla)
+    +'<div class="akcje"><button class="btn zolty small" onclick="ecuZapiszZSieci(\''+n+'\',\''+esc(naj.typ)+'\')">Zapisz '+esc(naj.typ)+' do bazy</button></div>'
+    +(k.length>1?'<div class="ecuInne"><div class="hint">Inne typy znalezione przy tym numerze:</div>'
+      +k.slice(1,4).map(x=>'<div class="ecuInnyTyp"><b>'+esc(x.typ)+'</b><span class="hint">'+x.zrodla.length+' '+odm(x.zrodla.length,'strona','strony','stron')+'</span>'
+        +'<button class="link" onclick="ecuZapiszZSieci(\''+n+'\',\''+esc(x.typ)+'\')">Zapisz ten</button></div>').join('')+'</div>':'')
+    +'</div>';
+}
+function ecuZapiszZSieci(n,typ){
+  const w=ecuSiec[n], k=w&&w.kandydaci.find(x=>x.typ===typ);
+  const wl=ecuWlasne();
+  let e=wl.find(x=>ecuNr(x.nr)===n);
+  if(!e){e={id:uid()};wl.push(e)}
+  Object.assign(e,{nr:n,typ,data:today(),zrodlo:'internet',
+    uwagi:k?('Z internetu: '+k.zrodla.length+' z '+w.trafne+' stron ('+k.zrodla.slice(0,2).map(z=>{try{return new URL(z.url).hostname.replace(/^www\./,'')}catch(x){return ''}}).filter(Boolean).join(', ')+')'):'Z internetu'});
+  save();renderEcu();
+  pokazZapis('Zapisano',ecuLadnie(n)+' = '+typ,true,'⟳ ');
+}
+function ecuPotwierdz(id){
+  const e=ecuWlasne().find(x=>x.id===id);if(!e)return;
+  delete e.zrodlo;e.uwagi=(e.uwagi||'').replace(/^Z internetu[^)]*\)?\s*/,'').trim();
+  save();renderEcu();
+}
+/* darmowa ścieżka bez funkcji: wklejony tekst ze strony wyników */
+function ecuZWklejonego(n){
+  const t=$('ecuWklejWynik').value, typy=ecuTypyZTekstu(t);
+  const out=$('ecuWklejTypy');
+  if(!t.trim()){out.innerHTML='';return}
+  out.innerHTML=typy.length?'<div class="hint">Znalezione typy – kliknij właściwy:</div>'+typy.slice(0,8).map(x=>'<button class="btn sec small" onclick="ecuSiec[\''+n+'\']=null;ecuZapiszZSieci(\''+n+'\',\''+esc(x)+'\')">'+esc(x)+'</button>').join(' ')
+    :'<div class="hint">W tym tekście nie ma nazwy typu sterownika (EDC…, MED…, ME7…, MD1…, MG1…).</div>';
+}
+
+function renderEcu(){
+  const wl=ecuWlasne().slice().sort((a,b)=>String(b.data||'').localeCompare(String(a.data||''))||ecuNr(a.nr).localeCompare(ecuNr(b.nr)));
+  $('ecuLicznik').textContent=wl.length+' '+odm(wl.length,'własny wpis','własne wpisy','własnych wpisów')+', '+ECU_WBUDOWANE.length+' wbudowanych';
+  $('ecuLista').innerHTML=wl.length?wl.map(e=>ecuKarta(e,false)).join('')
+    :'<div class="hint">Dopiero zaczynasz. Każdy sterownik, który sprawdzisz i dodasz, zostaje tu na stałe – baza rośnie z każdym autem.</div>';
+  if($('ecuSzukaj').value)ecuSzukaj();
+}
+function ecuFormularz(nr){
+  nr=ecuNr(nr||'');
+  const e=ecuWlasne().find(x=>ecuNr(x.nr)===nr)||ECU_WBUDOWANE.find(x=>x.nr===nr)||{nr};
+  pokazOkno('<h3>'+(e.id?'Edytuj sterownik':'Dodaj sterownik')+'</h3>'
+    +'<div class="grid2"><div><label for="ecF_nr">Numer Bosch</label><input id="ecF_nr" class="mono" inputmode="numeric" value="'+esc(ecuLadnie(ecuNr(e.nr)))+'" placeholder="0 281 016 926"></div>'
+    +'<div><label for="ecF_typ">Typ sterownika</label><input id="ecF_typ" value="'+esc(e.typ||'')+'" placeholder="np. EDC17CP02" autocapitalize="characters"></div>'
+    +'<div><label for="ecF_marka">Marka</label><input id="ecF_marka" value="'+esc(e.marka||'')+'" placeholder="np. BMW"></div>'
+    +'<div><label for="ecF_oem">Numer producenta auta</label><input id="ecF_oem" class="mono" value="'+esc(e.oem||'')+'" placeholder="np. 03L906022KD"></div></div>'
+    +'<label for="ecF_auto">Auto / silnik</label><input id="ecF_auto" value="'+esc(e.auto||'')+'" placeholder="np. BMW 320d E90 N47 177 KM">'
+    +'<label for="ecF_uwagi">Uwagi</label><input id="ecF_uwagi" value="'+esc(e.uwagi||'')+'" placeholder="np. procesor, metoda odczytu">'
+    +'<div class="akcje"><button class="btn zolty" onclick="ecuZapisz(\''+esc(e.id||'')+'\')">Zapisz</button><button class="btn sec" onclick="zamknijOkno()">Anuluj</button></div>');
+  setTimeout(()=>{const p=$(nr?'ecF_typ':'ecF_nr'),akt=document.activeElement;if(p&&!naTelefonie()&&!(akt&&akt.closest&&akt.closest('#noteModal')&&akt.tagName==='INPUT'&&akt!==$('ecF_nr')))p.focus()},50);
+}
+function ecuZapisz(id){
+  const nr=ecuNr($('ecF_nr').value), typ=$('ecF_typ').value.trim().toUpperCase().replace(/\s+/g,'');
+  if(!/^\d{10}$/.test(nr)&&!/^[0-9A-Z]{8,12}$/.test(nr))return alert('Numer Bosch ma zwykle 10 cyfr, np. 0281016926.');
+  if(!typ)return alert('Wpisz typ sterownika, np. EDC17CP02.');
+  const wl=ecuWlasne();
+  let e=wl.find(x=>x.id===id)||wl.find(x=>ecuNr(x.nr)===nr);
+  if(!e){e={id:uid()};wl.push(e)}
+  delete e.zrodlo;
+  Object.assign(e,{nr,typ,marka:$('ecF_marka').value.trim(),oem:ecuNr($('ecF_oem').value),auto:$('ecF_auto').value.trim(),uwagi:$('ecF_uwagi').value.trim(),data:today()});
+  save();zamknijOkno();
+  $('ecuSzukaj').value=nr;renderEcu();
+  pokazZapis('Zapisano',ecuLadnie(nr)+' = '+typ,true,'⟳ ');
+}
+function ecuUsun(id){
+  const e=ecuWlasne().find(x=>x.id===id);if(!e)return;
+  if(!confirm('Usunąć '+ecuLadnie(ecuNr(e.nr))+' ('+e.typ+') z bazy?'))return;
+  db.sterowniki=ecuWlasne().filter(x=>x.id!==id);save();renderEcu();
+}
+function ecuImportTekst(txt){
+  let n=0,pom=0;
+  String(txt||'').split(/\r?\n/).forEach(l=>{
+    const k=l.split(/[;\t]|,(?=\s*\S)/).map(x=>x.trim().replace(/^"|"$/g,''));
+    const nr=ecuNr(k[0]);
+    if(!/^\d{10}$/.test(nr)||!k[1]){if(l.trim())pom++;return}
+    const wl=ecuWlasne();let e=wl.find(x=>ecuNr(x.nr)===nr);
+    if(!e){e={id:uid()};wl.push(e)}
+    Object.assign(e,{nr,typ:k[1].toUpperCase().replace(/\s+/g,''),marka:k[2]||e.marka||'',oem:ecuNr(k[3]||e.oem||''),auto:k[4]||e.auto||'',data:e.data||today()});
+    n++;
+  });
+  if(n){save();renderEcu();$('ecuWklej').value=''}
+  alert('Dodano lub zaktualizowano '+n+' '+odm(n,'sterownik','sterowniki','sterowników')+'.'+(pom?'\nPominięto '+pom+' '+odm(pom,'linię','linie','linii')+' bez numeru Bosch (10 cyfr) albo typu.':''));
+}
+async function ecuImportPlik(f){ if(f)ecuImportTekst(await f.text()) }
+function ecuEksport(){
+  const wl=ecuWlasne();
+  if(!wl.length)return alert('Twoja baza jest jeszcze pusta.');
+  const csv='numer;typ;marka;numer producenta;auto;uwagi\n'+wl.map(e=>[e.nr,e.typ,e.marka,e.oem,e.auto,e.uwagi].map(x=>String(x||'').replace(/;/g,',')).join(';')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download='sterowniki.csv';a.click();
 }
 
 /* tablica rejestracyjna – tak rozpoznajemy auta w całym programie */
@@ -2903,27 +3279,32 @@ function clearEstimate(){
   laborRow();partRow();estCarChanged();calcEst();
 }
 function openImportFromQuote(){
-  const cars=db.cars;
-  const list=db.quotes.filter(q=>q.carId&&q.items&&q.items.length);
+  const list=db.quotes.filter(q=>q.items&&q.items.length);
   if(!list.length)return alert('Nie masz jeszcze zapisanych wycen. Dodaj je w zakładce Wyceny.');
-  const sel=$('importQuoteSel');
-  sel.innerHTML=list.slice().reverse().map(q=>{
+  const sel=$('importQuoteSel'), auto=$('e_car').value;
+  // najpierw wyceny tego samego auta, potem najnowsze
+  const kol=list.slice().reverse().sort((a,b)=>(b.carId===auto&&auto?1:0)-(a.carId===auto&&auto?1:0));
+  sel.innerHTML='<option value="">— wybierz wycenę —</option>'+kol.map(q=>{
     const v=carOf(q.carId);
     return `<option value="${q.id}">${esc(q.name||'bez nazwy')} — ${esc(carLabel(v))} (${q.items.length} poz., ${money(quoteTotal(q))})</option>`;
   }).join('');
+  sel.value='';
+  wybierak('importQuoteSel','wycena',{szukaj:'Nazwa wyceny, auto, rejestracja, klient, część...',placeholder:'Wybierz wycenę',pusty:'— wybierz wycenę —'});
   $('importQuoteBox').style.display='block';
+  if(sel._wybOtworz)setTimeout(sel._wybOtworz,30);
 }
 function doImportFromQuote(){
   const q=db.quotes.find(x=>x.id===$('importQuoteSel').value);
-  if(!q)return;
-  // dopisz pozycje wyceny do tabeli części
+  if(!q)return alert('Najpierw wybierz wycenę z listy.');
+  // puste wiersze części usuwamy, pozycje wyceny dopisujemy
+  [...$('partRows').children].forEach(tr=>{if(!tr.querySelector('.p_name').value&&!tr.querySelector('.p_prod').value&&!+tr.querySelector('.p_p').value)tr.remove()});
   q.items.forEach(i=>partRow({name:i.name,prod:i.prod,qty:i.qty,price:i.client}));
   if(!$('e_car').value&&q.carId){$('e_car').value=q.carId;estCarChanged()}
   const note='Wycena: '+(q.name||'')+((q.notes)?'\n'+q.notes:'');
   $('e_notes').value=$('e_notes').value?($('e_notes').value+'\n'+note):note;
   $('importQuoteBox').style.display='none';
   calcEst();
-  alert('Dodano '+q.items.length+' pozycji z wyceny „'+(q.name||'')+'".');
+  pokazZapis('Dodano z wyceny',q.items.length+' '+odm(q.items.length,'pozycję','pozycje','pozycji')+' z „'+(q.name||'')+'”',true,'⟳ ');
 }
 /* ---- kopiowanie i wklejanie pozycji przez schowek systemowy ---- */
 let schowekPozycji=null;      // zapas w pamięci programu, gdy schowek systemowy jest niedostępny
@@ -4029,24 +4410,57 @@ const KOSZYK_KOLUMNY=[
   ['netto',/^zakup netto$/i],
   ['brutto',/^zakup brutto$/i],
   ['snetto',/^suma\s*\(netto\)$/i],
-  ['sbrutto',/^suma\s*\(brutto\)$/i]
+  ['sbrutto',/^suma\s*\(brutto\)$/i],
+  // drugi katalog („Szczegóły zamówienia”: Indeks, Nazwa, Kwota brutto…)
+  ['indeks',/^indeks$/i],
+  ['nazwa',/^nazwa$/i],
+  ['gtu',/^gtu$/i],
+  ['knetto',/^kwota netto$/i],
+  ['kbrutto',/^kwota brutto$/i],
+  ['cnetto',/^cena netto$/i],
+  ['cbrutto',/^cena brutto$/i],
+  ['waluta',/^waluta$/i],
+  ['hub',/^hub$/i],['cd',/^cd$/i],['pl',/^pl$/i],
+  ['status',/^status$/i]
 ];
+/* PDF-y często dzielą napis na kawałki (np. „ZEST” „A” „W ROZRZĄDU”).
+   Kawałki stykające się w jednej linii sklejamy z powrotem w jeden napis. */
+function sklejKawalki(el){
+  const s=el.slice().sort((a,b)=>a.y-b.y||a.x-b.x), out=[];
+  s.forEach(e=>{
+    const p=out[out.length-1];
+    if(p&&Math.abs(p.y-e.y)<1&&e.x>=p.x&&e.x-(p.x+(p.w||0))<=1.6){
+      const luka=e.x-(p.x+(p.w||0));
+      p.t+=(luka>0.8&&!/\s$/.test(p.t)&&!/^\s/.test(e.t)?' ':'')+e.t;p.w=Math.max(p.w||0,e.x+(e.w||0)-p.x);
+    }else out.push({...e});
+  });
+  return out;
+}
 const kwotaPL=t=>{const m=/-?\d[\d\s .]*(,\d+)?/.exec(String(t||''));if(!m)return 0;return parseFloat(m[0].replace(/[\s ]/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'))||0};
 
 function pozycjeZKoszyka(strony){
   const wynik=[], problemy=[];let razemPdf=null;
   strony.forEach((el,nrStr)=>{
+    el=sklejKawalki(el);
     const sr=e=>e.x+(e.w||0)/2;
-    // 1) nagłówki kolumn
+    // 1) nagłówki kolumn (w jednej linii z „Ilość”)
     const nag={};
-    el.forEach(e=>{const t=e.t.replace(/\s+/g,' ').trim();KOSZYK_KOLUMNY.forEach(([k,re])=>{if(re.test(t)&&!nag[k])nag[k]=e})});
-    if(!nag.ilosc||!nag.brutto||!(nag.opis||nag.grupa))return;
+    const hIl=el.find(e=>/^ilo[śs][ćc]$/i.test(e.t.trim()));
+    if(!hIl)return;
+    el.forEach(e=>{if(Math.abs(e.y-hIl.y)>8)return;const t=e.t.replace(/\s+/g,' ').trim();KOSZYK_KOLUMNY.forEach(([k,re])=>{if(re.test(t)&&!nag[k])nag[k]=e})});
+    if(!nag.ilosc||!(nag.brutto||nag.kbrutto||nag.cbrutto)||!(nag.opis||nag.grupa||nag.nazwa))return;
     const kolumny=Object.keys(nag).map(k=>({k,x:sr(nag[k])}));
     const yNag=Math.max(...Object.values(nag).map(e=>e.y));
     // 2) koniec tabeli: „Razem:”, „Strona …”
     let yKon=Infinity;
-    el.forEach(e=>{if(e.y>yNag&&/^(razem|strona\s+\d)/i.test(e.t.trim()))yKon=Math.min(yKon,e.y-1);
-      if(/^razem\s*:/i.test(e.t.trim()))razemPdf=kwotaPL(e.t)});
+    el.forEach(e=>{const t=e.t.trim();
+      if(e.y>yNag&&/^(razem|strona\s+\d|liczba pozycji)/i.test(t))yKon=Math.min(yKon,e.y-1);
+      if(/^razem\s*:/i.test(t))razemPdf=kwotaPL(t);
+      // podsumowanie „Cena brutto: 2478,83” – kwota stoi obok w tej samej linii
+      if(e.y>yNag&&/^(cena|kwota) brutto\s*:/i.test(t)){
+        const w=kwotaPL(t.replace(/^[^:]*:/,''))||kwotaPL((el.filter(x=>Math.abs(x.y-e.y)<2&&x.x>e.x).sort((a,b)=>a.x-b.x)[0]||{}).t);
+        if(w)razemPdf=w;
+      }});
     const wTabeli=el.filter(e=>e.y>yNag+2&&e.y<yKon);
     const kolumnaDla=e=>{let best=null,d=Infinity;kolumny.forEach(c=>{const dd=Math.abs(sr(e)-c.x);if(dd<d){d=dd;best=c.k}});return best};
     // 3) początki wierszy: liczba w kolumnie „Ilość”
@@ -4064,13 +4478,17 @@ function pozycjeZKoszyka(strony){
       const idx=pk.indexOf(' / ');
       if(idx>=0)prod=pk.slice(0,idx);else if(pk.indexOf('/')>=0)prod=pk.slice(0,pk.indexOf('/'));
       prod=prod.trim();
-      const opis=txt('opis'), grupa=txt('grupa');
+      const opis=txt('opis'), grupa=txt('grupa'), nazwa=txt('nazwa');
+      const qty=kwotaPL(txt('ilosc'))||1;
+      // zakup brutto za sztukę: „Zakup brutto”, a w drugim katalogu „Kwota brutto” / ilość (albo „Cena brutto”)
+      let zakup=kwotaPL(txt('brutto'));
+      if(!nag.brutto){const kw=kwotaPL(txt('kbrutto'));zakup=kw?Math.round(kw/qty*100)/100:kwotaPL(txt('cbrutto'))}
       const poz={
-        qty:kwotaPL(txt('ilosc'))||1,
-        kod:txt('kod'),
+        qty,
+        kod:txt('kod')||txt('indeks'),
         prod,
-        name:opis||grupa,
-        purchase:kwotaPL(txt('brutto')),
+        name:opis||grupa||nazwa,
+        purchase:zakup,
         zrodlo:{strona:nrStr+1,opis,grupa}
       };
       if(!poz.purchase)problemy.push('Strona '+(nrStr+1)+': brak ceny zakupu brutto dla „'+(poz.name||poz.kod)+'”');
@@ -4096,7 +4514,7 @@ async function wczytajKoszykPdf(plik){
     return alert('Nie udało się odczytać pliku: '+(e&&e.message||e)+'\n\nMożesz użyć wklejania tekstu (poniżej przycisku).');
   }
   const poz=wynik.pozycje;
-  if(!poz.length){st.textContent='';return alert('Nie znalazłem w tym PDF-ie tabeli z koszyka (kolumny „Ilość”, „Kod produktu”, „Zakup brutto”…).')}
+  if(!poz.length){st.textContent='';return alert('Nie znalazłem w tym PDF-ie tabeli z pozycjami.\n\nObsługiwane są: koszyk z katalogu (kolumny „Ilość”, „Kod produktu”, „Zakup brutto”) oraz „Szczegóły zamówienia” (kolumny „Indeks”, „Nazwa”, „Ilość”, „Kwota brutto”).')}
   const sa=[...$('qRows').children].some(tr=>(tr.querySelector('.q_name')||{}).value);
   if(sa&&!confirm('Wycena ma już pozycje.\n\nOK – zastąp je pozycjami z koszyka\nAnuluj – dopisz pozycje z koszyka na końcu'))
     ;else $('qRows').innerHTML='';
