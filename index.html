@@ -2094,8 +2094,14 @@ function dataUrlDoBloba(dataUrl){
 function blobDoDataUrl(blob){
   return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(blob)});
 }
+/* każde konto trzyma pliki we własnym folderze: <id konta>/raporty/... */
+async function idKonta(){
+  try{const {data}=await sb.auth.getSession();return data&&data.session&&data.session.user&&data.session.user.id||null}catch(e){return null}
+}
 async function wyslijObraz(dataUrl,sciezka){
   const blob=dataUrlDoBloba(dataUrl);
+  const konto=await idKonta();
+  if(konto&&String(sciezka).indexOf(konto+'/')!==0)sciezka=konto+'/'+sciezka;
   const {error}=await sb.storage.from(BUCKET).upload(sciezka,blob,{contentType:blob.type,upsert:true});
   if(error)throw error;
   return sciezka;
@@ -2267,6 +2273,8 @@ async function logout(){
   }
   unlocked=false;
   try{await sb.auth.signOut()}catch(e){}
+  // przeładowanie czyści z pamięci wszystko, co dotyczyło tego konta (formularze, zdjęcia, podglądy)
+  try{location.reload();return}catch(e){}
   db=emptyDb();synchro={};
   refreshAll();
   setDbBar('','Wylogowano','');
@@ -2980,7 +2988,7 @@ function ecuEksport(){
    ============================================================ */
 const P_USLUGI=['Stage 1','Stage 2','Stage 3','Kopia oryginalnego oprogramowania','Powrót do oryginału',
   'DPF / FAP','EGR','AdBlue / SCR','Katalizator / lambda','Klapy wirowe (swirl)','Start-Stop','Limiter prędkości (Vmax)',
-  'Pops & Bangs','Immobilizer','Pomiar na hamowni przed','Pomiar na hamowni po'];
+  'Pops & Bangs','Immobilizer','Pomiar mocy przed (hamownia drogowa)','Pomiar mocy po (hamownia drogowa)'];
 const P_KONTROLKI=['Check Engine','Świece żarowe','ABS / ESP','Poduszki (Airbag)','DPF / FAP','Ciśnienie oleju',
   'Ładowanie / akumulator','Temperatura','Hamulce','EPC','AdBlue','Serwis'];
 const P_WYPOS=['Dowód rejestracyjny','Karta pojazdu','Koło zapasowe / zestaw naprawczy','Podnośnik i klucz','Trójkąt',
@@ -2997,8 +3005,8 @@ Szacunkowy koszt ma charakter orientacyjny i może ulec zmianie po diagnozie lub
 Warsztat nie odpowiada za usterki ujawnione podczas naprawy lub jazdy próbnej, wynikające z wcześniejszego zużycia lub stanu technicznego pojazdu i niezwiązane z wykonywanymi pracami, ani za rzeczy pozostawione w pojeździe, a niewymienione w protokole.
 Wymienione części zostaną zwrócone klientowi, jeśli zaznaczono to w protokole; w przeciwnym razie warsztat przekaże je do utylizacji.`,
 tuning:`Klient zleca modyfikację oprogramowania sterownika pojazdu w zakresie opisanym w protokole i oświadcza, że jest właścicielem pojazdu lub działa za zgodą właściciela.
-Klient przyjmuje do wiadomości, że zwiększenie mocy i momentu obrotowego, zmiany w oprogramowaniu oraz pomiary na hamowni podwoziowej zwiększają obciążenie podzespołów (m.in. silnika, turbosprężarki, sprzęgła, skrzyni biegów, półosi, układu wydechowego) i wiążą się z ryzykiem ujawnienia lub powstania usterek, szczególnie przy podzespołach zużytych lub wcześniej uszkodzonych.
-Warsztat nie ponosi odpowiedzialności za uszkodzenia mechaniczne powstałe podczas pomiarów mocy, jazd testowych i eksploatacji po modyfikacji, wynikające ze stanu technicznego pojazdu, zużycia lub ukrytych wad podzespołów albo sposobu użytkowania pojazdu, chyba że szkoda powstała z winy umyślnej lub wskutek rażącego niedbalstwa warsztatu.
+Klient wyraża zgodę na jazdy pomiarowe i testowe pojazdem, w tym pomiary mocy wykonywane na drodze przy użyciu hamowni drogowej (przyspieszenia przy pełnym obciążeniu silnika). Klient przyjmuje do wiadomości, że zwiększenie mocy i momentu obrotowego, zmiany w oprogramowaniu oraz pomiary mocy zwiększają obciążenie podzespołów (m.in. silnika, turbosprężarki, sprzęgła, skrzyni biegów, półosi, układu wydechowego) i wiążą się z ryzykiem ujawnienia lub powstania usterek, szczególnie przy podzespołach zużytych lub wcześniej uszkodzonych.
+Warsztat nie ponosi odpowiedzialności za uszkodzenia mechaniczne powstałe podczas drogowych pomiarów mocy, jazd testowych i eksploatacji po modyfikacji, wynikające ze stanu technicznego pojazdu, zużycia lub ukrytych wad podzespołów albo sposobu użytkowania pojazdu, chyba że szkoda powstała z winy umyślnej lub wskutek rażącego niedbalstwa warsztatu.
 Klient jest świadomy, że modyfikacje – w szczególności wyłączenie lub usunięcie filtra cząstek stałych (DPF/FAP), zaworu EGR, układu AdBlue/SCR, katalizatora lub sond lambda – mogą być niezgodne z przepisami, homologacją i warunkami technicznymi pojazdu, mogą skutkować negatywnym wynikiem badania technicznego, niedopuszczeniem pojazdu do ruchu po drogach publicznych, utratą gwarancji producenta oraz konsekwencjami wobec ubezpieczyciela. Odpowiedzialność za sposób użytkowania pojazdu po modyfikacji ponosi klient.
 Klient potwierdza stan pojazdu, zapalone kontrolki i kody błędów odczytane przed rozpoczęciem prac, opisane w protokole. Warsztat zachowuje kopię oryginalnego oprogramowania i na życzenie klienta może je przywrócić.`,
 rodo:`Administratorem danych osobowych jest {firma}{adres}{nip}. Dane są przetwarzane w celu przyjęcia i realizacji zlecenia oraz rozliczeń (art. 6 ust. 1 lit. b i c RODO) przez okres wymagany przepisami. Klientowi przysługuje prawo dostępu do danych, ich sprostowania, usunięcia lub ograniczenia przetwarzania oraz wniesienia skargi do Prezesa UODO. Podanie danych jest niezbędne do realizacji zlecenia.`
