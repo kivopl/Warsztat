@@ -270,6 +270,11 @@ details.wiecejAkcji.bezLinii{margin-top:0;border-top:none;padding-top:0}
 .poleSkan .btn{flex:0 0 auto}
 #p_info + .grid2{margin-top:14px}
 #protokoly .edytorGlowna .grid2{row-gap:12px}
+
+.vinPasek{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
+.vinGrubosc{display:inline-flex;align-items:center;gap:6px;margin:0;font-size:12px;color:var(--szary)}
+.vinGrubosc input{width:110px}
+.vinPodglad canvas{cursor:crosshair}
 .vinPodglad{margin:10px 0;border-radius:var(--r-s);overflow:hidden;background:#000;touch-action:none}
 .vinPodglad canvas{display:block;width:100%;height:auto;max-height:55vh;object-fit:contain;cursor:crosshair}
 .vinWynik{margin-top:6px}
@@ -434,6 +439,7 @@ details.wiecejAkcji.bezLinii{margin-top:0;border-top:none;padding-top:0}
 
 .pompaWyk{display:block;width:100%;touch-action:none;cursor:ns-resize}
 .pompaTab2{margin-top:12px}
+.pompaH4{margin:18px 0 2px;font-size:14px}
 .pompaTab2 th{text-align:left;white-space:nowrap;padding-right:10px}
 .pompaTab2 th small{color:var(--szary);font-weight:400}
 .pompaTab2 td{padding:2px}
@@ -3949,7 +3955,10 @@ function vinZPliku(f,cel){
 }
 function vinOkno(){
   pokazOkno('<div class="okno"><div class="oknoHead"><div class="nTyt">Skaner VIN</div><button class="nX" onclick="vinZamknij()" aria-label="Zamknij">✕</button></div>'
-    +'<div class="hint" style="margin-top:0">Przeciągnij palcem lub myszką prostokąt wokół numeru VIN – odczyt będzie dokładniejszy. Możesz też od razu kliknąć „Odczytaj”.</div>'
+    +'<div class="hint" style="margin-top:0">Zamaluj palcem (lub myszką) sam numer VIN – program odczyta tylko zamalowane miejsce i sam wyprostuje tekst, nawet jak zdjęcie jest krzywe.</div>'
+    +'<div class="vinPasek"><button class="btn sec small" id="vinTrybBtn" onclick="vinPrzelaczTryb()">Tryb: pędzel</button>'
+    +'<label class="vinGrubosc">Grubość<input id="vinGrubosc" type="range" min="10" max="90" value="38" oninput="vinSkan.pedzel=+this.value"></label>'
+    +'<button class="btn sec small" onclick="vinWyczysc()">Wyczyść</button></div>'
     +'<div class="vinPodglad"><canvas id="vinCanvas"></canvas></div>'
     +'<div id="vinWynik"></div>'
     +'<div class="akcje"><button class="btn zolty" id="vinCzytaj" onclick="vinOdczytaj()">Odczytaj VIN</button>'
@@ -3957,12 +3966,25 @@ function vinOkno(){
   const cv=$('vinCanvas'), img=vinSkan.img;
   const maks=1400, sk=Math.min(1,maks/Math.max(img.naturalWidth,img.naturalHeight));
   cv.width=Math.round(img.naturalWidth*sk);cv.height=Math.round(img.naturalHeight*sk);vinSkan.sk=sk;
+  // maska pędzla w rozdzielczości podglądu
+  const mk=document.createElement('canvas');mk.width=cv.width;mk.height=cv.height;
+  vinSkan.maska=mk;vinSkan.pedzel=vinSkan.pedzel||38;vinSkan.tryb='pedzel';vinSkan.zazn=null;
   vinRysuj();
-  let start=null;
+  let rysuje=false,ost=null,start=null;
   const punkt=e=>{const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height}};
-  cv.onpointerdown=e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);start=punkt(e);vinSkan.zazn=null};
-  cv.onpointermove=e=>{if(!start)return;const p=punkt(e);vinSkan.zazn={x:Math.min(start.x,p.x),y:Math.min(start.y,p.y),w:Math.abs(p.x-start.x),h:Math.abs(p.y-start.y)};vinRysuj()};
-  cv.onpointerup=()=>{start=null;if(vinSkan.zazn&&(vinSkan.zazn.w<12||vinSkan.zazn.h<8))vinSkan.zazn=null;vinRysuj()};
+  cv.onpointerdown=e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);
+    if(vinSkan.tryb==='ramka'){start=punkt(e);vinSkan.zazn=null;return}
+    rysuje=true;ost=punkt(e);vinMaluj(ost,ost);};
+  cv.onpointermove=e=>{if(vinSkan.tryb==='ramka'){if(!start)return;const p=punkt(e);vinSkan.zazn={x:Math.min(start.x,p.x),y:Math.min(start.y,p.y),w:Math.abs(p.x-start.x),h:Math.abs(p.y-start.y)};vinRysuj();return}
+    if(!rysuje)return;const p=punkt(e);vinMaluj(ost,p);ost=p;};
+  cv.onpointerup=()=>{rysuje=false;ost=null;if(vinSkan.tryb==='ramka'){start=null;if(vinSkan.zazn&&(vinSkan.zazn.w<12||vinSkan.zazn.h<8))vinSkan.zazn=null;vinRysuj()}};
+}
+function vinPrzelaczTryb(){vinSkan.tryb=vinSkan.tryb==='ramka'?'pedzel':'ramka';vinSkan.zazn=null;vinWyczysc();
+  $('vinTrybBtn').textContent='Tryb: '+(vinSkan.tryb==='ramka'?'ramka':'pędzel');$('vinGrubosc').parentElement.style.visibility=vinSkan.tryb==='ramka'?'hidden':'visible';}
+function vinWyczysc(){if(vinSkan&&vinSkan.maska)vinSkan.maska.getContext('2d').clearRect(0,0,vinSkan.maska.width,vinSkan.maska.height);if(vinSkan)vinSkan.zazn=null;vinRysuj()}
+function vinMaluj(a,b){
+  const m=vinSkan.maska.getContext('2d');m.strokeStyle='#fff';m.lineWidth=vinSkan.pedzel;m.lineCap='round';m.lineJoin='round';
+  m.beginPath();m.moveTo(a.x,a.y);m.lineTo(b.x,b.y);m.stroke();vinRysuj();
 }
 function vinZamknij(){ if(vinSkan&&vinSkan.url)URL.revokeObjectURL(vinSkan.url); vinSkan=null; zamknijOkno() }
 function vinRysuj(){
@@ -3971,21 +3993,90 @@ function vinRysuj(){
   const z=vinSkan.zazn;
   if(z){c.fillStyle='rgba(0,0,0,.45)';c.fillRect(0,0,cv.width,z.y);c.fillRect(0,z.y+z.h,cv.width,cv.height);c.fillRect(0,z.y,z.x,z.h);c.fillRect(z.x+z.w,z.y,cv.width,z.h);
     c.strokeStyle='#F4B400';c.lineWidth=Math.max(2,cv.width/300);c.strokeRect(z.x,z.y,z.w,z.h)}
+  if(vinSkan.maska){c.save();c.globalAlpha=0.45;c.globalCompositeOperation='source-over';
+    // pokaż maskę jako żółty narzut
+    const tmp=document.createElement('canvas');tmp.width=cv.width;tmp.height=cv.height;const tc=tmp.getContext('2d');
+    tc.drawImage(vinSkan.maska,0,0);tc.globalCompositeOperation='source-in';tc.fillStyle='#F4B400';tc.fillRect(0,0,cv.width,cv.height);
+    c.drawImage(tmp,0,0);c.restore();}
 }
-/* wycinek zdjęcia → szarość + rozciągnięcie kontrastu; tekst ma mieć ~40 px wysokości */
-function vinObrazDoOcr(){
-  const img=vinSkan.img, sk=vinSkan.sk, z=vinSkan.zazn;
+/* zamalowany obszar → prostokąt obejmujący + kąt pochylenia (PCA po zamalowanych pikselach) */
+function vinMaskaInfo(){
+  const mk=vinSkan.maska;if(!mk)return null;
+  const d=mk.getContext('2d').getImageData(0,0,mk.width,mk.height).data;
+  let n=0,sx=0,sy=0,x0=1e9,y0=1e9,x1=-1,y1=-1;
+  for(let y=0;y<mk.height;y++)for(let x=0;x<mk.width;x++){if(d[(y*mk.width+x)*4+3]>10){n++;sx+=x;sy+=y;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
+  if(n<80)return null;
+  const mx_=sx/n,my_=sy/n;let cxx=0,cyy=0,cxy=0;
+  for(let y=0;y<mk.height;y++)for(let x=0;x<mk.width;x++){if(d[(y*mk.width+x)*4+3]>10){const dx=x-mx_,dy=y-my_;cxx+=dx*dx;cyy+=dy*dy;cxy+=dx*dy}}
+  let kat=0.5*Math.atan2(2*cxy,cxx-cyy);           // kąt głównej osi (kierunek tekstu)
+  if(kat>Math.PI/2)kat-=Math.PI;if(kat<-Math.PI/2)kat+=Math.PI;
+  if(Math.abs(kat)>35*Math.PI/180)kat=0;           // zbyt duży kąt = pewnie plama, nie prostujemy
+  return {x0,y0,x1,y1,kat,sk:vinSkan.sk};
+}
+/* wycinek do OCR: z maski (prostowanie + odcięcie reszty) albo z ramki albo z całości */
+function vinWycinek(){
+  const img=vinSkan.img, sk=vinSkan.sk;
+  const mi=vinSkan.tryb==='pedzel'?vinMaskaInfo():null;
+  if(mi){
+    // obszar w pikselach oryginału + margines
+    const marg=Math.round(vinSkan.pedzel*0.6);
+    const bx=(mi.x0-marg)/sk, by=(mi.y0-marg)/sk, bw=(mi.x1-mi.x0+2*marg)/sk, bh=(mi.y1-mi.y0+2*marg)/sk;
+    const cel=2600, skala=Math.min(6,Math.max(1,cel/Math.max(bw,1)));
+    const W=Math.round(bw*skala),H=Math.round(bh*skala);
+    // 1) obraz w obszarze + maska jako przezroczystość (odcina sąsiednie napisy)
+    const tmp=document.createElement('canvas');tmp.width=W;tmp.height=H;const tc=tmp.getContext('2d',{willReadFrequently:true});
+    tc.imageSmoothingQuality='high';tc.drawImage(img,bx,by,bw,bh,0,0,W,H);
+    tc.globalCompositeOperation='destination-in';
+    tc.drawImage(vinSkan.maska,mi.x0-marg,mi.y0-marg,mi.x1-mi.x0+2*marg,mi.y1-mi.y0+2*marg,0,0,W,H);
+    // 2) na białym tle
+    const nabialym=document.createElement('canvas');nabialym.width=W;nabialym.height=H;const nc=nabialym.getContext('2d');
+    nc.fillStyle='#fff';nc.fillRect(0,0,W,H);nc.drawImage(tmp,0,0);
+    // 3) obróć o -kąt, żeby tekst był poziomo
+    if(Math.abs(mi.kat)>0.01){
+      const a=-mi.kat,cosA=Math.abs(Math.cos(a)),sinA=Math.abs(Math.sin(a));
+      const RW=Math.ceil(W*cosA+H*sinA),RH=Math.ceil(W*sinA+H*cosA);
+      const rot=document.createElement('canvas');rot.width=RW;rot.height=RH;const rc=rot.getContext('2d');
+      rc.fillStyle='#fff';rc.fillRect(0,0,RW,RH);rc.translate(RW/2,RH/2);rc.rotate(a);rc.drawImage(nabialym,-W/2,-H/2);
+      return rot;
+    }
+    return nabialym;
+  }
+  const z=vinSkan.zazn;
   const src=z?{x:z.x/sk,y:z.y/sk,w:z.w/sk,h:z.h/sk}:{x:0,y:0,w:img.naturalWidth,h:img.naturalHeight};
-  let skala=z?Math.min(4,Math.max(1,1400/src.w)):Math.min(1,2000/Math.max(src.w,src.h));
+  const cel=z?2600:2200, skala=Math.min(6,Math.max(1,cel/src.w));
   const cv=document.createElement('canvas');cv.width=Math.round(src.w*skala);cv.height=Math.round(src.h*skala);
-  const c=cv.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(img,src.x,src.y,src.w,src.h,0,0,cv.width,cv.height);
-  const d=c.getImageData(0,0,cv.width,cv.height),p=d.data;let mn=255,mx=0;
-  for(let i=0;i<p.length;i+=4){const g=p[i]*0.299+p[i+1]*0.587+p[i+2]*0.114;p[i]=g;if(g<mn)mn=g;if(g>mx)mx=g}
-  const zakres=Math.max(1,mx-mn);
-  for(let i=0;i<p.length;i+=4){const g=(p[i]-mn)*255/zakres;p[i]=p[i+1]=p[i+2]=g}
-  c.putImageData(d,0,0);
+  const c=cv.getContext('2d',{willReadFrequently:true});c.imageSmoothingQuality='high';
+  c.drawImage(img,src.x,src.y,src.w,src.h,0,0,cv.width,cv.height);
   return cv;
 }
+function vinOtsu(hist,n){
+  let sum=0;for(let t=0;t<256;t++)sum+=t*hist[t];
+  let sumB=0,wB=0,maks=0,prog=127;
+  for(let t=0;t<256;t++){wB+=hist[t];if(!wB)continue;const wF=n-wB;if(!wF)break;sumB+=t*hist[t];
+    const mB=sumB/wB,mF=(sum-sumB)/wF,v=wB*wF*(mB-mF)*(mB-mF);if(v>maks){maks=v;prog=t}}
+  return prog;
+}
+function vinWarianty(){
+  const base=vinWycinek(), c=base.getContext('2d',{willReadFrequently:true});
+  const d=c.getImageData(0,0,base.width,base.height),p=d.data, N=base.width*base.height;
+  // szarość; tło (po masce) jest białe ~255 – pomijamy je przy progu
+  const g=new Uint8ClampedArray(N), hist=new Uint32Array(256);let mn=255,mx=0,npix=0;
+  for(let i=0,j=0;i<p.length;i+=4,j++){const v=p[i]*0.299+p[i+1]*0.587+p[i+2]*0.114|0;g[j]=v;
+    if(v<245){hist[v]++;npix++;if(v<mn)mn=v;if(v>mx)mx=v}}
+  const zakres=Math.max(1,mx-mn), prog=npix?vinOtsu(hist,npix):128;
+  const plot=(fn)=>{const cv=document.createElement('canvas');cv.width=base.width;cv.height=base.height;
+    const im=cv.getContext('2d').createImageData(base.width,base.height),a=im.data;
+    for(let j=0;j<N;j++){const v=fn(g[j]);a[j*4]=a[j*4+1]=a[j*4+2]=v;a[j*4+3]=255}
+    cv.getContext('2d').putImageData(im,0,0);return cv;};
+  // 1) szarość z rozciągniętym kontrastem (tło zostaje białe)
+  const szary=plot(v=>v>=245?255:Math.max(0,Math.min(255,(v-mn)*255/zakres)));
+  // 2) jasny tekst na ciemnej tabliczce → czarny tekst na białym
+  const jasny=plot(v=>v>=245?255:(v>prog?0:255));
+  // 3) ciemny tekst na jasnej tabliczce (np. tabliczka grawerowana)
+  const ciemny=plot(v=>v>=245?255:(v<prog?0:255));
+  return [jasny,ciemny,szary];
+}
+function vinObrazDoOcr(){return vinWycinek()}
 async function vinOdczytaj(){
   if(!vinSkan)return;
   const out=$('vinWynik'), btn=$('vinCzytaj');
@@ -4003,16 +4094,26 @@ async function vinOdczytaj(){
         if(kandydaci.length)zrodlo='z kodu kreskowego';
       }catch(e){}
     }
-    // 2) rozpoznawanie tekstu
+    // 2) rozpoznawanie tekstu – kilka wariantów obrazu i trybów, wyniki łączymy
     if(!kandydaci.length){
       stan(window.Tesseract?'Rozpoznaję tekst...':'Pobieram moduł rozpoznawania tekstu (tylko za pierwszym razem, ok. 5 MB)...');
       const T=await wczytajTesseract();
       stan('Rozpoznaję tekst...');
       const w=await T.createWorker('eng');
+      const wszystkie=new Map();
       try{
-        await w.setParameters({tessedit_char_whitelist:VIN_ZNAKI+'OIQ -',preserve_interword_spaces:'1'});
-        const r=await w.recognize(vinObrazDoOcr());
-        kandydaci=vinKandydaci(r.data&&r.data.text);
+        await w.setParameters({tessedit_char_whitelist:VIN_ZNAKI+'OIQ',preserve_interword_spaces:'1'});
+        const obrazy=vinWarianty();
+        const jednaLinia=vinSkan.zazn||(vinSkan.tryb==='pedzel'&&vinMaskaInfo());
+        const tryby=jednaLinia?['7','6']:['6','11'];   // zaznaczenie/pędzel = jedna linia (PSM 7)
+        let i=0;
+        for(const cv of obrazy)for(const psm of tryby){
+          i++;stan('Rozpoznaję tekst… ('+i+'/'+(obrazy.length*tryby.length)+')');
+          try{await w.setParameters({tessedit_pageseg_mode:psm});const r=await w.recognize(cv);
+            vinKandydaci(r.data&&r.data.text).forEach(v=>wszystkie.set(v,(wszystkie.get(v)||0)+1));
+          }catch(e){}
+        }
+        kandydaci=[...wszystkie.entries()].sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
         zrodlo='z tekstu na zdjęciu';
       }finally{try{await w.terminate()}catch(e){}}
     }
@@ -5018,7 +5119,7 @@ function damosS19(txt){
   return u;
 }
 
-const POMPA_WZORY=[{"id":"edc17c46_pompa","ecu":"EDC17C46","nazwa":"Pompa cieczy \u2013 wype\u0142nienie od temperatury (dogrzewanie)","pre":"000000000000002000000800000087028f02660e33130018cd1c002000000000","post":"00000000ffff00000100000000000000db7f020002000000401f00001027db7f","odstep":64,"ori":[8192,8192,8192,8192,8192,8192,2,0,4000,8192,8192,10,2331,2531,2731,2831,2881,2931,3730,3731,3780,3781,8192,8192,8192,8192,8192,8192,8192,8192,8192,8192],"mod":[0,0,0,0,0,0,2,0,4000,820,8192,10,2331,2581,2831,3031,3281,3481,3531,3631,3681,3731,410,572,778,1214,2516,4505,5272,8181,8192,8192],"osIdx":[12,13,14,15,16,17,18,19,20,21],"warIdx":[22,23,24,25,26,27,28,29,30,31],"innyIdx":[0,1,2,3,4,5,9],"osMul":0.1,"osOff":-273.1,"osJedn":"\u00b0C","osOpis":"Temperatura cieczy przed silnikiem","warMul":0.01220703125,"warMax":8192,"warJedn":"%","warOpis":"Wype\u0142nienie pompy (duty)"}];
+const POMPA_WZORY=[{"id":"edc17c46_pompa","ecu":"EDC17C46","nazwa":"Pompa cieczy \u2013 wype\u0142nienie od temperatury (dogrzewanie)","pre":"000000000000002000000800000087028f02660e33130018cd1c002000000000","post":"00000000ffff00000100000000000000db7f020002000000401f00001027db7f","odstep":64,"ori":[8192,8192,8192,8192,8192,8192,2,0,4000,8192,8192,10,2331,2531,2731,2831,2881,2931,3730,3731,3780,3781,8192,8192,8192,8192,8192,8192,8192,8192,8192,8192],"mod":[0,0,0,0,0,0,2,0,4000,820,8192,10,2331,2581,2831,3031,3281,3481,3531,3631,3681,3731,410,572,778,1214,2516,4505,5272,8181,8192,8192],"osIdx":[12,13,14,15,16,17,18,19,20,21],"warIdx":[22,23,24,25,26,27,28,29,30,31],"innyIdx":[6,7,8,10,11],"progIdx":[0,1,2,3,4,5,9],"osMul":0.1,"osOff":-273.1,"osJedn":"\u00b0C","osOpis":"Temperatura cieczy przed silnikiem","warMul":0.01220703125,"warMax":8192,"warJedn":"%","warOpis":"Wype\u0142nienie pompy (duty)"}];
 /* ============================================================
    POMPA CIECZY – edytor charakterystyki (dogrzewanie)
    Rozpoznaje blok po sygnaturze. Osie opisane, edycja na wykresie (przeciąganie).
@@ -5089,6 +5190,24 @@ function pompaTabela(){
     +wiersz('Temperatura','°C',os,pOsFiz,pOsRaw,1)
     +wiersz('Wypełnienie','%',war,pWarFiz,pWarRaw,1)
     +'</tbody></table></div>';
+  // druga mapa: minimalne wypełnienie (próg) – najniższa wartość, poniżej której pompa nie zejdzie
+  const prog=(W.progIdx||[]).map(i=>({i,off:POMPA.start+i*2}));
+  if(prog.length){
+    const kom=prog.map(c=>{const v=pWarFiz(W,pU16(POMPA.u8,c.off)),o=pWarFiz(W,pU16(POMPA.oryg,c.off)),roz=pU16(POMPA.u8,c.off)!==pU16(POMPA.oryg,c.off);
+      return '<td class="'+(roz?'zm':'')+'"><input inputmode="decimal" value="'+pFmt(v,1)+'" data-pi="'+prog.indexOf(c)+'" onchange="pompaEdytujProg(this)">'+(roz?'<i>'+pFmt(o,1)+'</i>':'')+'</td>'}).join('');
+    $('pompaTab').innerHTML+='<h4 class="pompaH4">Minimalne wypełnienie (próg)</h4>'
+      +'<div class="hint">Najniższe wypełnienie, poniżej którego pompa nie zejdzie. Żeby krzywa powyżej zadziałała na zimno, próg musi być niski. W standardowym modzie jest obniżony.</div>'
+      +'<div class="akcje" style="margin:6px 0"><button class="btn sec small" onclick="pompaProgNa(0)">Ustaw cały próg na 0%</button></div>'
+      +'<div class="tcuSiatka"><table class="tcuTab pompaTab2"><tbody><tr><th>Próg <small>[%]</small></th>'+kom+'</tr></tbody></table></div>';
+  }
+}
+function pompaEdytujProg(inp){
+  const W=POMPA.W,k=+inp.dataset.pi,f=parseFloat(String(inp.value).replace(',','.'));
+  if(isNaN(f)){pompaRender();return}
+  const off=POMPA.start+(W.progIdx[k])*2;pSet16(POMPA.u8,off,Math.min(W.warMax,pWarRaw(W,f)));pompaRender();
+}
+function pompaProgNa(proc){
+  const W=POMPA.W;(W.progIdx||[]).forEach(i=>pSet16(POMPA.u8,POMPA.start+i*2,pWarRaw(W,proc)));pompaRender();
 }
 function pompaEdytujPole(inp){
   const W=POMPA.W,k=+inp.dataset.k,typ=inp.dataset.typ,f=parseFloat(String(inp.value).replace(',','.'));
@@ -5732,14 +5851,17 @@ let aiMowa=null;
 function aiDyktuj(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR)return alert('Ta przeglądarka nie obsługuje dyktowania. Na telefonie możesz użyć mikrofonu na klawiaturze.');
-  if(aiMowa){aiMowa.stop();return}
-  aiMowa=new SR();aiMowa.lang='pl-PL';aiMowa.interimResults=true;aiMowa.continuous=false;
-  const baza=$('aiPole').value?$('aiPole').value+' ':'';
-  $('aiMikrofon').classList.add('nagrywa');
-  aiMowa.onresult=e=>{let t='';for(const r of e.results)t+=r[0].transcript;$('aiPole').value=baza+t;aiDopasujPole()};
-  aiMowa.onend=()=>{$('aiMikrofon').classList.remove('nagrywa');aiMowa=null};
-  aiMowa.onerror=()=>{};
-  aiMowa.start();
+  if(aiMowa){try{aiMowa.stop()}catch(e){}return}
+  const rec=new SR();rec.lang='pl-PL';rec.interimResults=true;rec.continuous=true;rec.maxAlternatives=1;
+  const pole=$('aiPole'), stare=pole.placeholder;
+  let fin=pole.value?pole.value.replace(/\s+$/,'')+' ':'';
+  rec.onstart=()=>{aiMowa=rec;$('aiMikrofon').classList.add('nagrywa');pole.placeholder='Słucham… mów teraz';};
+  rec.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)fin+=r[0].transcript+' ';else interim+=r[0].transcript}pole.value=(fin+interim).replace(/\s+/g,' ').trimStart();aiDopasujPole()};
+  rec.onerror=ev=>{aiMowa=null;$('aiMikrofon').classList.remove('nagrywa');pole.placeholder=stare;
+    if(ev.error==='not-allowed'||ev.error==='service-not-allowed')alert('Brak dostępu do mikrofonu. Zezwól na mikrofon dla tej strony w ustawieniach przeglądarki (kłódka obok adresu).');
+    else if(ev.error==='no-speech')pokazZapis('nie usłyszałem – spróbuj jeszcze raz','',false,'⟳ ');};
+  rec.onend=()=>{$('aiMikrofon').classList.remove('nagrywa');pole.placeholder=stare;aiMowa=null};
+  try{rec.start()}catch(e){aiMowa=null;setTimeout(()=>{try{rec.start()}catch(_){}},200)}
 }
 
 /* tablica rejestracyjna – tak rozpoznajemy auta w całym programie */
@@ -10964,23 +11086,24 @@ window.addEventListener('beforeunload',function(e){
 /* okno PDF */
 #pdfOkno{position:fixed;inset:0;z-index:1500;display:none;background:rgba(10,14,18,.55);align-items:center;justify-content:center;padding:20px}
 #pdfOkno.on{display:flex}
-.pdfBox{width:min(760px,100%);max-height:94vh;background:var(--kartka);border-radius:14px;display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(0,0,0,.3)}
-.pdfHead{display:flex;align-items:center;gap:12px;padding:16px 18px 10px}
+.pdfBox{width:min(760px,100%);max-height:94vh;max-height:94dvh;background:var(--kartka);border-radius:14px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.pdfHead{display:flex;align-items:center;gap:12px;padding:16px 18px 10px;flex:0 0 auto;position:sticky;top:0;background:var(--kartka);z-index:2}
 .pdfHead .nTyt{flex:1;font-family:var(--font-d);font-size:19px;font-weight:700}
 .pdfHead .nX{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;border:none;background:var(--wnek);color:var(--szary);cursor:pointer;font-size:16px}
 .pdfHead .nX:hover{color:var(--tusz)}
-.pdfTresc{overflow:auto;padding:4px 18px 14px;background:var(--kartka)}
+.pdfTresc{flex:1 1 auto;min-height:0;overflow:auto;padding:4px 18px 14px;background:var(--kartka);-webkit-overflow-scrolling:touch}
 .pdfStrona{display:block;width:100%;max-width:560px;margin:0 auto 14px;border:1px solid var(--linia);border-radius:4px;box-shadow:0 2px 10px rgba(0,0,0,.08);background:#fff}
 .pdfStrona.poziomo{max-width:100%}
-.pdfStopka{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px 16px;border-top:1px solid var(--linia)}
+.pdfStopka{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px 16px;border-top:1px solid var(--linia);flex:0 0 auto;background:var(--kartka)}
 .pdfStopka:empty{display:none}
 .pdfStopka .btn:first-child{background:var(--sygnal);border-color:var(--sygnal);color:var(--naSygnal)}
 .pdfPraca{display:flex;align-items:center;gap:12px;padding:30px 4px;font-weight:600}
 .pdfKolo{width:22px;height:22px;border-radius:50%;border:3px solid var(--linia);border-top-color:var(--sygnal);animation:obrot .8s linear infinite}
 @keyframes obrot{to{transform:rotate(360deg)}}
 @media (max-width:860px){
-  #pdfOkno{padding:0;align-items:flex-end}
-  .pdfBox{border-radius:18px 18px 0 0;max-height:94vh;padding-bottom:env(safe-area-inset-bottom)}
+  #pdfOkno{padding:0;align-items:stretch}
+  .pdfBox{border-radius:0;max-height:100vh;max-height:100dvh;height:100dvh;height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+  .pdfHead .nX{width:44px;height:44px;font-size:18px}
   .pdfStopka .btn{flex:1 1 calc(50% - 4px)}
   .pdfStopka .btn:first-child{flex-basis:100%}
 }
