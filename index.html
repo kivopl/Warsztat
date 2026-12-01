@@ -2052,6 +2052,7 @@ mark{background:var(--sygnalJasny);color:inherit;border-radius:3px;padding:0 1px
         <span id="pompaStan" class="tcuStan"></span>
         <div class="akcje">
           <button class="btn zolty small" onclick="pompaStandard()">Standardowy mod</button>
+          <button class="btn sec small" onclick="pompaZapiszJakoStandard()">Zapisz obecne jako standardowy</button>
           <button class="btn sec small" onclick="pompaReset()">Przywróć oryginał</button>
           <button class="btn sec small" onclick="pompaSprawdz()">Sprawdź zmiany</button>
           <button class="btn zolty small" id="pompaZapiszBtn" onclick="pompaZapisz()" disabled>Zapisz plik</button>
@@ -2354,7 +2355,7 @@ const DEF={name:'Mój Warsztat',header:'',address:'',nip:'',phone:'',phone2:'',w
   cvx:62,cvy:88,cvw:36,cvh:10,wma:95,wms:35,socs:52,socf:26,socg:22,
   };
 
-function emptyDb(){return {version:15,settings:{...DEF},clients:[],cars:[],estimates:[],dynos:[],quotes:[],zadania:[],sterowniki:[],protokoly:[],wiedza:[],skrzynie:[],kodyZapisane:[],tlumaczenia:{}}}
+function emptyDb(){return {version:15,settings:{...DEF},clients:[],cars:[],estimates:[],dynos:[],quotes:[],zadania:[],sterowniki:[],protokoly:[],wiedza:[],skrzynie:[],pompaMody:[],kodyZapisane:[],tlumaczenia:{}}}
 
 let db=emptyDb();
 /* starsze bazy nie mają tablicy zadań – zakładamy pustą przy wczytaniu */
@@ -2386,7 +2387,7 @@ function withUnit(val,units){
 const SUPA_URL='https://qcrcomwjkrqnjhmobppq.supabase.co';
 const SUPA_KEY='sb_publishable_EiHfWEPIHDDIq6_q02vvCQ_cpLullBR';
 const BUCKET='zdjecia';
-const KOLEKCJE=['clients','cars','estimates','dynos','quotes','zadania','sterowniki','protokoly','wiedza','skrzynie'];
+const KOLEKCJE=['clients','cars','estimates','dynos','quotes','zadania','sterowniki','protokoly','wiedza','skrzynie','pompaMody'];
 const OBRAZY_USTAWIEN=['logo','fbimg','igimg','qrimg'];   // trzymane osobno, żeby nie wysyłać ich przy każdej zmianie suwaka
 
 const sb=(window.supabase&&window.supabase.createClient)
@@ -5175,7 +5176,8 @@ function pompaRender(){
   const W=POMPA.W;
   $('pompaInfo').innerHTML='<div class="tcuPlik"><b>'+esc(POMPA.nazwa)+'</b><span class="hint">'+(POMPA.u8.length/1024).toFixed(0)+' kB</span></div>'
     +'<div class="tcuDane"><div><span>Sterownik</span><b>'+esc(W.ecu)+'</b></div><div><span>Mapa</span><b>'+esc(W.nazwa)+'</b></div><div><span>Adres</span><b>'+pHex(POMPA.start)+'</b></div></div>'
-    +(POMPA.pasujeOryg?'':'<div class="wzInfo uwaga">Ten plik ma już inne wartości pompy niż fabryczne (mógł być wcześniej modyfikowany). Standardowy mod nadal zadziała.</div>');
+    +(POMPA.pasujeOryg?'':'<div class="wzInfo uwaga">Ten plik ma już inne wartości pompy niż fabryczne (mógł być wcześniej modyfikowany). Standardowy mod nadal zadziała.</div>')
+    +(pompaMojMod(W)?'<div class="hint" style="margin-top:6px">„Standardowy mod" wgrywa Twoje zapisane wartości (z '+esc(String((pompaMojMod(W).data||'')).split('-').reverse().join('.'))+'). <button class="link" onclick="pompaUsunMojMod()">Przywróć fabryczny</button></div>':'');
   const zm=pompaZmienione();
   $('pompaStan').innerHTML=zm?'<b>'+zm+'</b> zmienionych komórek':'Bez zmian';
   $('pompaZapiszBtn').disabled=!zm;$('pompaKontrola').innerHTML='';
@@ -5258,7 +5260,26 @@ function pompaMysz(ev,typ){
     pompaRender();
   } else if(typ==='up')pompaDrag=null;
 }
-function pompaStandard(){const W=POMPA.W;W.mod.forEach((v,i)=>pSet16(POMPA.u8,POMPA.start+i*2,v));pompaRender();pokazZapis('wgrano standardowy mod pompy','',false,'⟳ ')}
+function pompaMojMod(W){return (Array.isArray(db.pompaMody)?db.pompaMody:[]).find(x=>x.id===W.id)}
+function pompaStandard(){
+  const W=POMPA.W, moj=pompaMojMod(W), vals=moj&&Array.isArray(moj.vals)&&moj.vals.length===W.mod.length?moj.vals:W.mod;
+  vals.forEach((v,i)=>pSet16(POMPA.u8,POMPA.start+i*2,v));pompaRender();
+  pokazZapis(moj?'wgrano Twój standardowy mod pompy':'wgrano standardowy mod pompy','',false,'⟳ ');
+}
+function pompaZapiszJakoStandard(){
+  if(!POMPA)return;const W=POMPA.W;
+  const vals=[];for(let i=0;i<W.ori.length;i++)vals.push(pU16(POMPA.u8,POMPA.start+i*2));
+  if(!Array.isArray(db.pompaMody))db.pompaMody=[];
+  let m=db.pompaMody.find(x=>x.id===W.id);
+  if(!m){m={id:W.id};db.pompaMody.push(m)}
+  m.vals=vals;m.ecu=W.ecu;m.data=today();save();pompaRender();
+  pokazZapis('zapisano obecne wartości jako Twój standardowy mod','',false,'⟳ ');
+}
+function pompaUsunMojMod(){
+  if(!POMPA)return;const W=POMPA.W;
+  if(!confirm('Przywrócić fabryczny standardowy mod (z plików tunera)? Twoje zapisane wartości zostaną usunięte.'))return;
+  db.pompaMody=(db.pompaMody||[]).filter(x=>x.id!==W.id);save();pompaRender();pokazZapis('przywrócono fabryczny standardowy mod','',false,'⟳ ');
+}
 function pompaReset(){const W=POMPA.W;for(let i=0;i<W.ori.length;i++)pSet16(POMPA.u8,POMPA.start+i*2,pU16(POMPA.oryg,POMPA.start+i*2));pompaRender()}
 function pompaSprawdz(){
   const s=POMPA.start,e=s+POMPA.W.ori.length*2,obce=[];
