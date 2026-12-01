@@ -432,13 +432,14 @@ details.wiecejAkcji.bezLinii{margin-top:0;border-top:none;padding-top:0}
 .wzKopie input{width:17px;height:17px}
 .damosTab td span{display:block;padding:6px 4px;text-align:center}
 
-.pompaGrupa{margin-bottom:16px}
-.pompaGrupa h4{margin:0 0 4px;font-size:14px}
-.pompaCele{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.pompaCela{display:flex;flex-direction:column;margin:0;font-size:11px;color:var(--szary);gap:2px}
-.pompaCela input{width:78px;padding:6px 8px;font-variant-numeric:tabular-nums;text-align:right}
-.pompaCela.zm input{border-color:var(--sygnal);font-weight:600}
-.pompaCela i{font-style:normal;font-size:10.5px;color:var(--blady)}
+.pompaWyk{display:block;width:100%;touch-action:none;cursor:ns-resize}
+.pompaTab2{margin-top:12px}
+.pompaTab2 th{text-align:left;white-space:nowrap;padding-right:10px}
+.pompaTab2 th small{color:var(--szary);font-weight:400}
+.pompaTab2 td{padding:2px}
+.pompaTab2 td input{width:72px;padding:6px 6px;text-align:right;font-variant-numeric:tabular-nums}
+.pompaTab2 td.zm input{border-color:var(--sygnal);font-weight:600}
+.pompaTab2 td i{display:block;font-style:normal;font-size:10px;color:var(--blady);text-align:right;margin-top:1px}
 
 /* ---------- WIEDZA O SILNIKACH ---------- */
 .wkPole input{font-size:21px}
@@ -2055,12 +2056,10 @@ mark{background:var(--sygnalJasny);color:inherit;border-radius:3px;padding:0 1px
     </div>
     <div class="card">
       <h3>Charakterystyka pompy</h3>
-      <canvas id="pompaWykres" class="tcuWykres"></canvas>
+      <div class="hint">Oś pozioma: temperatura cieczy przed silnikiem. Oś pionowa: wypełnienie pompy (im mniej na zimno, tym szybciej się nagrzewa).</div>
+      <canvas id="pompaWykres" class="pompaWyk"></canvas>
       <div id="pompaLegenda"></div>
-    </div>
-    <div class="card">
-      <div class="hint">Jednostki są surowe (bez damosa). Standardowy mod odwzorowuje dokładnie zmianę z Twoich plików. Po zmianach naciśnij „Sprawdź zmiany”.</div>
-      <div id="pompaMapy"></div>
+      <div id="pompaTab"></div>
     </div>
   </div>
 </section>
@@ -5019,31 +5018,34 @@ function damosS19(txt){
   return u;
 }
 
-const POMPA_WZORY=[{"id":"edc17c46_pompa","ecu":"EDC17C46","nazwa":"Charakterystyka pompy cieczy (dogrzewanie)","pre":"000000000000002000000800000087028f02660e33130018cd1c002000000000","post":"00000000ffff00000100000000000000db7f020002000000401f00001027db7f","odstep":64,"ori":[8192,8192,8192,8192,8192,8192,2,0,4000,8192,8192,10,2331,2531,2731,2831,2881,2931,3730,3731,3780,3781,8192,8192,8192,8192,8192,8192,8192,8192,8192,8192],"mod":[0,0,0,0,0,0,2,0,4000,820,8192,10,2331,2581,2831,3031,3281,3481,3531,3631,3681,3731,410,572,778,1214,2516,4505,5272,8181,8192,8192],"osIdx":[12,13,14,15,16,17,18,19,20,21],"warIdx":[22,23,24,25,26,27,28,29],"innyIdx":[0,1,2,3,4,5,9]}];
+const POMPA_WZORY=[{"id":"edc17c46_pompa","ecu":"EDC17C46","nazwa":"Pompa cieczy \u2013 wype\u0142nienie od temperatury (dogrzewanie)","pre":"000000000000002000000800000087028f02660e33130018cd1c002000000000","post":"00000000ffff00000100000000000000db7f020002000000401f00001027db7f","odstep":64,"ori":[8192,8192,8192,8192,8192,8192,2,0,4000,8192,8192,10,2331,2531,2731,2831,2881,2931,3730,3731,3780,3781,8192,8192,8192,8192,8192,8192,8192,8192,8192,8192],"mod":[0,0,0,0,0,0,2,0,4000,820,8192,10,2331,2581,2831,3031,3281,3481,3531,3631,3681,3731,410,572,778,1214,2516,4505,5272,8181,8192,8192],"osIdx":[12,13,14,15,16,17,18,19,20,21],"warIdx":[22,23,24,25,26,27,28,29,30,31],"innyIdx":[0,1,2,3,4,5,9],"osMul":0.1,"osOff":-273.1,"osJedn":"\u00b0C","osOpis":"Temperatura cieczy przed silnikiem","warMul":0.01220703125,"warMax":8192,"warJedn":"%","warOpis":"Wype\u0142nienie pompy (duty)"}];
 /* ============================================================
-   POMPA CIECZY – edytor charakterystyki pompy (dogrzewanie)
-   Rozpoznaje blok mapy po sygnaturze bloku. Gdy nie pasuje – mówi, że się nie da.
-   Po zmianach sprawdza, że zmieniły się TYLKO komórki tej mapy.
+   POMPA CIECZY – edytor charakterystyki (dogrzewanie)
+   Rozpoznaje blok po sygnaturze. Osie opisane, edycja na wykresie (przeciąganie).
    ============================================================ */
 let POMPA=null;
 const pHex=n=>'0x'+n.toString(16).toUpperCase();
 const pU16=(u8,o)=>u8[o]|u8[o+1]<<8;
 function pSet16(u8,o,v){v=Math.max(0,Math.min(65535,Math.round(v)));u8[o]=v&255;u8[o+1]=v>>8}
 const pHexBytes=h=>Uint8Array.from(h.match(/../g).map(x=>parseInt(x,16)));
+// skalowanie fizyczne
+const pOsFiz=(W,raw)=>raw*W.osMul+W.osOff;
+const pOsRaw=(W,f)=>Math.round((f-W.osOff)/W.osMul);
+const pWarFiz=(W,raw)=>raw*W.warMul;
+const pWarRaw=(W,f)=>Math.round(f/W.warMul);
+const pFmt=(v,d)=>{const r=Math.round(v*Math.pow(10,d))/Math.pow(10,d);return String(r).replace('.',',')};
 function pSzukaj(u8,b,limit){
   const n=u8.length-b.length,poz=[];
   for(let i=0;i<=n;i++){let ok=true;for(let j=0;j<b.length;j++)if(u8[i+j]!==b[j]){ok=false;break}if(ok){poz.push(i);if(poz.length>(limit||3))break}}
   return poz;
 }
-// znajduje blok: pre ... (okno) ... post, w odstępie zgodnym z wzorcem
 function pDopasuj(u8){
   for(const W of POMPA_WZORY){
-    const preB=pHexBytes(W.pre), postB=pHexBytes(W.post), plen=preB.length, win=W.ori.length*2;
-    const pre=pSzukaj(u8,preB,4);
-    for(const a of pre){
-      const start=a+plen, postPoz=start+win;
-      let ok=true;for(let j=0;j<postB.length;j++)if(u8[postPoz+j]!==postB[j]){ok=false;break}
-      if(ok)return {W,start,pre:a,post:postPoz,wiele:pre.length>1};
+    const preB=pHexBytes(W.pre),postB=pHexBytes(W.post),plen=preB.length,win=W.ori.length*2;
+    for(const a of pSzukaj(u8,preB,4)){
+      const start=a+plen,pp=start+win;let ok=true;
+      for(let j=0;j<postB.length;j++)if(u8[pp+j]!==postB[j]){ok=false;break}
+      if(ok)return {W,start};
     }
   }
   return null;
@@ -5055,79 +5057,96 @@ async function pompaWczytaj(plik){
   if(!d){
     $('pompaStart').hidden=false;$('pompaPraca').hidden=true;
     $('pompaKomunikat').innerHTML='<span class="ecuNiepewne">W pliku „'+esc(plik.name)+'” nie rozpoznałem mapy pompy cieczy.</span> '
-      +'Edytor ma na razie wzorzec dla sterownika EDC17C46. Jeśli to inny sterownik albo inna wersja softu, w której blok leży inaczej, zmiany mogłyby trafić w złe miejsce – dlatego ich nie proponuję. '
+      +'Edytor ma na razie wzorzec dla EDC17C46. Jeśli to inny sterownik albo inna wersja softu, zmiany mogłyby trafić w złe miejsce – dlatego ich nie proponuję. '
       +'Przyślij parę plików (oryginał + plik po zmianie pompy) dla tego sterownika, a dodam wzorzec.';
     return;
   }
-  const W=d.W, oryg=W.ori.map((v,i)=>pU16(u8,d.start+i*2));
-  const pasuje=oryg.every((v,i)=>v===W.ori[i]);
-  POMPA={nazwa:plik.name,u8,oryg:u8.slice(),d,start:d.start,pasujeOryg:pasuje};
+  POMPA={nazwa:plik.name,u8,oryg:u8.slice(),W:d.W,start:d.start};
+  const oryg=d.W.ori.every((v,i)=>v===pU16(u8,d.start+i*2));
+  POMPA.pasujeOryg=oryg;
   $('pompaKomunikat').textContent='';$('pompaStart').hidden=true;$('pompaPraca').hidden=false;
   pompaRender();
 }
-function pompaKomorki(){
-  const W=POMPA.d.W,s=POMPA.start,grupy=[];
-  const map=(tyt,idx,opis)=>({tyt,opis,cele:idx.map(i=>({i,off:s+i*2}))});
-  grupy.push(map('Oś – punkty (surowe)',W.osIdx,'Rosnące progi. Zwykle temperatura cieczy. Mod przesuwa je tak, że pompa „rozkręca się” przy wyższej temperaturze → auto szybciej się grzeje.'));
-  grupy.push(map('Charakterystyka pompy (surowe)',W.warIdx,'Wydatek pompy. Oryginał był stały (pełny), mod robi narastanie: mniej obiegu na zimno, więc nagrzewanie jest szybsze.'));
-  if(W.innyIdx.length)grupy.push(map('Pozostałe komórki bloku',W.innyIdx,'Dodatkowe komórki, które mod też zmienia. Zwykle nie ruszasz ich ręcznie.'));
-  return grupy;
-}
-function pompaZmienione(){let n=0;for(let i=0;i<POMPA.d.W.ori.length;i++)if(pU16(POMPA.u8,POMPA.start+i*2)!==pU16(POMPA.oryg,POMPA.start+i*2))n++;return n}
+const pOs=()=>POMPA.W.osIdx.map(i=>({i,off:POMPA.start+i*2}));
+const pWar=()=>POMPA.W.warIdx.map(i=>({i,off:POMPA.start+i*2}));
+function pompaZmienione(){let n=0;for(let i=0;i<POMPA.W.ori.length;i++)if(pU16(POMPA.u8,POMPA.start+i*2)!==pU16(POMPA.oryg,POMPA.start+i*2))n++;return n}
 function pompaRender(){
-  const W=POMPA.d.W;
+  const W=POMPA.W;
   $('pompaInfo').innerHTML='<div class="tcuPlik"><b>'+esc(POMPA.nazwa)+'</b><span class="hint">'+(POMPA.u8.length/1024).toFixed(0)+' kB</span></div>'
-    +'<div class="tcuDane"><div><span>Sterownik</span><b>'+esc(W.ecu)+'</b></div><div><span>Mapa</span><b>'+esc(W.nazwa)+'</b></div><div><span>Adres w pliku</span><b>'+pHex(POMPA.start)+'</b></div></div>'
-    +(POMPA.pasujeOryg?'':'<div class="wzInfo uwaga">Ten plik ma już inne wartości pompy niż fabryczne (może był wcześniej modyfikowany). Standardowy mod nadal zadziała, ale najpierw sprawdź wartości.</div>');
+    +'<div class="tcuDane"><div><span>Sterownik</span><b>'+esc(W.ecu)+'</b></div><div><span>Mapa</span><b>'+esc(W.nazwa)+'</b></div><div><span>Adres</span><b>'+pHex(POMPA.start)+'</b></div></div>'
+    +(POMPA.pasujeOryg?'':'<div class="wzInfo uwaga">Ten plik ma już inne wartości pompy niż fabryczne (mógł być wcześniej modyfikowany). Standardowy mod nadal zadziała.</div>');
   const zm=pompaZmienione();
-  $('pompaStan').innerHTML=zm?'<b>'+zm+'</b> zmienionych komórek mapy':'Bez zmian – mapa jak we wczytanym pliku';
+  $('pompaStan').innerHTML=zm?'<b>'+zm+'</b> zmienionych komórek':'Bez zmian';
   $('pompaZapiszBtn').disabled=!zm;$('pompaKontrola').innerHTML='';
-  let h='';
-  for(const g of pompaKomorki()){
-    h+='<div class="pompaGrupa"><h4>'+esc(g.tyt)+'</h4><div class="hint">'+esc(g.opis)+'</div><div class="pompaCele">'
-      +g.cele.map(c=>{const v=pU16(POMPA.u8,c.off),o=pU16(POMPA.oryg,c.off),roz=v!==o;
-        return '<label class="pompaCela'+(roz?' zm':'')+'"><span>'+pHex(c.off)+'</span>'
-          +'<input inputmode="numeric" value="'+v+'" data-off="'+c.off+'" onchange="pompaEdytuj(this)">'
-          +(roz?'<i>było '+o+'</i>':'')+'</label>'}).join('')+'</div></div>';
-  }
-  $('pompaMapy').innerHTML=h;
-  pompaWykres();
+  pompaTabela();pompaWykres();
 }
+function pompaTabela(){
+  const W=POMPA.W,os=pOs(),war=pWar();
+  const wiersz=(tyt,jedn,cele,fiz,raw,d)=>'<tr><th>'+tyt+' <small>['+jedn+']</small></th>'+cele.map((c,k)=>{
+    const v=fiz(W,pU16(POMPA.u8,c.off)),o=fiz(W,pU16(POMPA.oryg,c.off)),roz=pU16(POMPA.u8,c.off)!==pU16(POMPA.oryg,c.off);
+    return '<td class="'+(roz?'zm':'')+'"><input inputmode="decimal" value="'+pFmt(v,d)+'" data-k="'+k+'" data-typ="'+(tyt[0]==='T'?'os':'war')+'" onchange="pompaEdytujPole(this)">'+(roz?'<i>'+pFmt(o,d)+'</i>':'')+'</td>'}).join('')+'</tr>';
+  $('pompaTab').innerHTML='<div class="tcuSiatka"><table class="tcuTab pompaTab2"><tbody>'
+    +wiersz('Temperatura','°C',os,pOsFiz,pOsRaw,1)
+    +wiersz('Wypełnienie','%',war,pWarFiz,pWarRaw,1)
+    +'</tbody></table></div>';
+}
+function pompaEdytujPole(inp){
+  const W=POMPA.W,k=+inp.dataset.k,typ=inp.dataset.typ,f=parseFloat(String(inp.value).replace(',','.'));
+  if(isNaN(f)){pompaRender();return}
+  if(typ==='os')pSet16(POMPA.u8,pOs()[k].off,pOsRaw(W,f));
+  else pSet16(POMPA.u8,pWar()[k].off,Math.min(W.warMax,pWarRaw(W,f)));
+  pompaRender();
+}
+/* wykres z przeciąganiem punktów wypełnienia */
+let pompaCtx=null;
 function pompaWykres(){
-  const W=POMPA.d.W,cv=$('pompaWykres');if(!cv)return;
-  const os=W.osIdx.map(i=>pU16(POMPA.u8,POMPA.start+i*2)), war=W.warIdx.map(i=>pU16(POMPA.u8,POMPA.start+i*2));
-  const warO=W.warIdx.map(i=>pU16(POMPA.oryg,POMPA.start+i*2));
-  const W_=cv.clientWidth||600,H=200,dpr=window.devicePixelRatio||1;cv.width=W_*dpr;cv.height=H*dpr;cv.style.height=H+'px';
-  const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W_,H);
+  const W=POMPA.W,cv=$('pompaWykres');if(!cv)return;
+  const os=pOs().map(c=>pOsFiz(W,pU16(POMPA.u8,c.off)));
+  const war=pWar().map(c=>pWarFiz(W,pU16(POMPA.u8,c.off)));
+  const warO=pWar().map(c=>pWarFiz(W,pU16(POMPA.oryg,c.off)));
+  const wi=cv.clientWidth||600,H=300,dpr=window.devicePixelRatio||1;cv.width=wi*dpr;cv.height=H*dpr;cv.style.height=H+'px';
+  const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,wi,H);
   const st=getComputedStyle(document.body),kol=n=>st.getPropertyValue(n).trim()||'#888';
-  const L=36,R=10,T=10,B=22,n=war.length,maks=8192;
-  const px=i=>L+i*(W_-L-R)/(n-1),py=v=>H-B-v/maks*(H-T-B);
-  x.strokeStyle=kol('--linia');x.fillStyle=kol('--szary');x.font='10px sans-serif';
-  for(let v=0;v<=maks;v+=2048){x.beginPath();x.moveTo(L,py(v));x.lineTo(W_-R,py(v));x.stroke();x.textAlign='right';x.fillText(Math.round(v/8192*100)+'%',L-4,py(v)+3)}
-  const linia=(arr,kolor,dash)=>{x.strokeStyle=kolor;x.setLineDash(dash||[]);x.lineWidth=2;x.beginPath();arr.forEach((v,i)=>i?x.lineTo(px(i),py(v)):x.moveTo(px(i),py(v)));x.stroke();x.setLineDash([])};
-  linia(warO,kol('--blady'),[5,4]);linia(war,kol('--sygnal')||'#f4b400');
-  $('pompaLegenda').innerHTML='<span class="hint">ciągła – teraz, przerywana – oryginał. Oś pionowa: wydatek pompy (% z 8192).</span>';
+  const L=44,R=14,T=14,B=34, tmin=Math.min(...os),tmax=Math.max(...os);
+  const px=t=>L+(t-tmin)/(tmax-tmin||1)*(wi-L-R), py=d=>H-B-d/100*(H-T-B);
+  pompaCtx={px,py,tmin,tmax,L,R,T,B,wi,H};
+  x.font='11px '+(st.getPropertyValue('--font-b')||'sans-serif');x.fillStyle=kol('--szary');x.strokeStyle=kol('--linia');x.lineWidth=1;
+  for(let d=0;d<=100;d+=20){x.beginPath();x.moveTo(L,py(d));x.lineTo(wi-R,py(d));x.stroke();x.textAlign='right';x.fillText(d+'%',L-6,py(d)+4)}
+  // etykiety temperatury pod punktami
+  x.textAlign='center';os.forEach(t=>{x.fillText(pFmt(t,0)+'°',px(t),H-14)});
+  x.save();x.translate(12,T+(H-T-B)/2);x.rotate(-Math.PI/2);x.fillText('wypełnienie pompy',0,0);x.restore();
+  x.fillText('temperatura cieczy [°C]',(L+wi-R)/2,H-2);
+  const rysuj=(arr,kolor,dash,pkt)=>{x.strokeStyle=kolor;x.setLineDash(dash||[]);x.lineWidth=2;x.beginPath();
+    arr.forEach((d,i)=>{const X=px(os[i]),Y=py(d);i?x.lineTo(X,Y):x.moveTo(X,Y)});x.stroke();x.setLineDash([]);
+    if(pkt){x.fillStyle=kolor;arr.forEach((d,i)=>{x.beginPath();x.arc(px(os[i]),py(d),4.5,0,7);x.fill()})}};
+  rysuj(warO,kol('--blady'),[5,4],false);
+  rysuj(war,st.getPropertyValue('--sygnal').trim()||'#e0a800',null,true);
+  $('pompaLegenda').innerHTML='<span class="hint">Przeciągaj kropki w pionie, żeby zmienić wypełnienie pompy. Ciągła – teraz, przerywana – oryginał.</span>';
 }
-function pompaEdytuj(inp){
-  const off=+inp.dataset.off,v=parseInt(inp.value,10);
-  if(isNaN(v)){pompaRender();return}
-  pSet16(POMPA.u8,off,v);pompaRender();
+let pompaDrag=null;
+function pompaMysz(ev,typ){
+  if(!POMPA||!pompaCtx)return;const cv=$('pompaWykres'),r=cv.getBoundingClientRect();
+  const mx=(ev.touches?ev.touches[0].clientX:ev.clientX)-r.left, my=(ev.touches?ev.touches[0].clientY:ev.clientY)-r.top;
+  const W=POMPA.W,war=pWar(),os=pOs().map(c=>pOsFiz(W,pU16(POMPA.u8,c.off)));
+  if(typ==='down'){
+    let bl=-1,bd=16;war.forEach((c,i)=>{const dx=pompaCtx.px(os[i])-mx,dy=pompaCtx.py(pWarFiz(W,pU16(POMPA.u8,c.off)))-my,dd=Math.hypot(dx,dy);if(dd<bd){bd=dd;bl=i}});
+    if(bl>=0){pompaDrag=bl;ev.preventDefault()}
+  } else if(typ==='move'&&pompaDrag!=null){
+    ev.preventDefault();
+    let d=(pompaCtx.H-pompaCtx.B-my)/(pompaCtx.H-pompaCtx.T-pompaCtx.B)*100;
+    d=Math.max(0,Math.min(100,d));
+    pSet16(POMPA.u8,war[pompaDrag].off,Math.min(W.warMax,pWarRaw(W,d)));
+    pompaRender();
+  } else if(typ==='up')pompaDrag=null;
 }
-function pompaStandard(){
-  const W=POMPA.d.W;W.mod.forEach((v,i)=>pSet16(POMPA.u8,POMPA.start+i*2,v));pompaRender();
-  pokazZapis('wgrano standardowy mod pompy','',false,'⟳ ');
-}
-function pompaReset(){const W=POMPA.d.W;for(let i=0;i<W.ori.length;i++)pSet16(POMPA.u8,POMPA.start+i*2,pU16(POMPA.oryg,POMPA.start+i*2));pompaRender()}
-// KONTROLA: czy poza blokiem mapy nic się nie zmieniło
+function pompaStandard(){const W=POMPA.W;W.mod.forEach((v,i)=>pSet16(POMPA.u8,POMPA.start+i*2,v));pompaRender();pokazZapis('wgrano standardowy mod pompy','',false,'⟳ ')}
+function pompaReset(){const W=POMPA.W;for(let i=0;i<W.ori.length;i++)pSet16(POMPA.u8,POMPA.start+i*2,pU16(POMPA.oryg,POMPA.start+i*2));pompaRender()}
 function pompaSprawdz(){
-  const s=POMPA.start,e=s+POMPA.d.W.ori.length*2,obce=[];
-  for(let i=0;i<POMPA.u8.length;i++)if(POMPA.u8[i]!==POMPA.oryg[i]&&(i<s||i>=e)){
-    const o=obce[obce.length-1];if(o&&i-o[1]<=8)o[1]=i;else obce.push([i,i]);
-  }
+  const s=POMPA.start,e=s+POMPA.W.ori.length*2,obce=[];
+  for(let i=0;i<POMPA.u8.length;i++)if(POMPA.u8[i]!==POMPA.oryg[i]&&(i<s||i>=e)){const o=obce[obce.length-1];if(o&&i-o[1]<=8)o[1]=i;else obce.push([i,i])}
   const zm=pompaZmienione();
-  if(obce.length)$('pompaKontrola').innerHTML='<div class="wzInfo uwaga"><b>Uwaga:</b> poza mapą pompy zmieniło się '+obce.reduce((a,b)=>a+(b[1]-b[0]+1),0)+' bajtów w '+obce.length+' miejscach: '
-    +obce.slice(0,8).map(b=>pHex(b[0])).join(', ')+'. To nie powinno się zdarzyć – nie zapisuj tego pliku.</div>';
-  else $('pompaKontrola').innerHTML='<div class="wzInfo ok"><svg class="ic"><use href="#i-ok"/></svg>W porządku: zmieniło się '+zm+' komórek, wyłącznie w mapie pompy. Reszta pliku nietknięta.</div>';
+  if(obce.length)$('pompaKontrola').innerHTML='<div class="wzInfo uwaga"><b>Uwaga:</b> poza mapą pompy zmieniło się '+obce.reduce((a,b)=>a+(b[1]-b[0]+1),0)+' bajtów w '+obce.length+' miejscach: '+obce.slice(0,8).map(b=>pHex(b[0])).join(', ')+'. Nie zapisuj tego pliku.</div>';
+  else $('pompaKontrola').innerHTML='<div class="wzInfo ok"><svg class="ic"><use href="#i-ok"/></svg>W porządku: zmieniło się '+zm+' komórek, wyłącznie w mapie pompy.</div>';
   return obce.length===0;
 }
 function pompaZapisz(){
@@ -5143,9 +5162,12 @@ function pompaStrefa(){
   ['dragenter','dragover'].forEach(e=>s.addEventListener(e,ev=>{ev.preventDefault();s.classList.add('nad')}));
   ['dragleave','drop'].forEach(e=>s.addEventListener(e,ev=>{ev.preventDefault();s.classList.remove('nad')}));
   s.addEventListener('drop',ev=>{const f=ev.dataTransfer.files[0];if(f)pompaWczytaj(f)});
+  const cv=$('pompaWykres');
+  cv.addEventListener('mousedown',e=>pompaMysz(e,'down'));cv.addEventListener('touchstart',e=>pompaMysz(e,'down'),{passive:false});
+  window.addEventListener('mousemove',e=>pompaMysz(e,'move'));cv.addEventListener('touchmove',e=>pompaMysz(e,'move'),{passive:false});
+  window.addEventListener('mouseup',e=>pompaMysz(e,'up'));window.addEventListener('touchend',e=>pompaMysz(e,'up'));
   window.addEventListener('resize',()=>{if(POMPA&&$('pompa').classList.contains('active'))pompaWykres()});
 }
-
 /* ============================================================
    WIEDZA O SILNIKACH – karta silnika z internetu (funkcja „asystent”, tryb „badanie”)
    ============================================================ */
@@ -9273,7 +9295,7 @@ function legendaDoOcr(img,a){
   const W=img.naturalWidth||img.width, H=img.naturalHeight||img.height;
   const r=a?{x:a.ramka.x0+2,y:a.ramka.gora+2,w:Math.round(0.55*(a.ramka.x1-a.ramka.x0)),h:Math.round(0.16*(a.ramka.dol-a.ramka.gora))}
            :{x:Math.round(W*0.05),y:Math.round(H*0.05),w:Math.round(W*0.5),h:Math.round(H*0.2)};
-  const k=Math.max(2,Math.min(4,3800/W));
+  const k=Math.max(3,Math.min(6,5200/W));
   const zr=document.createElement('canvas');zr.width=Math.round(r.w*k);zr.height=Math.round(r.h*k);
   const c=zr.getContext('2d',{willReadFrequently:true});c.imageSmoothingQuality='high';
   c.drawImage(img,r.x,r.y,r.w,r.h,0,0,zr.width,zr.height);
@@ -9291,9 +9313,24 @@ function legendaDoOcr(img,a){
     return ile>40?cv:null;
   }).filter(Boolean);
 }
+// całość legendy w skali szarości z progiem – najlepiej czyta cyfry po przecinku
+function legendaSzara(img,a){
+  const W=img.naturalWidth||img.width, H=img.naturalHeight||img.height;
+  const r=a?{x:a.ramka.x0+2,y:a.ramka.gora+2,w:Math.round(0.6*(a.ramka.x1-a.ramka.x0)),h:Math.round(0.17*(a.ramka.dol-a.ramka.gora))}
+           :{x:Math.round(W*0.03),y:Math.round(H*0.08),w:Math.round(W*0.6),h:Math.round(H*0.22)};
+  const k=Math.max(3,Math.min(6,6000/W));
+  const cv=document.createElement('canvas');cv.width=Math.round(r.w*k);cv.height=Math.round(r.h*k);
+  const c=cv.getContext('2d',{willReadFrequently:true});c.imageSmoothingQuality='high';
+  c.drawImage(img,r.x,r.y,r.w,r.h,0,0,cv.width,cv.height);
+  const d=c.getImageData(0,0,cv.width,cv.height),p=d.data;
+  for(let i=0;i<p.length;i+=4){const g=0.3*p[i]+0.59*p[i+1]+0.11*p[i+2],v=g<120?0:255;p[i]=p[i+1]=p[i+2]=v}
+  c.putImageData(d,0,0);return cv;
+}
 /* z rozpoznanego tekstu: „123.9Hp/3512Rpm 298.9Nm/2250Rpm” → liczby mocy i momentu */
 function wynikiZTekstu(t){
-  t=String(t||'').replace(/,/g,'.').replace(/[Oo](?=\d|\.\d)/g,'0').replace(/(\d)\s*\.\s*(\d)/g,'$1.$2').replace(/(\d{2,4})\s+(\d)(?=\s*(?:hp|km|ps|nm))/gi,'$1.$2');
+  t=String(t||'').replace(/,/g,'.').replace(/[Oo](?=\d|\.\d)/g,'0')
+     .replace(/(\d)\s*[.\u00b7'|:]\s*(\d)(?=\D|$)/g,'$1.$2')
+     .replace(/(\d{2,4})[ .\u00b7'|]+(\d)\s*(hp|km|ps|bhp|nm)/gi,'$1.$2 $3');
   const zbierz=(re,maks)=>{const w=[];let m;while((m=re.exec(t))){let v=parseFloat(m[1]);if(m[1].indexOf('.')<0&&v>=maks)v/=10;w.push(v)}return w};
   const km=zbierz(/(\d{2,4}(?:\.\d{1,2})?)\s*(?:hp|km|ps|bhp)\b/gi,1000).filter(v=>v>=20&&v<=1500);
   const nm=zbierz(/(\d{2,4}(?:\.\d{1,2})?)\s*nm\b/gi,2500).filter(v=>v>=30&&v<=3000);
@@ -9306,6 +9343,7 @@ async function odczytajWyniki(img,a){
   try{
     await w.setParameters({tessedit_pageseg_mode:'6',tessedit_char_whitelist:'0123456789.,/HhPpRrMmNnKkWwSs '});
     let tekst='';
+    try{const r=await w.recognize(legendaSzara(img,a));tekst+=(r.data&&r.data.text||'')+'\n'}catch(e){}
     for(const cv of legendaDoOcr(img,a)){const r=await w.recognize(cv);tekst+=(r.data&&r.data.text||'')+'\n'}
     return wynikiZTekstu(tekst);
   }finally{try{await w.terminate()}catch(e){}}
