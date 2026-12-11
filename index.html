@@ -5237,7 +5237,7 @@ function damosS19(txt){
   return u;
 }
 
-const POMPA_WZORY=[{"id":"edc17c46_pompa","ecu":"EDC17C46","nazwa":"Pompa cieczy \u2013 wype\u0142nienie od temperatury (dogrzewanie)","pre":"000000000000002000000800000087028f02660e33130018cd1c002000000000","post":"00000000ffff00000100000000000000db7f020002000000401f00001027db7f","odstep":64,"ori":[8192,8192,8192,8192,8192,8192,2,0,4000,8192,8192,10,2331,2531,2731,2831,2881,2931,3730,3731,3780,3781,8192,8192,8192,8192,8192,8192,8192,8192,8192,8192],"mod":[0,0,0,0,0,0,2,0,4000,820,8192,10,2331,2581,2831,3031,3281,3481,3531,3631,3681,3731,410,572,778,1214,2516,4505,5272,8181,8192,8192],"osIdx":[12,13,14,15,16,17,18,19,20,21],"warIdx":[22,23,24,25,26,27,28,29,30,31],"innyIdx":[6,7,8,10,11],"progIdx":[0,1,2,3,4,5,9],"osMul":0.1,"osOff":-273.1,"osJedn":"\u00b0C","osOpis":"Temperatura cieczy przed silnikiem","warMul":0.01220703125,"warMax":8192,"warJedn":"%","warOpis":"Wype\u0142nienie pompy (duty)"}];
+const POMPA_WZORY=[{"id":"edc17c46_pompa","ecu":"EDC17C46","nazwa":"Pompa cieczy \u2013 wype\u0142nienie od temperatury (dogrzewanie)","pre":"000000000000002000000800000087028f02660e33130018cd1c002000000000","post":"00000000ffff00000100000000000000db7f020002000000401f00001027db7f","odstep":64,"ori":[8192,8192,8192,8192,8192,8192,2,0,4000,8192,8192,10,2331,2531,2731,2831,2881,2931,3730,3731,3780,3781,8192,8192,8192,8192,8192,8192,8192,8192,8192,8192],"mod":[0,0,0,0,0,0,2,0,4000,820,8192,10,2331,2581,2831,3031,3281,3481,3531,3631,3681,3731,410,572,778,1214,2516,4505,5272,8181,8192,8192],"osIdx":[12,13,14,15,16,17,18,19,20,21],"warIdx":[22,23,24,25,26,27,28,29,30,31],"innyIdx":[6,7,8,10,11],"progIdx":[],"min":{"n":4,"mul":0.01,"max":10000,"mod":[0,0,0,0],"post":"ffffff7f"},"osMul":0.1,"osOff":-273.1,"osJedn":"\u00b0C","osOpis":"Temperatura cieczy przed silnikiem","warMul":0.01220703125,"warMax":8192,"warJedn":"%","warOpis":"Wype\u0142nienie pompy (duty)"}];
 /* ============================================================
    POMPA CIECZY – edytor charakterystyki (dogrzewanie)
    Rozpoznaje blok po sygnaturze. Osie opisane, edycja na wykresie (przeciąganie).
@@ -5295,6 +5295,23 @@ function pSzukajBlok(u8,W){
   }
   return -1;
 }
+/* mapa „minimalne wypełnienie akceptowane przez pompę” (4 pkt, oś temp. −40…90°C, wartości ×0,01%) */
+function pSzukajMin(u8,W){
+  const M=W.min;if(!M)return -1;
+  const postB=pHexBytes(M.post),n=M.n,b0=W.ori[W.osIdx[0]]&255,b1=W.ori[W.osIdx[0]]>>8,wyn=[];
+  for(let i=2;i<u8.length-4*n-8;i+=2){
+    if(u8[i]!==b0||u8[i+1]!==b1||pU16(u8,i-2)!==n)continue;   // licznik 4 + oś od −40°C
+    let ok=true;
+    for(let k=1;k<n&&ok;k++){const a=pU16(u8,i+2*k),b=pU16(u8,i+2*k-2);if(a<=b||a>3800)ok=false}
+    const v0=i+2*n;
+    for(let k=0;k<n&&ok;k++)if(pU16(u8,v0+2*k)>M.max)ok=false;
+    for(let j=0;j<postB.length&&ok;j++)if(u8[v0+2*n+j]!==postB[j])ok=false;
+    if(ok)wyn.push(v0);
+  }
+  return wyn.length===1?wyn[0]:-1;   // tylko jednoznaczne trafienie
+}
+const pMinOs=()=>{const n=POMPA.W.min.n;return Array.from({length:n},(_,k)=>POMPA.minStart-2*n+2*k)};
+const pMinWar=()=>Array.from({length:POMPA.W.min.n},(_,k)=>POMPA.minStart+2*k);
 async function pompaWczytaj(plik){
   if(!plik)return;
   const u8=new Uint8Array(await plik.arrayBuffer());
@@ -5307,6 +5324,7 @@ async function pompaWczytaj(plik){
     return;
   }
   POMPA={nazwa:plik.name,u8,oryg:u8.slice(),W:d.W,start:d.start};
+  POMPA.minStart=pSzukajMin(u8,d.W);
   const oryg=d.W.ori.every((v,i)=>v===pU16(u8,d.start+i*2));
   POMPA.pasujeOryg=oryg;
   $('pompaKomunikat').textContent='';$('pompaStart').hidden=true;$('pompaPraca').hidden=false;
@@ -5314,7 +5332,8 @@ async function pompaWczytaj(plik){
 }
 const pOs=()=>POMPA.W.osIdx.map(i=>({i,off:POMPA.start+i*2}));
 const pWar=()=>POMPA.W.warIdx.map(i=>({i,off:POMPA.start+i*2}));
-function pompaZmienione(){let n=0;for(let i=0;i<POMPA.W.ori.length;i++)if(pU16(POMPA.u8,POMPA.start+i*2)!==pU16(POMPA.oryg,POMPA.start+i*2))n++;return n}
+function pompaZmienione(){let n=0;for(let i=0;i<POMPA.W.ori.length;i++)if(pU16(POMPA.u8,POMPA.start+i*2)!==pU16(POMPA.oryg,POMPA.start+i*2))n++;
+  if(POMPA.minStart>=0)pMinWar().forEach(o=>{if(pU16(POMPA.u8,o)!==pU16(POMPA.oryg,o))n++});return n}
 function pompaRender(){
   const W=POMPA.W;
   $('pompaInfo').innerHTML='<div class="tcuPlik"><b>'+esc(POMPA.nazwa)+'</b><span class="hint">'+(POMPA.u8.length/1024).toFixed(0)+' kB</span></div>'
@@ -5335,24 +5354,29 @@ function pompaTabela(){
     +wiersz('Temperatura','°C',os,pOsFiz,pOsRaw,1)
     +wiersz('Wypełnienie','%',war,pWarFiz,pWarRaw,1)
     +'</tbody></table></div>';
-  // druga mapa: minimalne wypełnienie (próg) – najniższa wartość, poniżej której pompa nie zejdzie
-  const prog=(W.progIdx||[]).map(i=>({i,off:POMPA.start+i*2}));
-  if(prog.length){
-    const kom=prog.map(c=>{const v=pWarFiz(W,pU16(POMPA.u8,c.off)),o=pWarFiz(W,pU16(POMPA.oryg,c.off)),roz=pU16(POMPA.u8,c.off)!==pU16(POMPA.oryg,c.off);
-      return '<td class="'+(roz?'zm':'')+'"><input inputmode="decimal" value="'+pFmt(v,1)+'" data-pi="'+prog.indexOf(c)+'" onchange="pompaEdytujProg(this)">'+(roz?'<i>'+pFmt(o,1)+'</i>':'')+'</td>'}).join('');
-    $('pompaTab').innerHTML+='<h4 class="pompaH4">Minimalne wypełnienie (próg)</h4>'
-      +'<div class="hint">Najniższe wypełnienie, poniżej którego pompa nie zejdzie. Żeby krzywa powyżej zadziałała na zimno, próg musi być niski. W standardowym modzie jest obniżony.</div>'
-      +'<div class="akcje" style="margin:6px 0"><button class="btn sec small" onclick="pompaProgNa(0)">Ustaw cały próg na 0%</button></div>'
-      +'<div class="tcuSiatka"><table class="tcuTab pompaTab2"><tbody><tr><th>Próg <small>[%]</small></th>'+kom+'</tr></tbody></table></div>';
+  // druga mapa: minimalne wypełnienie akceptowane przez pompę (osobna mapa 4-punktowa)
+  const M=W.min;
+  if(M&&POMPA.minStart>=0){
+    const os=pMinOs().map(o=>pFmt(pOsFiz(W,pU16(POMPA.u8,o)),1));
+    const kom=pMinWar().map((o,k)=>{const v=pU16(POMPA.u8,o)*M.mul,or=pU16(POMPA.oryg,o)*M.mul,roz=pU16(POMPA.u8,o)!==pU16(POMPA.oryg,o);
+      return '<td class="'+(roz?'zm':'')+'"><input inputmode="decimal" value="'+pFmt(v,1)+'" data-mi="'+k+'" onchange="pompaEdytujMin(this)">'+(roz?'<i>'+pFmt(or,1)+'</i>':'')+'</td>'}).join('');
+    $('pompaTab').innerHTML+='<h4 class="pompaH4">Minimalne wypełnienie akceptowane przez pompę</h4>'
+      +'<div class="hint">Osobna mapa (4 pola, adres '+pHex(POMPA.minStart)+'). Pompa nie zejdzie poniżej tych wartości, więc żeby krzywa powyżej zadziałała na zimno, muszą być niskie.</div>'
+      +'<div class="akcje" style="margin:6px 0"><button class="btn sec small" onclick="pompaMinNa(0)">Ustaw wszystkie na 0%</button></div>'
+      +'<div class="tcuSiatka"><table class="tcuTab pompaTab2"><tbody>'
+      +'<tr><th>Temperatura <small>[°C]</small></th>'+os.map(t=>'<td><input value="'+t+'" disabled></td>').join('')+'</tr>'
+      +'<tr><th>Minimum <small>[%]</small></th>'+kom+'</tr></tbody></table></div>';
+  } else if(M){
+    $('pompaTab').innerHTML+='<div class="wzInfo uwaga" style="margin-top:12px">Nie znalazłem jednoznacznie mapy minimalnego wypełnienia w tym pliku – zmieniam tylko charakterystykę powyżej.</div>';
   }
 }
-function pompaEdytujProg(inp){
-  const W=POMPA.W,k=+inp.dataset.pi,f=parseFloat(String(inp.value).replace(',','.'));
+function pompaEdytujMin(inp){
+  const M=POMPA.W.min,k=+inp.dataset.mi,f=parseFloat(String(inp.value).replace(',','.'));
   if(isNaN(f)){pompaRender();return}
-  const off=POMPA.start+(W.progIdx[k])*2;pSet16(POMPA.u8,off,Math.min(W.warMax,pWarRaw(W,f)));pompaRender();
+  pSet16(POMPA.u8,pMinWar()[k],Math.max(0,Math.min(M.max,Math.round(f/M.mul))));pompaRender();
 }
-function pompaProgNa(proc){
-  const W=POMPA.W;(W.progIdx||[]).forEach(i=>pSet16(POMPA.u8,POMPA.start+i*2,pWarRaw(W,proc)));pompaRender();
+function pompaMinNa(proc){
+  if(POMPA.minStart<0)return;const M=POMPA.W.min;pMinWar().forEach(o=>pSet16(POMPA.u8,o,Math.round(proc/M.mul)));pompaRender();
 }
 function pompaEdytujPole(inp){
   const W=POMPA.W,k=+inp.dataset.k,typ=inp.dataset.typ,f=parseFloat(String(inp.value).replace(',','.'));
@@ -5406,7 +5430,9 @@ function pompaMysz(ev,typ){
 function pompaMojMod(W){return (Array.isArray(db.pompaMody)?db.pompaMody:[]).find(x=>x.id===W.id)}
 function pompaStandard(){
   const W=POMPA.W, moj=pompaMojMod(W), vals=moj&&Array.isArray(moj.vals)&&moj.vals.length===W.mod.length?moj.vals:W.mod;
-  vals.forEach((v,i)=>pSet16(POMPA.u8,POMPA.start+i*2,v));pompaRender();
+  [...W.osIdx,...W.warIdx].forEach(i=>pSet16(POMPA.u8,POMPA.start+i*2,vals[i]));   // tylko charakterystyka, nic obok
+  if(POMPA.minStart>=0){const mv=moj&&Array.isArray(moj.min)&&moj.min.length===W.min.n?moj.min:W.min.mod;pMinWar().forEach((o,k)=>pSet16(POMPA.u8,o,mv[k]))}
+  pompaRender();
   pokazZapis(moj?'wgrano Twój standardowy mod pompy':'wgrano standardowy mod pompy','',false,'⟳ ');
 }
 function pompaZapiszJakoStandard(){
@@ -5415,7 +5441,8 @@ function pompaZapiszJakoStandard(){
   if(!Array.isArray(db.pompaMody))db.pompaMody=[];
   let m=db.pompaMody.find(x=>x.id===W.id);
   if(!m){m={id:W.id};db.pompaMody.push(m)}
-  m.vals=vals;m.ecu=W.ecu;m.data=today();save();pompaRender();
+  m.vals=vals;m.ecu=W.ecu;m.data=today();
+  if(POMPA.minStart>=0)m.min=pMinWar().map(o=>pU16(POMPA.u8,o));save();pompaRender();
   pokazZapis('zapisano obecne wartości jako Twój standardowy mod','',false,'⟳ ');
 }
 function pompaUsunMojMod(){
@@ -5423,13 +5450,14 @@ function pompaUsunMojMod(){
   if(!confirm('Przywrócić fabryczny standardowy mod (z plików tunera)? Twoje zapisane wartości zostaną usunięte.'))return;
   db.pompaMody=(db.pompaMody||[]).filter(x=>x.id!==W.id);save();pompaRender();pokazZapis('przywrócono fabryczny standardowy mod','',false,'⟳ ');
 }
-function pompaReset(){const W=POMPA.W;for(let i=0;i<W.ori.length;i++)pSet16(POMPA.u8,POMPA.start+i*2,pU16(POMPA.oryg,POMPA.start+i*2));pompaRender()}
+function pompaReset(){const W=POMPA.W;for(let i=0;i<W.ori.length;i++)pSet16(POMPA.u8,POMPA.start+i*2,pU16(POMPA.oryg,POMPA.start+i*2));
+  if(POMPA.minStart>=0)pMinWar().forEach(o=>pSet16(POMPA.u8,o,pU16(POMPA.oryg,o)));pompaRender()}
 function pompaSprawdz(){
   const s=POMPA.start,e=s+POMPA.W.ori.length*2,obce=[];
-  for(let i=0;i<POMPA.u8.length;i++)if(POMPA.u8[i]!==POMPA.oryg[i]&&(i<s||i>=e)){const o=obce[obce.length-1];if(o&&i-o[1]<=8)o[1]=i;else obce.push([i,i])}
+  for(let i=0;i<POMPA.u8.length;i++)if(POMPA.u8[i]!==POMPA.oryg[i]&&(i<s||i>=e)&&!(POMPA.minStart>=0&&i>=POMPA.minStart&&i<POMPA.minStart+2*POMPA.W.min.n)){const o=obce[obce.length-1];if(o&&i-o[1]<=8)o[1]=i;else obce.push([i,i])}
   const zm=pompaZmienione();
   if(obce.length)$('pompaKontrola').innerHTML='<div class="wzInfo uwaga"><b>Uwaga:</b> poza mapą pompy zmieniło się '+obce.reduce((a,b)=>a+(b[1]-b[0]+1),0)+' bajtów w '+obce.length+' miejscach: '+obce.slice(0,8).map(b=>pHex(b[0])).join(', ')+'. Nie zapisuj tego pliku.</div>';
-  else $('pompaKontrola').innerHTML='<div class="wzInfo ok"><svg class="ic"><use href="#i-ok"/></svg>W porządku: zmieniło się '+zm+' komórek, wyłącznie w mapie pompy.</div>';
+  else $('pompaKontrola').innerHTML='<div class="wzInfo ok"><svg class="ic"><use href="#i-ok"/></svg>W porządku: zmieniło się '+zm+' komórek, wyłącznie w mapach pompy.</div>';
   return obce.length===0;
 }
 function pompaZapisz(){
